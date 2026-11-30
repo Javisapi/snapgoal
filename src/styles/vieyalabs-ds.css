@@ -32,6 +32,8 @@
   --vl-c-lime:#A3E635; --vl-c-orange:#FB923C; --vl-c-rose:#FB7185;
 }
 
+/* brand typography, app-wide (Archivo for UI; Space Grotesk reserved for display/numerals) */
+body{font-family:var(--vl-ui)}
 .vl-app{font-family:var(--vl-ui);color:var(--vl-line);background:var(--vl-black)}
 .vl-num{font-family:var(--vl-disp);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-1px}
 .vl-head{font-family:var(--vl-disp);font-weight:700;letter-spacing:-.5px}
