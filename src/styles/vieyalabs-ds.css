@@ -1,0 +1,95 @@
+/* ============================================================================
+   VieyaLabs Design System — "Floodlit Precision" (SnapGoal)
+   Single source of truth for the UI rebuild. Additive & non-breaking:
+   importing this file defines tokens + classes; it changes no existing screen
+   until a screen opts in by using these classes. Rebuild screen-by-screen.
+   Ref: design/redesign-demo/index.html  ·  decision: artist design system v1
+   ============================================================================ */
+
+:root{
+  /* surfaces — midnight-pitch field → black */
+  --vl-bg:#04100b; --vl-black:#000;
+  --vl-surf:#0e1512; --vl-surf-2:#141c18; --vl-surf-hi:#1a231e;
+  /* ink */
+  --vl-line:#F0F4F1; --vl-muted:#8a9d94; --vl-muted-2:#56655d;
+  /* duotone — colour carries meaning: you vs rival */
+  --vl-you:#25E0A3; --vl-you-edge:#0f9d72;
+  --vl-rival:#FF5577; --vl-rival-edge:#9c223b;
+  --vl-danger:#FF5061; --vl-gold:#E8C878;
+  /* lines */
+  --vl-hair:rgba(255,255,255,.08); --vl-hair-2:rgba(255,255,255,.14);
+  /* type */
+  --vl-disp:'Space Grotesk',system-ui,sans-serif;
+  --vl-ui:'Archivo',system-ui,sans-serif;
+  /* geometry */
+  --vl-r-sm:6px; --vl-r:12px; --vl-r-lg:16px;
+  --vl-sp:8px;
+}
+
+/* opponent accent palette — assign per rival so the feed reads like Apple Sports */
+:root{
+  --vl-c-violet:#A78BFA; --vl-c-amber:#FFB23E; --vl-c-sky:#38BDF8;
+  --vl-c-lime:#A3E635; --vl-c-orange:#FB923C; --vl-c-rose:#FB7185;
+}
+
+.vl-app{font-family:var(--vl-ui);color:var(--vl-line);background:var(--vl-black)}
+.vl-num{font-family:var(--vl-disp);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.vl-head{font-family:var(--vl-disp);font-weight:700;letter-spacing:-.5px}
+
+/* field header (green→black gradient) */
+.vl-fieldhead{background:linear-gradient(180deg,#0d5a3f,#0a3d2c 40%,#04140d);padding:18px 20px;position:relative}
+.vl-fieldhead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--vl-hair)}
+
+/* primary action — tactile "scoreboard key": solid, physical bottom edge, presses down */
+.vl-key{appearance:none;border:none;cursor:pointer;font-family:var(--vl-disp);font-weight:700;letter-spacing:.4px;
+  color:#042016;background:var(--vl-you);border-radius:var(--vl-r);padding:16px 20px;
+  box-shadow:0 4px 0 0 var(--vl-you-edge);transition:transform .06s,box-shadow .06s}
+.vl-key:active{transform:translateY(3px);box-shadow:0 1px 0 0 var(--vl-you-edge)}
+.vl-key:disabled{background:var(--vl-surf-2);color:var(--vl-muted-2);box-shadow:0 4px 0 0 #0a120e;cursor:default}
+.vl-key--ghost{background:var(--vl-surf-2);color:var(--vl-line);border:1px solid var(--vl-hair);box-shadow:none}
+.vl-key:focus-visible{outline:2px solid var(--vl-line);outline-offset:3px}
+
+/* segmented control */
+.vl-seg{display:flex;gap:4px;background:rgba(0,0,0,.28);border:1px solid var(--vl-hair);border-radius:var(--vl-r);padding:4px}
+.vl-seg button{flex:1;background:none;border:none;cursor:pointer;color:var(--vl-muted);font-family:var(--vl-ui);font-weight:600;font-size:13.5px;padding:8px;border-radius:9px}
+.vl-seg button[aria-selected="true"]{background:rgba(255,255,255,.14);color:var(--vl-line)}
+
+/* score card (the signature component) */
+.vl-card{background:var(--vl-surf);border:1px solid var(--vl-hair);border-radius:var(--vl-r-lg);overflow:hidden}
+.vl-card__lg{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid var(--vl-hair);font-size:11px;color:var(--vl-muted);font-weight:600}
+.vl-card__st--live{color:var(--vl-you);font-family:var(--vl-disp);font-weight:600}
+.vl-card__st--final{color:var(--vl-muted-2);font-family:var(--vl-disp);font-weight:600}
+.vl-teamrow{display:flex;align-items:center;gap:12px;padding:7px 14px}
+.vl-logo{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--vl-disp);font-weight:700;font-size:14px;color:#061410;flex-shrink:0}
+.vl-teamrow__nm{flex:1;min-width:0;font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vl-teamrow__sc{font-family:var(--vl-disp);font-weight:700;font-size:30px;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.vl-teamrow--trail .vl-teamrow__sc,.vl-teamrow--trail .vl-teamrow__nm{color:var(--vl-muted)}
+
+/* flat panel / scoreboard slats (replaces soft SaaS cards) */
+.vl-panel{background:var(--vl-surf);border:1px solid var(--vl-hair);border-radius:var(--vl-r);overflow:hidden}
+.vl-slat{display:flex;align-items:center;gap:12px;padding:12px 15px}
+.vl-slat + .vl-slat{border-top:1px solid var(--vl-hair)}
+
+/* stat-comparison bar (you vs rival) */
+.vl-stat{margin-bottom:16px}
+.vl-stat__nums{display:flex;align-items:center;justify-content:space-between;font-family:var(--vl-disp);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.vl-stat__lab{font-family:var(--vl-ui);font-weight:500;font-size:12.5px;color:var(--vl-muted)}
+.vl-stat__track{height:6px;display:flex;gap:3px}
+.vl-stat__l{border-radius:3px 0 0 3px;background:var(--vl-you)}
+.vl-stat__r{border-radius:0 3px 3px 0;margin-left:auto;background:var(--vl-rival)}
+
+/* hero timer (the one piece of boldness) */
+.vl-clock{font-family:var(--vl-disp);font-weight:700;font-variant-numeric:tabular-nums;font-size:86px;line-height:.9;letter-spacing:-3px;display:flex;align-items:baseline}
+.vl-clock__sep{opacity:.3;margin:0 3px}
+
+/* bottom nav with centered action */
+.vl-nav{background:rgba(0,0,0,.72);backdrop-filter:blur(20px);border-top:1px solid var(--vl-hair);display:flex;align-items:center;justify-content:space-around;padding:0 4px 10px;height:74px}
+.vl-nav button{background:none;border:none;cursor:pointer;color:var(--vl-muted-2);display:flex;flex-direction:column;align-items:center;gap:4px;font-family:var(--vl-ui);font-size:10px;font-weight:600;flex:1;padding:9px 0}
+.vl-nav button[aria-current="page"]{color:var(--vl-you)}
+.vl-nav__center .vl-nav__ring{width:52px;height:52px;border-radius:17px;background:var(--vl-you);color:#042016;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px -6px rgba(37,224,163,.6)}
+
+/* icons: use inline SVG with class vl-icon (stroke-based, 1.9); never emoji */
+.vl-icon{width:1em;height:1em;display:inline-block;vertical-align:-.125em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* motion discipline: only react to user action; respect reduced-motion */
+@media (prefers-reduced-motion:reduce){.vl-key,.vl-clock{transition:none!important;animation:none!important}}
