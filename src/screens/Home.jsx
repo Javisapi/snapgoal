@@ -7,6 +7,7 @@ import { useSearchParams } from 'react-router-dom'
 import ProtectAccount, { useShouldShowProtect, ProtectedBadge } from '../components/ProtectAccount'
 import { useTrackPresence, usePresenceMap } from '../hooks/usePresence'
 import { useTranslation } from '../contexts/LanguageContext'
+import { PageTransition } from '../motion/motion.jsx'
 
 async function deleteAccount(playerId) {
   await supabase.from('plays').delete().eq('player_id', playerId)
@@ -21,7 +22,7 @@ const HOME_CSS = `
   @keyframes fadeIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
   @keyframes lineDraw { from{width:0} to{width:48px} }
   @keyframes onlinePulse { 0%,100%{opacity:1;box-shadow:0 0 6px rgba(0,220,100,0.6)} 50%{opacity:0.7;box-shadow:0 0 12px rgba(0,220,100,0.3)} }
-  @keyframes invitePulse { 0%,100%{box-shadow:0 0 24px rgba(255,210,80,0.5), 0 0 48px rgba(255,180,0,0.25)} 50%{box-shadow:0 0 36px rgba(255,220,80,0.8), 0 0 64px rgba(255,180,0,0.45)} }
+  @keyframes invitePulse { 0%,100%{box-shadow:0 0 24px rgba(255,210,80,0.5), 0 0 48px rgba(37,224,163,0.25)} 50%{box-shadow:0 0 36px rgba(255,220,80,0.8), 0 0 64px rgba(37,224,163,0.45)} }
 `
 
 export default function Home() {
@@ -230,7 +231,7 @@ export default function Home() {
   )
 
   if (player) return (
-    <div style={styles.container}>
+    <PageTransition style={styles.container}>
       <div style={{
         position:'absolute', inset:'-20px', pointerEvents:'none', zIndex:0,
         background:"radial-gradient(ellipse 140% 70% at 50% -10%, rgba(94,196,140,0.16), transparent 55%), radial-gradient(ellipse 160% 90% at 50% 110%, rgba(34,90,60,0.14), transparent 60%)",
@@ -384,17 +385,17 @@ export default function Home() {
 
       <button style={styles.cardPlay} onClick={handlePlay}>
         <svg viewBox="0 0 40 40" fill="none" style={{width:'32px',height:'32px',marginBottom:'8px'}}>
-          <rect x="6" y="8" width="3" height="22" rx="1.5" fill="#141414"/>
-          <rect x="31" y="8" width="3" height="22" rx="1.5" fill="#141414"/>
-          <rect x="6" y="8" width="28" height="3" rx="1.5" fill="#141414"/>
-          <line x1="9" y1="11" x2="9" y2="30" stroke="#14141466" strokeWidth="0.8"/>
-          <line x1="15" y1="11" x2="15" y2="30" stroke="#14141466" strokeWidth="0.8"/>
-          <line x1="21" y1="11" x2="21" y2="30" stroke="#14141466" strokeWidth="0.8"/>
-          <line x1="27" y1="11" x2="27" y2="30" stroke="#14141466" strokeWidth="0.8"/>
-          <line x1="9" y1="16" x2="31" y2="16" stroke="#14141466" strokeWidth="0.8"/>
-          <line x1="9" y1="22" x2="31" y2="22" stroke="#14141466" strokeWidth="0.8"/>
-          <line x1="9" y1="28" x2="31" y2="28" stroke="#14141466" strokeWidth="0.8"/>
-          <line x1="6" y1="30" x2="34" y2="30" stroke="#14141488" strokeWidth="1.5"/>
+          <rect x="6" y="8" width="3" height="22" rx="1.5" fill="#04120C"/>
+          <rect x="31" y="8" width="3" height="22" rx="1.5" fill="#04120C"/>
+          <rect x="6" y="8" width="28" height="3" rx="1.5" fill="#04120C"/>
+          <line x1="9" y1="11" x2="9" y2="30" stroke="#04120C66" strokeWidth="0.8"/>
+          <line x1="15" y1="11" x2="15" y2="30" stroke="#04120C66" strokeWidth="0.8"/>
+          <line x1="21" y1="11" x2="21" y2="30" stroke="#04120C66" strokeWidth="0.8"/>
+          <line x1="27" y1="11" x2="27" y2="30" stroke="#04120C66" strokeWidth="0.8"/>
+          <line x1="9" y1="16" x2="31" y2="16" stroke="#04120C66" strokeWidth="0.8"/>
+          <line x1="9" y1="22" x2="31" y2="22" stroke="#04120C66" strokeWidth="0.8"/>
+          <line x1="9" y1="28" x2="31" y2="28" stroke="#04120C66" strokeWidth="0.8"/>
+          <line x1="6" y1="30" x2="34" y2="30" stroke="#04120C88" strokeWidth="1.5"/>
         </svg>
         <span style={styles.cardPlayLabel}>{t('home_play')}</span>
         <span style={styles.cardSub}>{t('home_play_sub')}</span>
@@ -403,9 +404,9 @@ export default function Home() {
       <div>
         <button style={styles.navItemFull} onClick={() => navigate('/ranking')}>
           <svg viewBox="0 0 28 28" fill="none" style={{width:'19px',height:'19px',flexShrink:0}}>
-            <rect x="3" y="16" width="5" height="9" rx="1.5" fill="rgba(255,180,0,0.5)"/>
-            <rect x="11" y="10" width="5" height="15" rx="1.5" fill="rgba(255,180,0,0.75)"/>
-            <rect x="19" y="4" width="5" height="21" rx="1.5" fill="#ffb400"/>
+            <rect x="3" y="16" width="5" height="9" rx="1.5" fill="rgba(37,224,163,0.5)"/>
+            <rect x="11" y="10" width="5" height="15" rx="1.5" fill="rgba(37,224,163,0.75)"/>
+            <rect x="19" y="4" width="5" height="21" rx="1.5" fill="#25E0A3"/>
           </svg>
           <span style={styles.navItemLabelAmber}>{t('home_ranking')}</span>
         </button>
@@ -486,11 +487,11 @@ export default function Home() {
         window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank')
       }}>{t('home_invite')}</button>
       {!player?.email_verified && <div style={{display:'flex', flexDirection:'column', gap:'0.4rem'}}>
-        <p style={{fontSize:'0.72rem', color:'#ffb400', textAlign:'center', margin:0, fontWeight:'600'}}>{t('home_protect_banner')}</p>
+        <p style={{fontSize:'0.72rem', color:'#25E0A3', textAlign:'center', margin:0, fontWeight:'600'}}>{t('home_protect_banner')}</p>
         <button style={styles.btnProtect} onClick={() => setShowProtect(true)}>{t('home_protect_account')}</button>
       </div>}
       <button style={styles.btnGhost} onClick={() => setShowDeleteConfirm(true)}>{t('home_delete_account')}</button>
-    </div>
+    </PageTransition>
   )
 
   return (
@@ -543,7 +544,7 @@ export default function Home() {
         <button style={styles.btnSecondary} onClick={() => navigate('/leagues')}>🏆 {t('home_my_leagues')}</button>
         <button style={styles.btnSecondary} onClick={() => navigate('/rules')}>{t('home_rules')}</button>
         <button style={styles.btnGhost} onClick={() => setShowRegisterInfo(true)}>{t('home_create_profile_q')}</button>
-        <button style={{...styles.btnGhost, color:'rgba(255,180,0,0.5)'}} onClick={() => setShowRecover(true)}>{t('home_recover_link')}</button>
+        <button style={{...styles.btnGhost, color:'rgba(37,224,163,0.5)'}} onClick={() => setShowRecover(true)}>{t('home_recover_link')}</button>
       </div>
 
       {showRecover && (
@@ -598,10 +599,10 @@ export default function Home() {
 }
 
 const styles = {
-  container: { height:'100%', display:'flex', flexDirection:'column', justifyContent:'space-between', padding:'3.5rem 2rem 4rem', background:'#141414', position:'relative', animation:'fadeIn 0.4s ease forwards' },
+  container: { height:'100%', display:'flex', flexDirection:'column', justifyContent:'space-between', padding:'3.5rem 2rem 4rem', background:'radial-gradient(130% 90% at 50% -10%, #0c241b 0%, #04120C 62%)', fontFamily:"'Archivo',system-ui,sans-serif", position:'relative' },
   top: { display:'flex', flexDirection:'column', gap:'0.75rem' },
-  wordmark: { fontSize:'2.8rem', fontWeight:'900', color:'#fff', letterSpacing:'-2px', lineHeight:1 },
-  wordmarkLine: { height:'3px', width:'48px', background:'#ffb400', borderRadius:'2px', animation:'lineDraw 0.5s ease 0.2s both' },
+  wordmark: { fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'2.8rem', fontWeight:'700', color:'#fff', letterSpacing:'-2px', lineHeight:1 },
+  wordmarkLine: { height:'3px', width:'48px', background:'#FF5577', borderRadius:'2px' },
   tagline: { fontSize:'0.85rem', color:'rgba(255,255,255,0.25)', letterSpacing:'0.5px', margin:0 },
   playerSection: { display:'flex', flexDirection:'column', gap:'0.4rem' },
   playerGreeting: { fontSize:'0.8rem', color:'rgba(255,255,255,0.3)', letterSpacing:'1px', textTransform:'uppercase', margin:0 },
@@ -616,38 +617,38 @@ const styles = {
   error: { fontSize:'0.85rem', color:'#ff4444', margin:0 },
   actions: { display:'flex', flexDirection:'column', gap:'0.75rem' },
   mainCards: { display:'flex', gap:'0.75rem', width:'100%' },
-  cardPlay: { width:'100%', background:'linear-gradient(145deg, #ffb400 0%, #e07800 100%)', border:'none', borderRadius:'20px', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', cursor:'pointer', padding:'1.1rem 0.75rem', minHeight:'110px', boxShadow:'0 8px 32px rgba(255,180,0,0.25)', animation:'ctaGlowPulse 2.4s ease-in-out infinite' },
-  cardPlayLabel: { fontSize:'0.95rem', fontWeight:'800', color:'#141414', letterSpacing:'0.2px', margin:0 },
-  cardLeague: { flex:1, background:'rgba(255,180,0,0.07)', border:'1.5px solid rgba(255,180,0,0.2)', borderRadius:'20px', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', cursor:'pointer', padding:'1.25rem 0.75rem', minHeight:'130px' },
-  cardLeagueLabel: { fontSize:'0.95rem', fontWeight:'800', color:'rgba(255,180,0,0.9)', letterSpacing:'0.2px', margin:0 },
+  cardPlay: { width:'100%', background:'#25E0A3', border:'none', borderRadius:'14px', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', cursor:'pointer', padding:'1.1rem 0.75rem', minHeight:'110px', boxShadow:'0 4px 0 0 #0f9d72' },
+  cardPlayLabel: { fontSize:'0.95rem', fontWeight:'800', color:'#04120C', letterSpacing:'0.2px', margin:0 },
+  cardLeague: { flex:1, background:'rgba(37,224,163,0.07)', border:'1.5px solid rgba(37,224,163,0.2)', borderRadius:'20px', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', cursor:'pointer', padding:'1.25rem 0.75rem', minHeight:'130px' },
+  cardLeagueLabel: { fontSize:'0.95rem', fontWeight:'800', color:'rgba(37,224,163,0.9)', letterSpacing:'0.2px', margin:0 },
   cardSub: { fontSize:'0.7rem', color:'rgba(0,0,0,0.35)', marginTop:'2px', fontWeight:'500' },
-  cardSubLight: { fontSize:'0.7rem', color:'rgba(255,180,0,0.4)', marginTop:'2px', fontWeight:'500' },
-  academyBtn: { display:'flex', alignItems:'center', gap:'0.75rem', flex:1, background:'rgba(255,180,0,0.06)', border:'1px solid rgba(255,180,0,0.2)', borderRadius:'14px', padding:'0.9rem 1rem', cursor:'pointer', textAlign:'left' },
-  academyBtnLabel: { flex:1, fontSize:'0.88rem', fontWeight:'700', color:'rgba(255,180,0,0.8)', letterSpacing:'0.2px' },
-  academyBtnArrow: { fontSize:'1.2rem', color:'rgba(255,180,0,0.4)' },
-  missionsBtn: { display:'flex', alignItems:'center', justifyContent:'center', gap:'0.4rem', flex:1, background:'rgba(255,180,0,0.06)', border:'1px solid rgba(255,180,0,0.2)', borderRadius:'14px', padding:'0.9rem 1rem', cursor:'pointer' },
-  missionsBtnLabel: { fontSize:'0.88rem', fontWeight:'700', color:'rgba(255,180,0,0.8)' },
+  cardSubLight: { fontSize:'0.7rem', color:'rgba(37,224,163,0.4)', marginTop:'2px', fontWeight:'500' },
+  academyBtn: { display:'flex', alignItems:'center', gap:'0.75rem', flex:1, background:'rgba(37,224,163,0.06)', border:'1px solid rgba(37,224,163,0.2)', borderRadius:'14px', padding:'0.9rem 1rem', cursor:'pointer', textAlign:'left' },
+  academyBtnLabel: { flex:1, fontSize:'0.88rem', fontWeight:'700', color:'rgba(37,224,163,0.8)', letterSpacing:'0.2px' },
+  academyBtnArrow: { fontSize:'1.2rem', color:'rgba(37,224,163,0.4)' },
+  missionsBtn: { display:'flex', alignItems:'center', justifyContent:'center', gap:'0.4rem', flex:1, background:'rgba(37,224,163,0.06)', border:'1px solid rgba(37,224,163,0.2)', borderRadius:'14px', padding:'0.9rem 1rem', cursor:'pointer' },
+  missionsBtnLabel: { fontSize:'0.88rem', fontWeight:'700', color:'rgba(37,224,163,0.8)' },
   secondaryRow: { display:'flex', gap:'0.75rem', width:'100%' },
   btnIcon: { flex:1, background:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.07)', borderRadius:'14px', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', cursor:'pointer', padding:'0.85rem 0.5rem' },
   btnIconLabel: { fontSize:'0.72rem', fontWeight:'600', color:'rgba(255,255,255,0.4)', letterSpacing:'0.5px' },
-  btnPrimary: { background:'#ffb400', color:'#141414', border:'none', borderRadius:'12px', padding:'1.1rem', fontSize:'1rem', fontWeight:'800', cursor:'pointer', width:'100%', letterSpacing:'0.5px' },
+  btnPrimary: { background:'#25E0A3', color:'#04120C', border:'none', borderRadius:'12px', padding:'1.1rem', fontSize:'1rem', fontWeight:'800', cursor:'pointer', width:'100%', letterSpacing:'0.5px' },
   btnSecondary: { background:'transparent', color:'rgba(255,255,255,0.4)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:'12px', padding:'0.9rem', fontSize:'0.9rem', cursor:'pointer', width:'100%' },
-  btnInvite: { background:'transparent', border:'1px solid rgba(255,180,0,0.3)', borderRadius:'12px', color:'rgba(255,180,0,0.75)', fontSize:'0.9rem', fontWeight:'700', cursor:'pointer', padding:'0.9rem', width:'100%' },
+  btnInvite: { background:'transparent', border:'1px solid rgba(37,224,163,0.3)', borderRadius:'12px', color:'rgba(37,224,163,0.75)', fontSize:'0.9rem', fontWeight:'700', cursor:'pointer', padding:'0.9rem', width:'100%' },
   btnProtect: { background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.15)', borderRadius:'12px', color:'rgba(255,255,255,0.5)', fontSize:'0.9rem', fontWeight:'700', cursor:'pointer', padding:'0.9rem', width:'100%', boxShadow:'0 0 8px rgba(255,255,255,0.05)' },
   btnGhost: { background:'transparent', color:'rgba(255,80,80,0.4)', border:'none', padding:'0.5rem', fontSize:'0.8rem', cursor:'pointer', width:'100%' },
-  protectModal: { background:'#1c1c1c', border:'1px solid rgba(255,180,0,0.2)', borderRadius:'20px', padding:'2rem 1.75rem', width:'92%', maxWidth:'480px' },
+  protectModal: { background:'#1c1c1c', border:'1px solid rgba(37,224,163,0.2)', borderRadius:'20px', padding:'2rem 1.75rem', width:'92%', maxWidth:'480px' },
   topRow: { display:'flex', justifyContent:'space-between', alignItems:'flex-start' },
   topBtns: { display:'flex', flexDirection:'column', alignItems:'flex-end', gap:'0.4rem', paddingTop:'0.25rem' },
-  topBtn: { background:'rgba(255,180,0,0.1)', border:'1px solid rgba(255,180,0,0.2)', borderRadius:'8px', color:'#ffb400', fontSize:'0.72rem', fontWeight:'700', cursor:'pointer', padding:'5px 10px', letterSpacing:'0.3px' },
-  onlineBadge: { display:'flex', alignItems:'center', gap:'5px', background:'rgba(0,220,100,0.08)', border:'1px solid rgba(0,220,100,0.2)', borderRadius:'20px', padding:'4px 10px', animation:'onlinePulse 2.5s ease-in-out infinite' },
+  topBtn: { background:'rgba(37,224,163,0.1)', border:'1px solid rgba(37,224,163,0.2)', borderRadius:'8px', color:'#25E0A3', fontSize:'0.72rem', fontWeight:'700', cursor:'pointer', padding:'5px 10px', letterSpacing:'0.3px' },
+  onlineBadge: { display:'flex', alignItems:'center', gap:'5px', background:'rgba(0,220,100,0.08)', border:'1px solid rgba(0,220,100,0.2)', borderRadius:'20px', padding:'4px 10px' },
   onlineDot: { width:'6px', height:'6px', borderRadius:'50%', background:'#00dc64', flexShrink:0 },
   onlineText: { fontSize:'0.7rem', fontWeight:'700', color:'#00dc64', letterSpacing:'0.3px' },
   installStep: { display:'flex', alignItems:'flex-start', gap:'0.75rem', padding:'0.4rem 0' },
-  installNum: { width:'22px', height:'22px', borderRadius:'50%', background:'#ffb400', color:'#141414', fontSize:'0.75rem', fontWeight:'900', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 },
+  installNum: { width:'22px', height:'22px', borderRadius:'50%', background:'#25E0A3', color:'#04120C', fontSize:'0.75rem', fontWeight:'900', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 },
   installText: { fontSize:'0.85rem', color:'rgba(255,255,255,0.5)', lineHeight:1.5, margin:0 },
   registerInfoList: { display:'flex', flexDirection:'column', gap:'0.6rem' },
   registerInfoRow: { display:'flex', alignItems:'flex-start', gap:'0.6rem' },
-  registerInfoDot: { width:'6px', height:'6px', borderRadius:'50%', background:'#ffb400', flexShrink:0, marginTop:'0.4rem' },
+  registerInfoDot: { width:'6px', height:'6px', borderRadius:'50%', background:'#25E0A3', flexShrink:0, marginTop:'0.4rem' },
   registerInfoText: { fontSize:'0.9rem', color:'rgba(255,255,255,0.55)', lineHeight:1.5, margin:0 },
   overlay: { position:'absolute', inset:0, background:'rgba(0,0,0,0.9)', display:'flex', alignItems:'center', justifyContent:'center', padding:'2rem', zIndex:100 },
   modal: { background:'#1a1a1a', border:'1px solid rgba(255,255,255,0.08)', borderRadius:'20px', padding:'1.75rem', display:'flex', flexDirection:'column', gap:'1rem', width:'100%' },
@@ -659,13 +660,13 @@ const styles = {
   navGrid: { display:'grid', gridTemplateColumns:'1fr 1fr', gap:'0.5rem' },
   navItem: { background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:'14px', display:'flex', alignItems:'center', gap:'0.55rem', cursor:'pointer', padding:'0.7rem 0.8rem' },
   navItemFull: { width:'100%', background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:'14px', display:'flex', alignItems:'center', justifyContent:'center', gap:'0.55rem', cursor:'pointer', padding:'0.7rem 0.8rem', marginBottom:'0.5rem' },
-  navItemLabelAmber: { fontSize:'0.78rem', fontWeight:'800', color:'#ffb400' },
+  navItemLabelAmber: { fontSize:'0.78rem', fontWeight:'800', color:'#25E0A3' },
   navItemLabel: { fontSize:'0.78rem', fontWeight:'700', color:'rgba(255,255,255,0.7)' },
   navBadge: { marginLeft:'auto', background:'#ff4444', color:'#fff', borderRadius:'50%', width:'16px', height:'16px', fontSize:'0.6rem', fontWeight:'800', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 },
-  navStreak: { marginLeft:'auto', fontSize:'0.7rem', color:'#ffb400', fontWeight:'800', display:'inline-flex', alignItems:'center', gap:'2px' },
+  navStreak: { marginLeft:'auto', fontSize:'0.7rem', color:'#25E0A3', fontWeight:'800', display:'inline-flex', alignItems:'center', gap:'2px' },
   statCardsRow: { display:'grid', gridTemplateColumns:'1fr 1fr', gap:'0.5rem' },
   statCard: { background:'rgba(255,255,255,0.04)', borderRadius:'12px', padding:'0.6rem 0.8rem' },
   statCardLabel: { fontSize:'0.65rem', color:'rgba(255,255,255,0.35)', margin:0 },
-  statCardValue: { fontSize:'1.1rem', fontWeight:'800', color:'#ffb400', margin:'2px 0 0' },
+  statCardValue: { fontSize:'1.1rem', fontWeight:'800', color:'#25E0A3', margin:'2px 0 0' },
   playerMetaSecondary: { display:'flex', alignItems:'center', gap:'0.5rem' },
 }

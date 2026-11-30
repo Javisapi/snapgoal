@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client'
 import './index.css'
+import './styles/vieyalabs-ds.css'
 import App from './App.jsx'
 import { registerPushSW } from './lib/pushNotifications'
 import { LanguageProvider } from './contexts/LanguageContext'
