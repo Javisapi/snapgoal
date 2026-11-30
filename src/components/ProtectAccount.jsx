@@ -103,8 +103,8 @@ export function ProtectedBadge({ size = 18 }) {
 
 const styles = {
   wrap: (inline) => ({
-    background: inline ? 'transparent' : 'rgba(255,180,0,0.06)',
-    border: inline ? 'none' : '1px solid rgba(255,180,0,0.2)',
+    background: inline ? 'transparent' : 'rgba(37,224,163,0.06)',
+    border: inline ? 'none' : '1px solid rgba(37,224,163,0.2)',
     borderRadius: '16px',
     padding: inline ? '0' : '1.25rem',
     display: 'flex',
@@ -118,7 +118,7 @@ const styles = {
   input: { background: 'transparent', border: 'none', borderBottom: '1px solid rgba(255,255,255,0.15)', borderRadius: 0, padding: '0.6rem 0', fontSize: '1rem', fontWeight: '600', color: '#fff', outline: 'none', width: '100%' },
   error: { fontSize: '0.8rem', color: '#ff4444', margin: 0 },
   btns: { display: 'flex', flexDirection: 'column', gap: '0.5rem' },
-  btnPrimary: { background: '#ffb400', color: '#141414', border: 'none', borderRadius: '10px', padding: '0.85rem', fontSize: '0.9rem', fontWeight: '800', cursor: 'pointer', width: '100%' },
+  btnPrimary: { background: '#25E0A3', color: '#04120C', border: 'none', borderRadius: '10px', padding: '0.85rem', fontSize: '0.9rem', fontWeight: '800', cursor: 'pointer', width: '100%' },
   btnGhost: { background: 'transparent', color: 'rgba(255,255,255,0.25)', border: 'none', padding: '0.4rem', fontSize: '0.8rem', cursor: 'pointer', width: '100%' },
   badge: { display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(0,200,80,0.08)', border: '1px solid rgba(0,200,80,0.25)', borderRadius: '20px', padding: '5px 12px', width: 'fit-content' },
   badgeDot: { fontSize: '0.75rem', color: '#00c850', fontWeight: '900' },

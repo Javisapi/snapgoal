@@ -145,7 +145,7 @@ export default function Leagues() {
     if (league.status === 'finished') return { text: 'Terminada', color: 'rgba(255,255,255,0.3)' }
     if (new Date(league.expires_at) < new Date()) return { text: 'Expirada', color: '#ff4444' }
     const days = Math.ceil((new Date(league.expires_at) - new Date()) / (1000 * 60 * 60 * 24))
-    if (days <= 1) return { text: `${days}d restante`, color: '#ff6d00' }
+    if (days <= 1) return { text: `${days}d restante`, color: '#12A074' }
     return { text: `${days}d restantes`, color: '#00c853' }
   }
 
@@ -244,8 +244,8 @@ export default function Leagues() {
                       key={opt.days}
                       style={{
                         ...styles.durationBtn,
-                        background: duration === opt.days ? '#ffb400' : 'rgba(255,255,255,0.04)',
-                        color: duration === opt.days ? '#141414' : 'rgba(255,255,255,0.6)',
+                        background: duration === opt.days ? '#25E0A3' : 'rgba(255,255,255,0.04)',
+                        color: duration === opt.days ? '#04120C' : 'rgba(255,255,255,0.6)',
                         border: duration === opt.days ? 'none' : '1px solid rgba(255,255,255,0.08)',
                       }}
                       onClick={() => setDuration(opt.days)}
@@ -318,15 +318,15 @@ export default function Leagues() {
 }
 
 const styles = {
-  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#141414', overflow: 'hidden' },
+  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#04120C', overflow: 'hidden' },
   header: { padding: '2.5rem 1.75rem 1rem', flexShrink: 0 },
   backBtn: { background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.25)', fontSize: '0.8rem', cursor: 'pointer', padding: 0, marginBottom: '1rem', letterSpacing: '0.5px' },
   headerTitle: { display: 'flex', flexDirection: 'column', gap: '0.5rem' },
   title: { fontSize: '2.5rem', fontWeight: '900', color: '#fff', letterSpacing: '-2px', margin: 0, lineHeight: 1 },
-  titleLine: { height: '3px', width: '36px', background: '#ffb400', borderRadius: '2px' },
+  titleLine: { height: '3px', width: '36px', background: '#25E0A3', borderRadius: '2px' },
   content: { flex: 1, overflowY: 'auto', padding: '1rem 1.75rem 2rem', display: 'flex', flexDirection: 'column', gap: '1rem' },
   actionRow: { display: 'flex', gap: '0.75rem' },
-  btnPrimary: { flex: 1, background: '#ffb400', color: '#141414', border: 'none', borderRadius: '12px', padding: '0.9rem', fontSize: '0.95rem', fontWeight: '800', cursor: 'pointer' },
+  btnPrimary: { flex: 1, background: '#25E0A3', color: '#04120C', border: 'none', borderRadius: '12px', padding: '0.9rem', fontSize: '0.95rem', fontWeight: '800', cursor: 'pointer' },
   btnSecondary: { flex: 1, background: 'transparent', color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', padding: '0.9rem', fontSize: '0.9rem', cursor: 'pointer' },
   btnWhatsapp: { width: '100%', background: '#25D366', color: '#fff', border: 'none', borderRadius: '12px', padding: '0.9rem', fontSize: '0.95rem', fontWeight: '700', cursor: 'pointer', marginBottom: '0.5rem' },
   emptyBox: { display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1, gap: '0.5rem', paddingTop: '3rem' },
@@ -338,11 +338,11 @@ const styles = {
   leagueInfo: { display: 'flex', flexDirection: 'column', gap: '2px' },
   leagueNameRow: { display: 'flex', alignItems: 'center', gap: '0.5rem' },
   leagueName: { fontSize: '0.95rem', fontWeight: '700', color: '#fff' },
-  adminBadge: { fontSize: '0.6rem', fontWeight: '800', color: '#ffb400', background: 'rgba(255,180,0,0.15)', padding: '2px 6px', borderRadius: '6px', letterSpacing: '0.5px' },
+  adminBadge: { fontSize: '0.6rem', fontWeight: '800', color: '#25E0A3', background: 'rgba(37,224,163,0.15)', padding: '2px 6px', borderRadius: '6px', letterSpacing: '0.5px' },
   leagueCode: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.25)', letterSpacing: '1px' },
   leagueRight: { display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '2px' },
   leagueStatus: { fontSize: '0.7rem', fontWeight: '600' },
-  leaguePts: { fontSize: '0.9rem', fontWeight: '800', color: '#ffb400' },
+  leaguePts: { fontSize: '0.9rem', fontWeight: '800', color: '#25E0A3' },
   leagueCardBottom: { display: 'flex', gap: '1rem' },
   leagueStat: { fontSize: '0.75rem', color: 'rgba(255,255,255,0.3)' },
   formGroup: { display: 'flex', flexDirection: 'column', gap: '0.5rem' },
@@ -353,10 +353,10 @@ const styles = {
   error: { fontSize: '0.85rem', color: '#ff4444', margin: 0 },
   formActions: { display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '0.5rem' },
   createdBox: { display: 'flex', flexDirection: 'column', gap: '1rem', alignItems: 'center', paddingTop: '1rem' },
-  createdLabel: { fontSize: '0.8rem', color: '#ffb400', fontWeight: '700', letterSpacing: '2px', textTransform: 'uppercase', margin: 0 },
+  createdLabel: { fontSize: '0.8rem', color: '#25E0A3', fontWeight: '700', letterSpacing: '2px', textTransform: 'uppercase', margin: 0 },
   createdName: { fontSize: '1.5rem', fontWeight: '900', color: '#fff', margin: 0, textAlign: 'center' },
-  codeBox: { background: 'rgba(255,180,0,0.08)', border: '1px solid rgba(255,180,0,0.2)', borderRadius: '16px', padding: '1.25rem 2rem', textAlign: 'center', width: '100%' },
+  codeBox: { background: 'rgba(37,224,163,0.08)', border: '1px solid rgba(37,224,163,0.2)', borderRadius: '16px', padding: '1.25rem 2rem', textAlign: 'center', width: '100%' },
   codeLabel: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.3)', letterSpacing: '1px', textTransform: 'uppercase', margin: '0 0 0.5rem' },
-  codeValue: { fontSize: '2.5rem', fontWeight: '900', color: '#ffb400', letterSpacing: '8px', margin: 0 },
+  codeValue: { fontSize: '2.5rem', fontWeight: '900', color: '#25E0A3', letterSpacing: '8px', margin: 0 },
   createdHint: { fontSize: '0.8rem', color: 'rgba(255,255,255,0.3)', textAlign: 'center', margin: 0 },
 }

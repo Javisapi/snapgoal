@@ -16,8 +16,8 @@ html, body, #root {
 }
 
 @keyframes ctaGlowPulse {
-  0%, 100% { box-shadow: 0 8px 32px rgba(255,180,0,0.25); transform: scale(1); }
-  50% { box-shadow: 0 12px 44px rgba(255,180,0,0.4); transform: scale(1.012); }
+  0%, 100% { box-shadow: 0 8px 32px rgba(37,224,163,0.25); transform: scale(1); }
+  50% { box-shadow: 0 12px 44px rgba(37,224,163,0.4); transform: scale(1.012); }
 }
 
 @keyframes flamePulse {

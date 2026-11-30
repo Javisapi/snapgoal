@@ -129,12 +129,12 @@ export default function MatchRecord() {
 }
 
 const styles = {
-  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#141414', overflow: 'hidden' },
+  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#04120C', overflow: 'hidden' },
   header: { padding: '2.5rem 1.75rem 1rem', flexShrink: 0 },
   backBtn: { background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.25)', fontSize: '0.8rem', cursor: 'pointer', padding: 0, marginBottom: '1rem', letterSpacing: '0.5px' },
   headerTitle: { display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '0.5rem' },
   title: { fontSize: '1.8rem', fontWeight: '900', color: '#fff', margin: 0, letterSpacing: '-0.5px' },
-  titleLine: { height: '3px', width: '40px', background: '#ffb400', borderRadius: '2px' },
+  titleLine: { height: '3px', width: '40px', background: '#25E0A3', borderRadius: '2px' },
   subtitle: { fontSize: '0.75rem', color: 'rgba(255,255,255,0.3)', margin: 0 },
   searchWrap: { position: 'relative', padding: '0 1.75rem 0.75rem' },
   searchInput: { width: '100%', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '12px', padding: '0.7rem 0.9rem', color: '#fff', fontSize: '0.85rem', outline: 'none' },

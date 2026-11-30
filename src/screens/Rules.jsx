@@ -8,14 +8,14 @@ const RULES_CSS = `
 const SECTIONS = [
   {
     title: 'Duración del partido',
-    color: '#ffb400',
+    color: '#25E0A3',
     rules: [
       '30 segundos.',
     ]
   },
   {
     title: 'Resultado de cada tirada',
-    color: '#ffb400',
+    color: '#25E0A3',
     rules: [
       '⚽ :00 — Gol directo',
       '🥅 :99 — Penalty',
@@ -65,7 +65,7 @@ const SECTIONS = [
   },
   {
     title: 'Fin del partido',
-    color: '#ffb400',
+    color: '#25E0A3',
     rules: [
       'El partido termina cuando un jugador tiene 5 goles de ventaja.',
       'O cuando el cronómetro supera los 30 segundos.',
@@ -84,7 +84,7 @@ const SECTIONS = [
   },
   {
     title: 'Puntos',
-    color: '#ffb400',
+    color: '#25E0A3',
     rules: [
       'Victoria → 3 puntos',
       'No hay empates — siempre hay un ganador.',
@@ -133,7 +133,7 @@ const SECTIONS = [
   },
   {
     title: 'Ligas — clasificación y desempate',
-    color: '#ffb400',
+    color: '#25E0A3',
     rules: [
       'Las ligas usan puntos simples: +3 por victoria, 0 por derrota.',
       'El ranking de liga está ordenado por puntos acumulados entre los miembros de esa liga.',
@@ -202,13 +202,13 @@ export default function Rules() {
 }
 
 const styles = {
-  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#141414', overflow: 'hidden' },
+  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#04120C', overflow: 'hidden' },
   header: { padding: '2.5rem 1.75rem 1rem', flexShrink: 0 },
   tutorialBtn: { position: 'fixed', bottom: '1.5rem', left: '1.5rem', right: '1.5rem', width: 'calc(100% - 3rem)', background: 'rgba(96,165,250,0.12)', border: '1px solid rgba(147,197,253,0.4)', borderRadius: '14px', color: '#93c5fd', fontSize: '0.95rem', fontWeight: '800', cursor: 'pointer', padding: '1rem', zIndex: 100, animation: 'tutorialBtnGlow 2s ease-in-out infinite' },
   backBtn: { background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.25)', fontSize: '0.8rem', cursor: 'pointer', padding: 0, marginBottom: '1rem', letterSpacing: '0.5px' },
   headerTitle: { display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '0.5rem' },
   title: { fontSize: '2.5rem', fontWeight: '900', color: '#fff', letterSpacing: '-2px', margin: 0, lineHeight: 1 },
-  titleLine: { height: '3px', width: '36px', background: '#ffb400', borderRadius: '2px' },
+  titleLine: { height: '3px', width: '36px', background: '#25E0A3', borderRadius: '2px' },
   subtitle: { fontSize: '0.8rem', color: 'rgba(255,255,255,0.2)', margin: 0, letterSpacing: '0.5px' },
   list: { flex: 1, overflowY: 'auto', padding: '1rem 1.75rem 0' },
   section: { marginBottom: '0.5rem' },
@@ -216,6 +216,6 @@ const styles = {
   sectionTitle: { fontSize: '0.85rem', fontWeight: '800', letterSpacing: '1px', textTransform: 'uppercase', margin: '0 0 0.6rem' },
   rulesList: { display: 'flex', flexDirection: 'column', gap: '0.4rem' },
   ruleRow: { display: 'flex', alignItems: 'flex-start', gap: '0.6rem' },
-  ruleDot: { width: '4px', height: '4px', borderRadius: '50%', background: '#ffb400', flexShrink: 0, marginTop: '0.45rem' },
+  ruleDot: { width: '4px', height: '4px', borderRadius: '50%', background: '#25E0A3', flexShrink: 0, marginTop: '0.45rem' },
   ruleText: { fontSize: '0.9rem', color: 'rgba(255,255,255,0.55)', lineHeight: 1.5, margin: 0 },
 }

@@ -39,25 +39,25 @@ function evaluatePlay(c) {
 
 const GloveIcon = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M6 8V6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1h1V5a2 2 0 0 1 2-2h1a1 1 0 0 1 1 1v4l1-1a1.5 1.5 0 0 1 2 2l-3 4v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-5L4 10a1.5 1.5 0 0 1 2-2l0 0z" fill="#ffb400" stroke="#cc8800" strokeWidth="0.5"/>
+    <path d="M6 8V6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1h1V5a2 2 0 0 1 2-2h1a1 1 0 0 1 1 1v4l1-1a1.5 1.5 0 0 1 2 2l-3 4v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-5L4 10a1.5 1.5 0 0 1 2-2l0 0z" fill="#25E0A3" stroke="#cc8800" strokeWidth="0.5"/>
   </svg>
 )
 
 
 const ProShooterIcon = () => (
   <svg width="14" height="14" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="16" cy="16" r="11" stroke="#ffb400" strokeWidth="1.5" fill="none"/>
-    <circle cx="16" cy="16" r="6" stroke="#ffb400" strokeWidth="1" fill="none"/>
-    <circle cx="16" cy="16" r="2" fill="#ffb400"/>
-    <line x1="16" y1="2" x2="16" y2="6" stroke="#ffb400" strokeWidth="1.5" strokeLinecap="round"/>
-    <line x1="16" y1="26" x2="16" y2="30" stroke="#ffb400" strokeWidth="1.5" strokeLinecap="round"/>
-    <line x1="2" y1="16" x2="6" y2="16" stroke="#ffb400" strokeWidth="1.5" strokeLinecap="round"/>
-    <line x1="26" y1="16" x2="30" y2="16" stroke="#ffb400" strokeWidth="1.5" strokeLinecap="round"/>
+    <circle cx="16" cy="16" r="11" stroke="#25E0A3" strokeWidth="1.5" fill="none"/>
+    <circle cx="16" cy="16" r="6" stroke="#25E0A3" strokeWidth="1" fill="none"/>
+    <circle cx="16" cy="16" r="2" fill="#25E0A3"/>
+    <line x1="16" y1="2" x2="16" y2="6" stroke="#25E0A3" strokeWidth="1.5" strokeLinecap="round"/>
+    <line x1="16" y1="26" x2="16" y2="30" stroke="#25E0A3" strokeWidth="1.5" strokeLinecap="round"/>
+    <line x1="2" y1="16" x2="6" y2="16" stroke="#25E0A3" strokeWidth="1.5" strokeLinecap="round"/>
+    <line x1="26" y1="16" x2="30" y2="16" stroke="#25E0A3" strokeWidth="1.5" strokeLinecap="round"/>
   </svg>
 )
 
 const ProShooterStock = ({ stock }) => (
-  <span style={{display:'flex',alignItems:'center',gap:'2px',fontSize:'0.65rem',color:'#ffb400',fontWeight:'700'}}>
+  <span style={{display:'flex',alignItems:'center',gap:'2px',fontSize:'0.65rem',color:'#25E0A3',fontWeight:'700'}}>
     <ProShooterIcon />
     {stock > 1 && <span>×{stock}</span>}
   </span>
@@ -71,7 +71,7 @@ const HogStock = ({ stock }) => (
 )
 
 const GloveStock = ({ stock }) => (
-  <span style={{display:'flex',alignItems:'center',gap:'2px',fontSize:'0.65rem',color:'#ffb400',fontWeight:'700'}}>
+  <span style={{display:'flex',alignItems:'center',gap:'2px',fontSize:'0.65rem',color:'#25E0A3',fontWeight:'700'}}>
     <GloveIcon />
     {stock > 1 && <span>×{stock}</span>}
   </span>
@@ -1299,7 +1299,7 @@ export default function Game() {
           {/* Overlay de color */}
           <div style={{
             position:'absolute', inset:0,
-            background: flashEvent.type === 'goal' || flashEvent.type === 'owngoal' ? 'rgba(255,180,0,0.12)' : flashEvent.type === 'red' ? 'rgba(255,68,68,0.15)' : flashEvent.type === 'hog' ? 'rgba(100,180,255,0.15)' : 'rgba(255,200,0,0.1)',
+            background: flashEvent.type === 'goal' || flashEvent.type === 'owngoal' ? 'rgba(37,224,163,0.12)' : flashEvent.type === 'red' ? 'rgba(255,68,68,0.15)' : flashEvent.type === 'hog' ? 'rgba(100,180,255,0.15)' : 'rgba(255,200,0,0.1)',
             animation: 'flashOverlayGold 0.5s ease forwards',
           }}/>
           {/* Anillo expansivo para gol */}
@@ -1308,7 +1308,7 @@ export default function Game() {
               position:'absolute',
               width:'120px', height:'120px',
               borderRadius:'50%',
-              border: '3px solid #ffb400',
+              border: '3px solid #25E0A3',
               animation: 'goalRing 0.8s ease-out forwards',
             }}/>
           )}
@@ -1317,9 +1317,9 @@ export default function Game() {
             fontSize: flashEvent.type === 'goal' ? '3.5rem' : '2.5rem',
             fontWeight:'900',
             letterSpacing:'-1px',
-            color: flashEvent.type === 'goal' ? '#ffb400' : flashEvent.type === 'owngoal' ? '#ff8800' : flashEvent.type === 'red' ? '#ff4444' : flashEvent.type === 'palo' ? '#ffffff' : flashEvent.type === 'hog' ? '#7dd3fc' : '#ffc800',
+            color: flashEvent.type === 'goal' ? '#25E0A3' : flashEvent.type === 'owngoal' ? '#12A074' : flashEvent.type === 'red' ? '#ff4444' : flashEvent.type === 'palo' ? '#ffffff' : flashEvent.type === 'hog' ? '#7dd3fc' : '#25E0A3',
             animation: flashEvent.type === 'red' || flashEvent.type === 'yellow' ? 'cardShake 0.4s ease, eventFlash 0.5s ease forwards' : flashEvent.type === 'palo' ? 'paloShake 0.4s ease, eventFlash 0.6s ease forwards' : 'eventFlash 0.5s ease forwards',
-            textShadow: flashEvent.type === 'goal' ? '0 0 40px rgba(255,180,0,0.5)' : flashEvent.type === 'hog' ? '0 0 40px rgba(100,180,255,0.7)' : 'none',
+            textShadow: flashEvent.type === 'goal' ? '0 0 40px rgba(37,224,163,0.5)' : flashEvent.type === 'hog' ? '0 0 40px rgba(100,180,255,0.7)' : 'none',
             textAlign:'center',
             lineHeight:1,
           }}>
@@ -1413,19 +1413,19 @@ export default function Game() {
           <span style={{fontSize:'4rem',lineHeight:1}}>🎯</span>
           <p style={{color:'#fff',fontWeight:'900',fontSize:'1.7rem',letterSpacing:'-0.5px',margin:0}}>Sniper</p>
           <p style={{color:'rgba(255,255,255,0.5)',fontSize:'0.95rem',textAlign:'center',lineHeight:1.5,margin:0}}>Tu rival eligió la barrera {barrierRange?.min}–{barrierRange?.max}.<br/>El Sniper la amplía a {barrierRange?.min}–{barrierRange ? barrierRange.min+10 : ''}.</p>
-          <div style={{fontSize:'0.95rem',fontWeight:'800',color:'#ffb400',background:'rgba(255,180,0,0.15)',borderRadius:'20px',padding:'6px 16px',border:'1px solid rgba(255,180,0,0.4)'}}>🎯 Te quedan {proShooterStock}</div>
+          <div style={{fontSize:'0.95rem',fontWeight:'800',color:'#25E0A3',background:'rgba(37,224,163,0.15)',borderRadius:'20px',padding:'6px 16px',border:'1px solid rgba(37,224,163,0.4)'}}>🎯 Te quedan {proShooterStock}</div>
           <div style={{width:'100%',background:'rgba(255,255,255,0.04)',borderRadius:'12px',padding:'14px'}}>
             <p style={{fontSize:'0.7rem',color:'rgba(255,255,255,0.3)',textAlign:'center',margin:'0 0 8px',letterSpacing:'0.5px'}}>SIN SNIPER</p>
             <div style={{position:'relative',height:'36px',background:'rgba(255,255,255,0.06)',borderRadius:'8px',overflow:'hidden',marginBottom:'4px'}}>
-              <div style={{position:'absolute',left:`${barrierRange?.min || 30}%`,width:'15%',height:'100%',background:'rgba(255,180,0,0.3)',borderLeft:'2px solid #ffb400',borderRight:'2px solid #ffb400',display:'flex',alignItems:'center',justifyContent:'center'}}>
-                <span style={{fontSize:'0.65rem',fontWeight:'800',color:'#ffb400'}}>{barrierRange?.min}–{barrierRange?.max}</span>
+              <div style={{position:'absolute',left:`${barrierRange?.min || 30}%`,width:'15%',height:'100%',background:'rgba(37,224,163,0.3)',borderLeft:'2px solid #25E0A3',borderRight:'2px solid #25E0A3',display:'flex',alignItems:'center',justifyContent:'center'}}>
+                <span style={{fontSize:'0.65rem',fontWeight:'800',color:'#25E0A3'}}>{barrierRange?.min}–{barrierRange?.max}</span>
               </div>
             </div>
             <div style={{display:'flex',justifyContent:'space-between',marginBottom:'10px'}}><span style={{fontSize:'0.65rem',color:'rgba(255,255,255,0.25)'}}>00</span><span style={{fontSize:'0.65rem',color:'rgba(255,255,255,0.25)'}}>50</span><span style={{fontSize:'0.65rem',color:'rgba(255,255,255,0.25)'}}>99</span></div>
-            <p style={{fontSize:'0.7rem',color:'#ffb400',textAlign:'center',margin:'0 0 8px',fontWeight:'800',letterSpacing:'0.5px'}}>CON SNIPER ↓</p>
+            <p style={{fontSize:'0.7rem',color:'#25E0A3',textAlign:'center',margin:'0 0 8px',fontWeight:'800',letterSpacing:'0.5px'}}>CON SNIPER ↓</p>
             <div style={{position:'relative',height:'36px',background:'rgba(255,255,255,0.06)',borderRadius:'8px',overflow:'hidden',marginBottom:'4px'}}>
-              <div style={{position:'absolute',left:`${barrierRange?.min || 30}%`,width:'30%',height:'100%',background:'rgba(255,180,0,0.2)',borderLeft:'2px solid #ffb400',borderRight:'2px dashed rgba(255,180,0,0.6)',display:'flex',alignItems:'center',justifyContent:'center'}}>
-                <span style={{fontSize:'0.65rem',fontWeight:'800',color:'#ffb400'}}>{barrierRange?.min}–{barrierRange ? barrierRange.min+10 : ''}</span>
+              <div style={{position:'absolute',left:`${barrierRange?.min || 30}%`,width:'30%',height:'100%',background:'rgba(37,224,163,0.2)',borderLeft:'2px solid #25E0A3',borderRight:'2px dashed rgba(37,224,163,0.6)',display:'flex',alignItems:'center',justifyContent:'center'}}>
+                <span style={{fontSize:'0.65rem',fontWeight:'800',color:'#25E0A3'}}>{barrierRange?.min}–{barrierRange ? barrierRange.min+10 : ''}</span>
               </div>
             </div>
             <div style={{display:'flex',justifyContent:'space-between'}}><span style={{fontSize:'0.65rem',color:'rgba(255,255,255,0.25)'}}>00</span><span style={{fontSize:'0.65rem',color:'rgba(255,255,255,0.25)'}}>50</span><span style={{fontSize:'0.65rem',color:'rgba(255,255,255,0.25)'}}>99</span></div>
@@ -1438,19 +1438,19 @@ export default function Game() {
       {/* Popup Iron Fist — solo el defensor */}
       {showGlovePopup && (
         <div style={{position:'absolute',inset:0,background:'#000000',display:'flex',alignItems:'center',justifyContent:'center',zIndex:60,flexDirection:'column',gap:'14px',padding:'24px 18px'}}>
-          <svg width='64' height='64' viewBox='0 0 24 24' fill='none'><path d='M6 8V6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1h1V5a2 2 0 0 1 2-2h1a1 1 0 0 1 1 1v4l1-1a1.5 1.5 0 0 1 2 2l-3 4v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-5L4 10a1.5 1.5 0 0 1 2-2l0 0z' fill='#ffb400' stroke='#cc8800' strokeWidth='0.5'/></svg>
+          <svg width='64' height='64' viewBox='0 0 24 24' fill='none'><path d='M6 8V6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1h1V5a2 2 0 0 1 2-2h1a1 1 0 0 1 1 1v4l1-1a1.5 1.5 0 0 1 2 2l-3 4v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-5L4 10a1.5 1.5 0 0 1 2-2l0 0z' fill='#25E0A3' stroke='#cc8800' strokeWidth='0.5'/></svg>
           <p style={{color:'#fff',fontWeight:'900',fontSize:'1.7rem',letterSpacing:'-0.5px',margin:0}}>Iron Fist</p>
           <p style={{color:'rgba(255,255,255,0.5)',fontSize:'0.95rem',textAlign:'center',lineHeight:1.5,margin:0}}>Bloquea todas las centésimas PAR o IMPAR.<br/>Tu rival no sabrá qué portero elegiste.</p>
-          <div style={{fontSize:'0.95rem',fontWeight:'800',color:'#ffb400',background:'rgba(255,180,0,0.15)',borderRadius:'20px',padding:'6px 16px',border:'1px solid rgba(255,180,0,0.4)'}}>🧤 Te quedan {goldenGloveStock}</div>
+          <div style={{fontSize:'0.95rem',fontWeight:'800',color:'#25E0A3',background:'rgba(37,224,163,0.15)',borderRadius:'20px',padding:'6px 16px',border:'1px solid rgba(37,224,163,0.4)'}}>🧤 Te quedan {goldenGloveStock}</div>
           <div style={{display:'flex',gap:'12px',width:'100%'}}>
-            <button style={{flex:1,background:'rgba(255,180,0,0.1)',border:'1.5px solid rgba(255,180,0,0.4)',borderRadius:'18px',padding:'20px 8px',display:'flex',flexDirection:'column',alignItems:'center',gap:'8px',cursor:'pointer'}} onClick={() => activateGloveDecision(true, 'par')}>
-              <span style={{fontSize:'1.4rem',color:'#ffb400',lineHeight:1}}>🧤</span>
-              <span style={{fontSize:'1.1rem',fontWeight:'900',color:'#ffb400',letterSpacing:'0.5px'}}>PORTERO PAR</span>
+            <button style={{flex:1,background:'rgba(37,224,163,0.1)',border:'1.5px solid rgba(37,224,163,0.4)',borderRadius:'18px',padding:'20px 8px',display:'flex',flexDirection:'column',alignItems:'center',gap:'8px',cursor:'pointer'}} onClick={() => activateGloveDecision(true, 'par')}>
+              <span style={{fontSize:'1.4rem',color:'#25E0A3',lineHeight:1}}>🧤</span>
+              <span style={{fontSize:'1.1rem',fontWeight:'900',color:'#25E0A3',letterSpacing:'0.5px'}}>PORTERO PAR</span>
               <span style={{fontSize:'0.78rem',color:'rgba(255,255,255,0.4)',textAlign:'center',lineHeight:1.4}}>bloquear<br/>centésimas pares</span>
             </button>
-            <button style={{flex:1,background:'rgba(255,180,0,0.1)',border:'1.5px solid rgba(255,180,0,0.4)',borderRadius:'18px',padding:'20px 8px',display:'flex',flexDirection:'column',alignItems:'center',gap:'8px',cursor:'pointer'}} onClick={() => activateGloveDecision(true, 'impar')}>
-              <span style={{fontSize:'1.4rem',color:'#ffb400',lineHeight:1}}>🧤</span>
-              <span style={{fontSize:'1.1rem',fontWeight:'900',color:'#ffb400',letterSpacing:'0.5px'}}>PORTERO IMPAR</span>
+            <button style={{flex:1,background:'rgba(37,224,163,0.1)',border:'1.5px solid rgba(37,224,163,0.4)',borderRadius:'18px',padding:'20px 8px',display:'flex',flexDirection:'column',alignItems:'center',gap:'8px',cursor:'pointer'}} onClick={() => activateGloveDecision(true, 'impar')}>
+              <span style={{fontSize:'1.4rem',color:'#25E0A3',lineHeight:1}}>🧤</span>
+              <span style={{fontSize:'1.1rem',fontWeight:'900',color:'#25E0A3',letterSpacing:'0.5px'}}>PORTERO IMPAR</span>
               <span style={{fontSize:'0.78rem',color:'rgba(255,255,255,0.4)',textAlign:'center',lineHeight:1.4}}>bloquear<br/>centésimas impares</span>
             </button>
           </div>
@@ -1460,8 +1460,8 @@ export default function Game() {
 
       {/* Mensaje de espera al tirador */}
       {waitingForGlove && myTurn && (
-        <div style={{position:'absolute',bottom:'160px',left:'50%',transform:'translateX(-50%)',background:'rgba(255,180,0,0.1)',border:'1px solid rgba(255,180,0,0.3)',borderRadius:'12px',padding:'0.6rem 1.2rem',zIndex:30}}>
-          <span style={{color:'#ffb400',fontSize:'0.85rem',fontWeight:'700'}}>🧤 El rival decide...</span>
+        <div style={{position:'absolute',bottom:'160px',left:'50%',transform:'translateX(-50%)',background:'rgba(37,224,163,0.1)',border:'1px solid rgba(37,224,163,0.3)',borderRadius:'12px',padding:'0.6rem 1.2rem',zIndex:30}}>
+          <span style={{color:'#25E0A3',fontSize:'0.85rem',fontWeight:'700'}}>🧤 El rival decide...</span>
         </div>
       )}
 
@@ -1480,7 +1480,7 @@ export default function Game() {
       {duelWager && (
         <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
           {Object.entries(duelWager).filter(([,v]) => v > 0).map(([k, v]) => (
-            <span key={k} style={{ fontSize: '0.75rem', background: 'rgba(255,180,0,0.12)', border: '1px solid rgba(255,180,0,0.3)', borderRadius: '20px', padding: '3px 10px', color: '#ffb400', fontWeight: '700' }}>
+            <span key={k} style={{ fontSize: '0.75rem', background: 'rgba(37,224,163,0.12)', border: '1px solid rgba(37,224,163,0.3)', borderRadius: '20px', padding: '3px 10px', color: '#25E0A3', fontWeight: '700' }}>
               {k === 'pro_shooter' ? '🎯' : k === 'golden_glove' ? '🧤' : '🙏'}{v}
             </span>
           ))}
@@ -1489,8 +1489,8 @@ export default function Game() {
       <div style={styles.turnIndicator}>
         <span style={{
           ...styles.turnBadge,
-          background: myTurn ? 'rgba(255,180,0,0.15)' : 'rgba(255,255,255,0.05)',
-          color: myTurn ? '#ffb400' : 'rgba(255,255,255,0.3)',
+          background: myTurn ? 'rgba(37,224,163,0.15)' : 'rgba(255,255,255,0.05)',
+          color: myTurn ? '#25E0A3' : 'rgba(255,255,255,0.3)',
         }}>
           {myTurn ? 'TU TURNO' : `TURNO DE ${opponent.username.toUpperCase()}`}
         </span>
@@ -1502,7 +1502,7 @@ export default function Game() {
           background: warning.type === 'yellow' ? 'rgba(255,200,0,0.1)' : 'rgba(255,68,68,0.1)',
           border: warning.type === 'yellow' ? '1px solid rgba(255,200,0,0.4)' : '1px solid rgba(255,68,68,0.4)',
         }}>
-          <span style={{ ...styles.warningText, color: warning.type === 'yellow' ? '#ffc800' : '#ff4444' }}>
+          <span style={{ ...styles.warningText, color: warning.type === 'yellow' ? '#25E0A3' : '#ff4444' }}>
             {warning.text}
           </span>
         </div>
@@ -1596,8 +1596,8 @@ export default function Game() {
                   stroke={
                     inactivityProgress < 0.35 ? '#00c853' :
                     inactivityProgress < 0.55 ? '#7ed321' :
-                    inactivityProgress < 0.70 ? '#ffb400' :
-                    inactivityProgress < 0.85 ? '#ff6d00' : '#ff4444'
+                    inactivityProgress < 0.70 ? '#25E0A3' :
+                    inactivityProgress < 0.85 ? '#12A074' : '#ff4444'
                   }
                   strokeLinecap="round"
                   style={{
@@ -1612,15 +1612,15 @@ export default function Game() {
             <button
               style={{
                 ...styles.btnStop,
-                background: running ? '#ff4444' : '#ffb400',
+                background: running ? '#ff4444' : '#25E0A3',
                 boxShadow: running
                   ? '0 0 0 8px rgba(255,68,68,0.1),0 0 0 16px rgba(255,68,68,0.05)'
-                  : '0 0 0 8px rgba(255,180,0,0.1),0 0 0 16px rgba(255,180,0,0.05)',
+                  : '0 0 0 8px rgba(37,224,163,0.1),0 0 0 16px rgba(37,224,163,0.05)',
               }}
               onTouchEnd={(e) => handleTouch(e)}
             onClick={() => handleClick()}
             >
-              <div style={{ width: running ? '22px' : '16px', height: running ? '22px' : '16px', background: '#141414', borderRadius: running ? '4px' : '50%' }} />
+              <div style={{ width: running ? '22px' : '16px', height: running ? '22px' : '16px', background: '#04120C', borderRadius: running ? '4px' : '50%' }} />
               <span style={styles.btnStopText}>{running ? 'PARAR' : 'START'}</span>
             </button>
           </div>
@@ -1651,7 +1651,7 @@ export default function Game() {
 }
 
 const styles = {
-  container: { height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '2rem 1.5rem 2.5rem', background: '#141414', position: 'relative' },
+  container: { height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '2rem 1.5rem 2.5rem', background: '#04120C', position: 'relative' },
   topBar: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
   playerChip: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px' },
   playerName: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.4)', fontWeight: '600', letterSpacing: '0.5px' },
@@ -1662,23 +1662,23 @@ const styles = {
   warningBox: { borderRadius: '10px', padding: '0.6rem 1rem', textAlign: 'center' },
   warningText: { fontSize: '0.95rem', fontWeight: '700' },
   timerArea: { textAlign: 'center' },
-  timerDisplay: { fontSize: '5rem', fontWeight: '900', color: '#ffb400', letterSpacing: '-2px', fontVariantNumeric: 'tabular-nums', lineHeight: 1 },
+  timerDisplay: { fontSize: '5rem', fontWeight: '900', color: '#25E0A3', letterSpacing: '-2px', fontVariantNumeric: 'tabular-nums', lineHeight: 1 },
   timerSep: { fontSize: '4rem', opacity: 0.5, margin: '0 2px' },
   timerLabel: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '2px', marginTop: '4px' },
   lastPlayBox: { background: 'rgba(255,255,255,0.04)', borderRadius: '12px', padding: '0.75rem 1rem' },
   lastPlayLabel: { fontSize: '0.95rem', color: 'rgba(255,255,255,0.85)', fontWeight: '600' },
-  barrierBox: { background: 'rgba(255,180,0,0.08)', border: '1px solid rgba(255,180,0,0.25)', borderRadius: '16px', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' },
-  barrierTitle: { fontSize: '1rem', fontWeight: '800', color: '#ffb400', textAlign: 'center' },
+  barrierBox: { background: 'rgba(37,224,163,0.08)', border: '1px solid rgba(37,224,163,0.25)', borderRadius: '16px', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' },
+  barrierTitle: { fontSize: '1rem', fontWeight: '800', color: '#25E0A3', textAlign: 'center' },
   barrierSub: { fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', textAlign: 'center' },
   barrierBtns: { display: 'flex', gap: '0.5rem' },
-  barrierBtn: { flex: 1, padding: '0.75rem 0', background: '#ffb400', color: '#141414', border: 'none', borderRadius: '10px', fontWeight: '800', fontSize: '0.85rem', cursor: 'pointer', WebkitTapHighlightColor: 'transparent' },
+  barrierBtn: { flex: 1, padding: '0.75rem 0', background: '#25E0A3', color: '#04120C', border: 'none', borderRadius: '10px', fontWeight: '800', fontSize: '0.85rem', cursor: 'pointer', WebkitTapHighlightColor: 'transparent' },
   waitingBarrier: { background: 'rgba(255,255,255,0.04)', borderRadius: '12px', padding: '0.75rem 1rem', textAlign: 'center' },
   waitingBarrierText: { fontSize: '0.9rem', color: 'rgba(255,255,255,0.5)', fontWeight: '600' },
-  faltaInstructions: { background: 'rgba(255,180,0,0.08)', border: '1px solid rgba(255,180,0,0.25)', borderRadius: '12px', padding: '0.75rem 1rem', textAlign: 'center' },
-  faltaInstructionsText: { fontSize: '0.95rem', color: '#ffb400', fontWeight: '700' },
+  faltaInstructions: { background: 'rgba(37,224,163,0.08)', border: '1px solid rgba(37,224,163,0.25)', borderRadius: '12px', padding: '0.75rem 1rem', textAlign: 'center' },
+  faltaInstructionsText: { fontSize: '0.95rem', color: '#25E0A3', fontWeight: '700' },
   btnArea: { display: 'flex', justifyContent: 'center', alignItems: 'center' },
   btnStop: { width: '130px', height: '130px', borderRadius: '50%', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '6px', WebkitTapHighlightColor: 'transparent' },
-  btnStopText: { fontSize: '0.8rem', fontWeight: '900', color: '#141414', letterSpacing: '1px' },
+  btnStopText: { fontSize: '0.8rem', fontWeight: '900', color: '#04120C', letterSpacing: '1px' },
   btnWaiting: { width: '130px', height: '130px', borderRadius: '50%', background: 'rgba(255,255,255,0.04)', border: '2px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' },
   abandonBtn: { background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: 'rgba(255,255,255,0.7)', fontSize: '0.85rem', fontWeight: '700', cursor: 'pointer', padding: '6px 10px', lineHeight: 1 },
   overlay: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem', zIndex: 100 },
@@ -1687,12 +1687,12 @@ const styles = {
   modalText: { fontSize: '0.9rem', color: 'rgba(255,255,255,0.5)', textAlign: 'center', lineHeight: 1.6, margin: 0 },
   btnConfirmAbandon: { background: '#ff4444', color: '#fff', border: 'none', borderRadius: '12px', padding: '1rem', fontSize: '1rem', fontWeight: '700', cursor: 'pointer', width: '100%' },
   btnCancelAbandon: { background: 'transparent', color: 'rgba(255,255,255,0.3)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', padding: '0.9rem', fontSize: '0.95rem', cursor: 'pointer', width: '100%' },
-  disconnectBanner: { background: 'rgba(255,180,0,0.1)', border: '1px solid rgba(255,180,0,0.3)', borderRadius: '10px', padding: '0.6rem 1rem', textAlign: 'center', marginBottom: '0.5rem' },
-  disconnectBannerText: { color: '#ffb400', fontSize: '0.85rem', fontWeight: '600' },
+  disconnectBanner: { background: 'rgba(37,224,163,0.1)', border: '1px solid rgba(37,224,163,0.3)', borderRadius: '10px', padding: '0.6rem 1rem', textAlign: 'center', marginBottom: '0.5rem' },
+  disconnectBannerText: { color: '#25E0A3', fontSize: '0.85rem', fontWeight: '600' },
   chatBtn: { background: 'rgba(255,255,255,0.08)', border: 'none', borderRadius: '8px', color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem', cursor: 'pointer', padding: '4px 8px' },
   chatBtnBottom: { background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '50%', width: '48px', height: '48px', fontSize: '1.4rem', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', WebkitTapHighlightColor: 'transparent' },
   chatFloat: { position: 'absolute', bottom: '320px', left: '50%', transform: 'translateX(-50%)', background: 'rgba(30,30,30,0.95)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '20px', padding: '12px 20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', animation: 'chatMsgIn 0.3s ease forwards', zIndex: 40, whiteSpace: 'nowrap' },
-  chatFloatFrom: { fontSize: '0.65rem', color: '#ffb400', fontWeight: '700' },
+  chatFloatFrom: { fontSize: '0.65rem', color: '#25E0A3', fontWeight: '700' },
   chatFloatText: { fontSize: '1.8rem', lineHeight: 1.3, color: '#fff', fontWeight: '800' },
   chatOverlay: { position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: '2rem', zIndex: 60 },
   chatBox: { background: '#1e1e1e', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '20px', padding: '1.25rem', width: '100%', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.5rem' },

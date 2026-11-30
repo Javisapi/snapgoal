@@ -33,10 +33,10 @@ function VictoryBg() {
   return (
     <div style={{ position:'absolute', inset:0, overflow:'hidden', pointerEvents:'none' }}>
       {[...Array(6)].map((_,i) => (
-        <div key={i} style={{ position:'absolute', width: i%2===0 ? '2px' : '1px', height: `${40+i*15}px`, background: '#ffb400', left: `${10+i*16}%`, bottom: '-10px', opacity: 0, animation: `particleFloat ${1.2+i*0.3}s ease-out ${i*0.15}s forwards`, borderRadius: '1px' }}/>
+        <div key={i} style={{ position:'absolute', width: i%2===0 ? '2px' : '1px', height: `${40+i*15}px`, background: '#25E0A3', left: `${10+i*16}%`, bottom: '-10px', opacity: 0, animation: `particleFloat ${1.2+i*0.3}s ease-out ${i*0.15}s forwards`, borderRadius: '1px' }}/>
       ))}
       {[...Array(6)].map((_,i) => (
-        <div key={i+6} style={{ position:'absolute', width: `${4+i*2}px`, height: `${4+i*2}px`, background: i%3===0 ? '#ffb400' : 'rgba(255,180,0,0.4)', left: `${15+i*14}%`, bottom: '-10px', opacity: 0, animation: `particleFloat ${1+i*0.25}s ease-out ${0.1+i*0.12}s forwards`, borderRadius: i%2===0 ? '50%' : '2px' }}/>
+        <div key={i+6} style={{ position:'absolute', width: `${4+i*2}px`, height: `${4+i*2}px`, background: i%3===0 ? '#25E0A3' : 'rgba(37,224,163,0.4)', left: `${15+i*14}%`, bottom: '-10px', opacity: 0, animation: `particleFloat ${1+i*0.25}s ease-out ${0.1+i*0.12}s forwards`, borderRadius: i%2===0 ? '50%' : '2px' }}/>
       ))}
     </div>
   )
@@ -396,21 +396,21 @@ export default function Result() {
     const NAMES = { pro_shooter: 'Sniper', golden_glove: 'Iron Fist', hand_of_god: 'Mano de Dios' }
     const items = Object.entries(duelReward).filter(([,v]) => v > 0)
     return (
-      <div style={{ height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'space-between', background:'#141414', padding:'3rem 2rem 4rem', animation:'missionBannerIn 0.4s ease forwards' }}>
+      <div style={{ height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'space-between', background:'#04120C', padding:'3rem 2rem 4rem', animation:'missionBannerIn 0.4s ease forwards' }}>
         <p style={{ fontSize:'0.65rem', color:'rgba(255,255,255,0.25)', letterSpacing:'3px', textTransform:'uppercase', margin:0 }}>⚔️ RETO GANADO</p>
 
         <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'2rem' }}>
           <span style={{ fontSize:'5rem', lineHeight:1 }}>🏆</span>
-          <h2 style={{ fontSize:'2.2rem', fontWeight:'900', color:'#ffb400', margin:0, textAlign:'center', letterSpacing:'-0.5px', textShadow:'0 0 30px rgba(255,180,0,0.5)', lineHeight:1.1 }}>
+          <h2 style={{ fontSize:'2.2rem', fontWeight:'900', color:'#25E0A3', margin:0, textAlign:'center', letterSpacing:'-0.5px', textShadow:'0 0 30px rgba(37,224,163,0.5)', lineHeight:1.1 }}>
             ¡Has ganado el reto!
           </h2>
           <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'0.75rem', width:'100%' }}>
             <p style={{ fontSize:'0.75rem', color:'rgba(255,255,255,0.3)', margin:0, letterSpacing:'1px' }}>SKILLS GANADAS</p>
             <div style={{ display:'flex', gap:'1rem', width:'100%', justifyContent:'center' }}>
               {items.map(([k, v]) => (
-                <div key={k} style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'6px', background:'rgba(255,180,0,0.1)', border:'1px solid rgba(255,180,0,0.3)', borderRadius:'14px', padding:'1.25rem 1rem' }}>
+                <div key={k} style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'6px', background:'rgba(37,224,163,0.1)', border:'1px solid rgba(37,224,163,0.3)', borderRadius:'14px', padding:'1.25rem 1rem' }}>
                   <span style={{ fontSize:'2rem' }}>{ICONS[k]}</span>
-                  <span style={{ fontSize:'1.5rem', fontWeight:'900', color:'#ffb400' }}>+{v}</span>
+                  <span style={{ fontSize:'1.5rem', fontWeight:'900', color:'#25E0A3' }}>+{v}</span>
                   <span style={{ fontSize:'0.7rem', color:'rgba(255,255,255,0.3)' }}>{NAMES[k]}</span>
                 </div>
               ))}
@@ -419,7 +419,7 @@ export default function Result() {
         </div>
 
         <button
-          style={{ background:'#ffb400', color:'#141414', border:'none', borderRadius:'12px', padding:'1.25rem', fontSize:'1.1rem', fontWeight:'900', cursor:'pointer', width:'100%', letterSpacing:'0.5px' }}
+          style={{ background:'#25E0A3', color:'#04120C', border:'none', borderRadius:'12px', padding:'1.25rem', fontSize:'1.1rem', fontWeight:'900', cursor:'pointer', width:'100%', letterSpacing:'0.5px' }}
           onClick={() => setShowDuelBanner(false)}
         >
           💰 Recoger recompensa
@@ -447,25 +447,25 @@ export default function Result() {
       falta_goals_10: '⚡', play_10: '🎮', secret: (() => { const doy = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000); return ['💥','⚡','🎯','🔥'][doy % 4] })(),
     }
     return (
-      <div style={{ height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'space-between', background:'#141414', padding:'3rem 2rem 4rem', animation:'missionBannerIn 0.4s ease forwards' }}>
+      <div style={{ height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'space-between', background:'#04120C', padding:'3rem 2rem 4rem', animation:'missionBannerIn 0.4s ease forwards' }}>
         <p style={{ fontSize:'0.65rem', color:'rgba(255,255,255,0.25)', letterSpacing:'3px', textTransform:'uppercase', margin:0 }}>MISIÓN COMPLETADA</p>
 
         <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'2rem' }}>
           <span style={{ fontSize:'5rem', lineHeight:1 }}>{missionIcons[mission.mission] || '⚡'}</span>
-          <h2 style={{ fontSize:'2.2rem', fontWeight:'900', color:'#ffb400', margin:0, textAlign:'center', letterSpacing:'-0.5px', textShadow:'0 0 30px rgba(255,180,0,0.4)', lineHeight:1.1 }}>
+          <h2 style={{ fontSize:'2.2rem', fontWeight:'900', color:'#25E0A3', margin:0, textAlign:'center', letterSpacing:'-0.5px', textShadow:'0 0 30px rgba(37,224,163,0.4)', lineHeight:1.1 }}>
             {missionNames[mission.mission] || mission.mission}
           </h2>
           <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'0.75rem', width:'100%' }}>
             <p style={{ fontSize:'0.75rem', color:'rgba(255,255,255,0.3)', margin:0, letterSpacing:'1px' }}>RECOMPENSA</p>
             <div style={{ display:'flex', gap:'1rem', width:'100%' }}>
-              <div style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'6px', background:'rgba(255,180,0,0.1)', border:'1px solid rgba(255,180,0,0.25)', borderRadius:'14px', padding:'1.25rem 1rem' }}>
+              <div style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'6px', background:'rgba(37,224,163,0.1)', border:'1px solid rgba(37,224,163,0.25)', borderRadius:'14px', padding:'1.25rem 1rem' }}>
                 <span style={{ fontSize:'2rem' }}>🎯</span>
-                <span style={{ fontSize:'1.5rem', fontWeight:'900', color:'#ffb400' }}>+{mission.snipers}</span>
+                <span style={{ fontSize:'1.5rem', fontWeight:'900', color:'#25E0A3' }}>+{mission.snipers}</span>
                 <span style={{ fontSize:'0.7rem', color:'rgba(255,255,255,0.3)' }}>Sniper</span>
               </div>
-              <div style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'6px', background:'rgba(255,180,0,0.1)', border:'1px solid rgba(255,180,0,0.25)', borderRadius:'14px', padding:'1.25rem 1rem' }}>
+              <div style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'6px', background:'rgba(37,224,163,0.1)', border:'1px solid rgba(37,224,163,0.25)', borderRadius:'14px', padding:'1.25rem 1rem' }}>
                 <span style={{ fontSize:'2rem' }}>🧤</span>
-                <span style={{ fontSize:'1.5rem', fontWeight:'900', color:'#ffb400' }}>+{mission.gloves}</span>
+                <span style={{ fontSize:'1.5rem', fontWeight:'900', color:'#25E0A3' }}>+{mission.gloves}</span>
                 <span style={{ fontSize:'0.7rem', color:'rgba(255,255,255,0.3)' }}>Iron Fist</span>
               </div>
             </div>
@@ -479,7 +479,7 @@ export default function Result() {
             </p>
           )}
           <button
-            style={{ background:'#ffb400', color:'#141414', border:'none', borderRadius:'12px', padding:'1.25rem', fontSize:'1.1rem', fontWeight:'900', cursor:'pointer', width:'100%', letterSpacing:'0.5px' }}
+            style={{ background:'#25E0A3', color:'#04120C', border:'none', borderRadius:'12px', padding:'1.25rem', fontSize:'1.1rem', fontWeight:'900', cursor:'pointer', width:'100%', letterSpacing:'0.5px' }}
             onClick={handleClaimMission}
           >
             🎁 Recoger Skills
@@ -490,7 +490,7 @@ export default function Result() {
   }
 
   if (showReplay && replayCents !== null) return (
-    <div style={{ height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'space-between', background:'#141414', position:'relative', animation:'replayIn 0.3s ease forwards', padding:'3rem 2rem 2.5rem' }}>
+    <div style={{ height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'space-between', background:'#04120C', position:'relative', animation:'replayIn 0.3s ease forwards', padding:'3rem 2rem 2.5rem' }}>
 
       {/* Header */}
       <div style={{ display:'flex', alignItems:'center', gap:'8px' }}>
@@ -501,20 +501,20 @@ export default function Result() {
       {/* Nombre del ganador en grande */}
       <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'0.5rem' }}>
         <p style={{ fontSize:'0.75rem', color:'rgba(255,255,255,0.3)', letterSpacing:'2px', textTransform:'uppercase', margin:0, fontWeight:'600' }}>GANADOR</p>
-        <h1 style={{ fontSize:'2.8rem', fontWeight:'900', color:'#ffb400', margin:0, letterSpacing:'-1px', textAlign:'center', textShadow:'0 0 30px rgba(255,180,0,0.4)', lineHeight:1 }}>
+        <h1 style={{ fontSize:'2.8rem', fontWeight:'900', color:'#25E0A3', margin:0, letterSpacing:'-1px', textAlign:'center', textShadow:'0 0 30px rgba(37,224,163,0.4)', lineHeight:1 }}>
           {winnerName?.toUpperCase()}
         </h1>
-        <div style={{ background:'rgba(255,180,0,0.15)', border:'1px solid rgba(255,180,0,0.3)', borderRadius:'20px', padding:'4px 14px' }}>
-          <span style={{ fontSize:'0.8rem', fontWeight:'700', color:'#ffb400' }}>{goalTypeLabel}</span>
+        <div style={{ background:'rgba(37,224,163,0.15)', border:'1px solid rgba(37,224,163,0.3)', borderRadius:'20px', padding:'4px 14px' }}>
+          <span style={{ fontSize:'0.8rem', fontWeight:'700', color:'#25E0A3' }}>{goalTypeLabel}</span>
         </div>
       </div>
 
       {/* Cronómetro a cámara lenta */}
       <div style={{ position:'relative', display:'flex', flexDirection:'column', alignItems:'center' }}>
         {isLastFrame && (
-          <div style={{ position:'absolute', width:'180px', height:'180px', borderRadius:'50%', border:'3px solid #ffb400', animation:'replayRing 0.8s ease-out forwards', top:'50%', left:'50%', transform:'translate(-50%,-50%)' }}/>
+          <div style={{ position:'absolute', width:'180px', height:'180px', borderRadius:'50%', border:'3px solid #25E0A3', animation:'replayRing 0.8s ease-out forwards', top:'50%', left:'50%', transform:'translate(-50%,-50%)' }}/>
         )}
-        <div style={{ fontSize:'6rem', fontWeight:'900', color: isLastFrame ? '#ffb400' : 'rgba(255,255,255,0.85)', letterSpacing:'-3px', fontVariantNumeric:'tabular-nums', lineHeight:1, transition:'color 0.15s ease', textShadow: isLastFrame ? '0 0 50px rgba(255,180,0,0.7)' : 'none' }}>
+        <div style={{ fontSize:'6rem', fontWeight:'900', color: isLastFrame ? '#25E0A3' : 'rgba(255,255,255,0.85)', letterSpacing:'-3px', fontVariantNumeric:'tabular-nums', lineHeight:1, transition:'color 0.15s ease', textShadow: isLastFrame ? '0 0 50px rgba(37,224,163,0.7)' : 'none' }}>
           {String(replaySecs).padStart(2,'0')}
           <span style={{ fontSize:'4.5rem', opacity:0.5, margin:'0 3px' }}>:</span>
           {String(replayCentsDisplay).padStart(2,'0')}
@@ -526,12 +526,12 @@ export default function Result() {
       <div style={{ display:'flex', alignItems:'center', gap:'1.5rem', background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:'16px', padding:'1rem 2rem' }}>
         <div style={{ textAlign:'center' }}>
           <p style={{ fontSize:'0.65rem', color:'rgba(255,255,255,0.3)', margin:'0 0 4px', fontWeight:'700' }}>{isP1 ? player.username.toUpperCase() : opponent?.username.toUpperCase()}</p>
-          <span style={{ fontSize:'2.5rem', fontWeight:'900', color: match.winner_id === match.player1_id ? '#ffb400' : 'rgba(255,255,255,0.5)' }}>{match.score_p1}</span>
+          <span style={{ fontSize:'2.5rem', fontWeight:'900', color: match.winner_id === match.player1_id ? '#25E0A3' : 'rgba(255,255,255,0.5)' }}>{match.score_p1}</span>
         </div>
         <span style={{ fontSize:'0.9rem', color:'rgba(255,255,255,0.2)', fontWeight:'700' }}>—</span>
         <div style={{ textAlign:'center' }}>
           <p style={{ fontSize:'0.65rem', color:'rgba(255,255,255,0.3)', margin:'0 0 4px', fontWeight:'700' }}>{isP1 ? opponent?.username.toUpperCase() : player.username.toUpperCase()}</p>
-          <span style={{ fontSize:'2.5rem', fontWeight:'900', color: match.winner_id === match.player2_id ? '#ffb400' : 'rgba(255,255,255,0.5)' }}>{match.score_p2}</span>
+          <span style={{ fontSize:'2.5rem', fontWeight:'900', color: match.winner_id === match.player2_id ? '#25E0A3' : 'rgba(255,255,255,0.5)' }}>{match.score_p2}</span>
         </div>
       </div>
 
@@ -566,7 +566,7 @@ export default function Result() {
 
         <div style={{ ...styles.scoreRow, animation: 'slideUp 0.4s ease 0.2s both' }}>
           <div style={styles.scoreBlock}>
-            <span style={{ ...styles.scoreName, color: won ? '#ffb400' : 'rgba(255,255,255,0.5)' }}>{player.username}</span>
+            <span style={{ ...styles.scoreName, color: won ? '#25E0A3' : 'rgba(255,255,255,0.5)' }}>{player.username}</span>
             <span style={{ ...styles.scoreNum, color: won ? '#fff' : 'rgba(255,255,255,0.4)' }}>{myScore}</span>
           </div>
           <div style={styles.scoreDivider} />
@@ -582,7 +582,7 @@ export default function Result() {
           <>
             <div style={styles.statRow}>
               <span style={styles.statLabel}>puntos de liga</span>
-              <span style={{ ...styles.statVal, color: '#ffb400' }}>+{pointsEarned}</span>
+              <span style={{ ...styles.statVal, color: '#25E0A3' }}>+{pointsEarned}</span>
             </div>
             <div style={styles.statDivider} />
           </>
@@ -667,10 +667,10 @@ export default function Result() {
 }
 
 const styles = {
-  container: { height:'100%', display:'flex', flexDirection:'column', justifyContent:'space-between', padding:'2.5rem 1.75rem 3.5rem', background:'#141414', position:'relative', overflow:'hidden' },
+  container: { height:'100%', display:'flex', flexDirection:'column', justifyContent:'space-between', padding:'2.5rem 1.75rem 3.5rem', background:'#04120C', position:'relative', overflow:'hidden' },
   heroArea: { display:'flex', flexDirection:'column', gap:'1rem', marginTop:'1rem' },
-  victoryLabel: { fontSize:'3.5rem', fontWeight:'900', color:'#ffb400', letterSpacing:'-2px', lineHeight:1, animation:'victoryFlash 0.7s ease forwards' },
-  victoryLine: { height:'3px', background:'#ffb400', borderRadius:'2px', width:0 },
+  victoryLabel: { fontSize:'3.5rem', fontWeight:'900', color:'#25E0A3', letterSpacing:'-2px', lineHeight:1, animation:'victoryFlash 0.7s ease forwards' },
+  victoryLine: { height:'3px', background:'#25E0A3', borderRadius:'2px', width:0 },
   defeatLabel: { fontSize:'3.5rem', fontWeight:'900', color:'rgba(255,68,68,0.7)', letterSpacing:'-2px', lineHeight:1 },
   drawLabel: { fontSize:'3rem', fontWeight:'900', color:'rgba(255,255,255,0.5)', letterSpacing:'-2px', lineHeight:1, animation:'slideUp 0.5s ease forwards' },
   scoreRow: { display:'flex', alignItems:'center', gap:'1.5rem' },
@@ -684,13 +684,13 @@ const styles = {
   statVal: { fontSize:'0.9rem', fontWeight:'700', color:'#fff' },
   statDivider: { height:'1px', background:'rgba(255,255,255,0.05)' },
   btnGroup: { display:'flex', flexDirection:'column', gap:'0.75rem' },
-  btnPrimary: { background:'#ffb400', color:'#141414', border:'none', borderRadius:'12px', padding:'1.1rem', fontSize:'1rem', fontWeight:'800', cursor:'pointer', width:'100%', letterSpacing:'0.5px' },
+  btnPrimary: { background:'#25E0A3', color:'#04120C', border:'none', borderRadius:'12px', padding:'1.1rem', fontSize:'1rem', fontWeight:'800', cursor:'pointer', width:'100%', letterSpacing:'0.5px' },
   btnSecondary: { background:'transparent', color:'rgba(255,255,255,0.25)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:'12px', padding:'0.9rem', fontSize:'0.9rem', cursor:'pointer', width:'100%' },
-  btnRematch: { background:'rgba(255,180,0,0.1)', border:'1px solid rgba(255,180,0,0.3)', borderRadius:'12px', padding:'1rem', fontSize:'1rem', fontWeight:'800', color:'#ffb400', cursor:'pointer', width:'100%' },
+  btnRematch: { background:'rgba(37,224,163,0.1)', border:'1px solid rgba(37,224,163,0.3)', borderRadius:'12px', padding:'1rem', fontSize:'1rem', fontWeight:'800', color:'#25E0A3', cursor:'pointer', width:'100%' },
   btnShare: { display:'block', textAlign:'center', background:'rgba(37,211,102,0.1)', border:'1px solid rgba(37,211,102,0.3)', borderRadius:'12px', padding:'1rem', fontSize:'1rem', fontWeight:'800', color:'#25d366', cursor:'pointer', width:'100%', textDecoration:'none', boxSizing:'border-box' },
   rematchBox: { background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:'14px', padding:'1rem', display:'flex', flexDirection:'column', gap:'0.75rem' },
   rematchTitle: { fontSize:'0.9rem', fontWeight:'700', color:'rgba(255,255,255,0.7)', textAlign:'center', margin:0 },
   rematchBtns: { display:'flex', gap:'0.75rem' },
-  btnRematchAccept: { flex:1, background:'#ffb400', color:'#141414', border:'none', borderRadius:'10px', padding:'0.85rem', fontSize:'0.95rem', fontWeight:'800', cursor:'pointer' },
+  btnRematchAccept: { flex:1, background:'#25E0A3', color:'#04120C', border:'none', borderRadius:'10px', padding:'0.85rem', fontSize:'0.95rem', fontWeight:'800', cursor:'pointer' },
   btnRematchReject: { flex:1, background:'transparent', color:'rgba(255,255,255,0.3)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:'10px', padding:'0.85rem', fontSize:'0.9rem', cursor:'pointer' },
 }

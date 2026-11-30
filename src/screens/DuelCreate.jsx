@@ -167,7 +167,7 @@ export default function DuelCreate() {
       {selectedOpponent && (
         <div style={styles.wagerArea}>
           <div style={styles.opponentBanner}>
-            <span>Retando a <strong style={{ color: '#ffb400' }}>{selectedOpponent.username}</strong></span>
+            <span>Retando a <strong style={{ color: '#25E0A3' }}>{selectedOpponent.username}</strong></span>
             <button style={styles.changeBtn} onClick={() => setSelectedOpponent(null)}>Cambiar</button>
           </div>
 
@@ -211,7 +211,7 @@ export default function DuelCreate() {
 }
 
 const styles = {
-  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#141414', overflow: 'hidden' },
+  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#04120C', overflow: 'hidden' },
   header: { padding: '2.5rem 1.75rem 1rem', flexShrink: 0 },
   backBtn: { background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.25)', fontSize: '0.8rem', cursor: 'pointer', padding: 0, marginBottom: '1rem' },
   title: { fontSize: '1.8rem', fontWeight: '900', color: '#fff', margin: 0, letterSpacing: '-1px' },
@@ -221,15 +221,15 @@ const styles = {
   candidateName: { fontSize: '0.95rem', fontWeight: '700' },
   candidateStock: { display: 'flex', gap: '0.75rem', fontSize: '0.8rem', color: 'rgba(255,255,255,0.5)' },
   wagerArea: { flex: 1, overflowY: 'auto', padding: '0 1.75rem 2rem', display: 'flex', flexDirection: 'column', gap: '1rem' },
-  opponentBanner: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255,180,0,0.08)', border: '1px solid rgba(255,180,0,0.2)', borderRadius: '12px', padding: '1rem', color: '#fff', fontSize: '0.95rem' },
+  opponentBanner: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(37,224,163,0.08)', border: '1px solid rgba(37,224,163,0.2)', borderRadius: '12px', padding: '1rem', color: '#fff', fontSize: '0.95rem' },
   changeBtn: { background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem', cursor: 'pointer', textDecoration: 'underline' },
   wagerHint: { fontSize: '0.8rem', color: 'rgba(255,255,255,0.35)', margin: 0, lineHeight: 1.4 },
   wagerRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: '12px', padding: '0.9rem 1rem' },
   wagerLabel: { display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#fff', fontSize: '0.9rem', fontWeight: '700' },
   wagerMax: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.3)', fontWeight: '500', marginLeft: '0.25rem' },
   wagerControls: { display: 'flex', alignItems: 'center', gap: '0.75rem' },
-  wagerBtn: { width: '32px', height: '32px', borderRadius: '8px', border: '1px solid rgba(255,180,0,0.3)', background: 'rgba(255,180,0,0.1)', color: '#ffb400', fontSize: '1.1rem', fontWeight: '900', cursor: 'pointer' },
+  wagerBtn: { width: '32px', height: '32px', borderRadius: '8px', border: '1px solid rgba(37,224,163,0.3)', background: 'rgba(37,224,163,0.1)', color: '#25E0A3', fontSize: '1.1rem', fontWeight: '900', cursor: 'pointer' },
   wagerAmount: { fontSize: '1.1rem', fontWeight: '900', color: '#fff', minWidth: '20px', textAlign: 'center' },
   errorText: { fontSize: '0.8rem', color: '#ff4444', margin: 0, textAlign: 'center' },
-  sendBtn: { background: '#ffb400', color: '#141414', border: 'none', borderRadius: '12px', padding: '1.1rem', fontSize: '1rem', fontWeight: '900', cursor: 'pointer', marginTop: '0.5rem' },
+  sendBtn: { background: '#25E0A3', color: '#04120C', border: 'none', borderRadius: '12px', padding: '1.1rem', fontSize: '1rem', fontWeight: '900', cursor: 'pointer', marginTop: '0.5rem' },
 }

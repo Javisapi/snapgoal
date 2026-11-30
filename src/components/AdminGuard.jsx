@@ -23,7 +23,7 @@ export default function AdminGuard({ children }) {
   }, [])
 
   if (checking) return (
-    <div style={{ height:'100%', display:'flex', alignItems:'center', justifyContent:'center', background:'#141414' }}>
+    <div style={{ height:'100%', display:'flex', alignItems:'center', justifyContent:'center', background:'#04120C' }}>
       <p style={{ color:'rgba(255,255,255,0.3)', fontSize:'0.9rem' }}>Verificando acceso...</p>
     </div>
   )

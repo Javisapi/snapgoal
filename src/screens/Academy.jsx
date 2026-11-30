@@ -19,7 +19,7 @@ async function getPlayer() {
 
 const DIFFICULTIES = [
   { id: 'amateur', label: 'Amateur', color: '#22c55e', desc: 'Sin restricción de ventana' },
-  { id: 'national', label: 'National Class', color: '#ffb400', desc: 'Centésima entre 20–80' },
+  { id: 'national', label: 'National Class', color: '#25E0A3', desc: 'Centésima entre 20–80' },
   { id: 'world_class', label: 'World Class', color: '#ff4444', desc: 'Centésima entre 40–60' },
 ]
 
@@ -109,21 +109,21 @@ export default function Academy() {
             <p style={styles.infoSub}>🥅 Penalties</p>
             <p style={styles.infoText}>Elige par o impar y para el cronómetro. Para marcar gol la centésima final ha de ser del tipo elegido (par o impar).</p>
             <p style={styles.infoText}>• <strong style={{color:'#22c55e'}}>Amateur</strong> — solo acertar par/impar, sin restricción de centésima.</p>
-            <p style={styles.infoText}>• <strong style={{color:'#ffb400'}}>National Class</strong> — acertar par/impar y centésima entre 20–80.</p>
+            <p style={styles.infoText}>• <strong style={{color:'#25E0A3'}}>National Class</strong> — acertar par/impar y centésima entre 20–80.</p>
             <p style={styles.infoText}>• <strong style={{color:'#ff4444'}}>World Class</strong> — acertar par/impar y centésima entre 40–60.</p>
           </div>
           <div style={styles.infoSection}>
             <p style={styles.infoSub}>🧤 Faltas</p>
             <p style={styles.infoText}>El sistema elige una barrera aleatoria. Para marcar gol la centésima final ha de caer dentro de la ventana.</p>
             <p style={styles.infoText}>• <strong style={{color:'#22c55e'}}>Amateur</strong> — ventana de 15 centésimas (ej: 20–35).</p>
-            <p style={styles.infoText}>• <strong style={{color:'#ffb400'}}>National Class</strong> — ventana de 10 centésimas (ej: 20–30).</p>
+            <p style={styles.infoText}>• <strong style={{color:'#25E0A3'}}>National Class</strong> — ventana de 10 centésimas (ej: 20–30).</p>
             <p style={styles.infoText}>• <strong style={{color:'#ff4444'}}>World Class</strong> — ventana de 5 centésimas (ej: 20–25).</p>
           </div>
           <div style={styles.infoSection}>
             <p style={styles.infoSub}>📊 Estadísticas</p>
             <p style={styles.infoText}>• <strong style={{color:'#fff'}}>%</strong> — porcentaje de acierto acumulado desde el primer entrenamiento.</p>
             <p style={styles.infoText}>• <strong style={{color:'#fff'}}>G/T</strong> — goles marcados sobre total de tiros.</p>
-            <p style={styles.infoText}>• <strong style={{color:'#ffb400'}}>🔥N</strong> — mejor racha de goles consecutivos conseguida hasta la fecha.</p>
+            <p style={styles.infoText}>• <strong style={{color:'#25E0A3'}}>🔥N</strong> — mejor racha de goles consecutivos conseguida hasta la fecha.</p>
           </div>
         </div>
       )}
@@ -193,11 +193,11 @@ export default function Academy() {
 }
 
 const styles = {
-  container: { height:'100%', display:'flex', flexDirection:'column', padding:'3.5rem 1.5rem 2rem', background:'#141414', overflowY:'auto', animation:'academyIn 0.4s ease forwards' },
+  container: { height:'100%', display:'flex', flexDirection:'column', padding:'3.5rem 1.5rem 2rem', background:'#04120C', overflowY:'auto', animation:'academyIn 0.4s ease forwards' },
   header: { display:'flex', alignItems:'center', gap:'1rem', marginBottom:'0.5rem' },
   back: { background:'transparent', border:'none', color:'rgba(255,255,255,0.4)', fontSize:'1.4rem', cursor:'pointer', padding:0 },
   title: { fontSize:'2rem', fontWeight:'900', color:'#fff', letterSpacing:'-1px', lineHeight:1 },
-  titleLine: { height:'3px', width:'36px', background:'#ffb400', borderRadius:'2px', marginTop:'3px' },
+  titleLine: { height:'3px', width:'36px', background:'#25E0A3', borderRadius:'2px', marginTop:'3px' },
   subtitle: { fontSize:'0.82rem', color:'rgba(255,255,255,0.3)', margin:'0 0 1.5rem', letterSpacing:'0.3px' },
   section: { marginBottom:'1.5rem' },
   sectionTitle: { fontSize:'0.75rem', fontWeight:'800', color:'rgba(255,255,255,0.4)', letterSpacing:'1.5px', textTransform:'uppercase', margin:'0 0 0.75rem' },
@@ -207,15 +207,15 @@ const styles = {
   diffBadge: { fontSize:'0.78rem', fontWeight:'800', border:'1px solid', borderRadius:'6px', padding:'2px 8px', width:'fit-content', letterSpacing:'0.3px' },
   diffDesc: { fontSize:'0.72rem', color:'rgba(255,255,255,0.3)' },
   diffStats: { display:'flex', alignItems:'center', gap:'8px' },
-  diffPct: { fontSize:'1rem', fontWeight:'900', color:'#ffb400' },
+  diffPct: { fontSize:'1rem', fontWeight:'900', color:'#25E0A3' },
   diffTotal: { fontSize:'0.7rem', color:'rgba(255,255,255,0.3)' },
   diffNew: { fontSize:'0.72rem', color:'rgba(255,255,255,0.2)', fontStyle:'italic' },
   infoBtn: { background:'transparent', border:'1px solid rgba(255,255,255,0.08)', borderRadius:'10px', padding:'0.6rem 1rem', color:'rgba(255,255,255,0.35)', fontSize:'0.78rem', cursor:'pointer', width:'100%', textAlign:'left', marginBottom:'0.75rem' },
   infoBox: { background:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.07)', borderRadius:'14px', padding:'1rem', marginBottom:'1rem' },
   infoTitle: { fontSize:'0.75rem', fontWeight:'800', color:'rgba(255,255,255,0.5)', letterSpacing:'1px', textTransform:'uppercase', margin:'0 0 0.75rem' },
   infoSection: { marginBottom:'0.75rem' },
-  infoSub: { fontSize:'0.82rem', fontWeight:'800', color:'#ffb400', margin:'0 0 0.35rem' },
+  infoSub: { fontSize:'0.82rem', fontWeight:'800', color:'#25E0A3', margin:'0 0 0.35rem' },
   infoText: { fontSize:'0.78rem', color:'rgba(255,255,255,0.45)', lineHeight:1.5, margin:'0 0 0.2rem' },
-  streakBadge: { fontSize:'0.78rem', fontWeight:'800', color:'#ffb400' },
+  streakBadge: { fontSize:'0.78rem', fontWeight:'800', color:'#25E0A3' },
   diffArrow: { fontSize:'1.2rem', color:'rgba(255,255,255,0.2)' },
 }

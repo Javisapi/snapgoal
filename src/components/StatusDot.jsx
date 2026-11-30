@@ -1,6 +1,6 @@
 const COLORS = {
   idle:    { bg: '#00c850', shadow: 'rgba(0,200,80,0.6)' },
-  playing: { bg: '#ffb400', shadow: 'rgba(255,180,0,0.6)' },
+  playing: { bg: '#25E0A3', shadow: 'rgba(37,224,163,0.6)' },
   offline: { bg: '#444', shadow: 'transparent' },
 }
 

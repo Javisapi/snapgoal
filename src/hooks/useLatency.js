@@ -25,8 +25,8 @@ export function useLatency() {
   function getColor(ms) {
     if (ms === null) return 'rgba(255,255,255,0.2)'
     if (ms < 80) return '#00c853'
-    if (ms < 150) return '#ffb400'
-    if (ms < 300) return '#ff6d00'
+    if (ms < 150) return '#25E0A3'
+    if (ms < 300) return '#12A074'
     return '#ff4444'
   }
 
