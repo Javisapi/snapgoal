@@ -106,31 +106,31 @@ export default function Academy() {
         <div style={styles.infoBox}>
           <p style={styles.infoTitle}>Cómo funciona</p>
           <div style={styles.infoSection}>
-            <p style={styles.infoSub}>🥅 Penalties</p>
+            <p style={styles.infoSub}>Penalties</p>
             <p style={styles.infoText}>Elige par o impar y para el cronómetro. Para marcar gol la centésima final ha de ser del tipo elegido (par o impar).</p>
             <p style={styles.infoText}>• <strong style={{color:'#22c55e'}}>Amateur</strong> — solo acertar par/impar, sin restricción de centésima.</p>
             <p style={styles.infoText}>• <strong style={{color:'#25E0A3'}}>National Class</strong> — acertar par/impar y centésima entre 20–80.</p>
             <p style={styles.infoText}>• <strong style={{color:'#ff4444'}}>World Class</strong> — acertar par/impar y centésima entre 40–60.</p>
           </div>
           <div style={styles.infoSection}>
-            <p style={styles.infoSub}>🧤 Faltas</p>
+            <p style={styles.infoSub}>Faltas</p>
             <p style={styles.infoText}>El sistema elige una barrera aleatoria. Para marcar gol la centésima final ha de caer dentro de la ventana.</p>
             <p style={styles.infoText}>• <strong style={{color:'#22c55e'}}>Amateur</strong> — ventana de 15 centésimas (ej: 20–35).</p>
             <p style={styles.infoText}>• <strong style={{color:'#25E0A3'}}>National Class</strong> — ventana de 10 centésimas (ej: 20–30).</p>
             <p style={styles.infoText}>• <strong style={{color:'#ff4444'}}>World Class</strong> — ventana de 5 centésimas (ej: 20–25).</p>
           </div>
           <div style={styles.infoSection}>
-            <p style={styles.infoSub}>📊 Estadísticas</p>
+            <p style={styles.infoSub}>Estadísticas</p>
             <p style={styles.infoText}>• <strong style={{color:'#fff'}}>%</strong> — porcentaje de acierto acumulado desde el primer entrenamiento.</p>
             <p style={styles.infoText}>• <strong style={{color:'#fff'}}>G/T</strong> — goles marcados sobre total de tiros.</p>
-            <p style={styles.infoText}>• <strong style={{color:'#25E0A3'}}>🔥N</strong> — mejor racha de goles consecutivos conseguida hasta la fecha.</p>
+            <p style={styles.infoText}>• <strong style={{color:'#25E0A3'}}>N</strong> — mejor racha de goles consecutivos conseguida hasta la fecha.</p>
           </div>
         </div>
       )}
 
       {/* PENALTIES */}
       <div style={styles.section}>
-        <p style={styles.sectionTitle}>🥅 Penalties</p>
+        <p style={styles.sectionTitle}>Penalties</p>
         <div style={styles.diffList}>
           {DIFFICULTIES.map(d => {
             const s = getStats('penalty', d.id)
@@ -145,7 +145,7 @@ export default function Academy() {
                     <>
                       <span style={styles.diffPct}>{s.pct}%</span>
                       <span style={styles.diffTotal}>{s.goals}/{s.total_shots}</span>
-                      {getStreak('penalty', d.id) > 0 && <span style={styles.streakBadge}>🔥{getStreak('penalty', d.id)}</span>}
+                      {getStreak('penalty', d.id) > 0 && <span style={styles.streakBadge}>{getStreak('penalty', d.id)}</span>}
                     </>
                   ) : (
                     <span style={styles.diffNew}>Nuevo</span>
@@ -160,7 +160,7 @@ export default function Academy() {
 
       {/* FALTAS */}
       <div style={styles.section}>
-        <p style={styles.sectionTitle}>🧤 Faltas</p>
+        <p style={styles.sectionTitle}>Faltas</p>
         <div style={styles.diffList}>
           {DIFFICULTIES.map(d => {
             const s = getStats('falta', d.id)
@@ -176,7 +176,7 @@ export default function Academy() {
                     <>
                       <span style={styles.diffPct}>{s.pct}%</span>
                       <span style={styles.diffTotal}>{s.goals}/{s.total_shots}</span>
-                      {getStreak('falta', d.id) > 0 && <span style={styles.streakBadge}>🔥{getStreak('falta', d.id)}</span>}
+                      {getStreak('falta', d.id) > 0 && <span style={styles.streakBadge}>{getStreak('falta', d.id)}</span>}
                     </>
                   ) : (
                     <span style={styles.diffNew}>Nuevo</span>

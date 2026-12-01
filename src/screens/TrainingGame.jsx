@@ -145,12 +145,12 @@ export default function TrainingGame() {
       const window = PENALTY_WINDOWS[difficulty]
       const inWindow = window ? (cents >= window.min && cents <= window.max) : true
       gol = parImpar && inWindow
-      if (gol) msg = `⚽ GOL — ${cents} (${choice}, dentro de ventana)`
-      else if (!parImpar) msg = `🥅 Fallo — ${cents} (no era ${choice})`
-      else msg = `🥅 Fallo — ${cents} (fuera de ventana ${window?.min}–${window?.max})`
+      if (gol) msg = `GOL — ${cents} (${choice}, dentro de ventana)`
+      else if (!parImpar) msg = `Fallo — ${cents} (no era ${choice})`
+      else msg = `Fallo — ${cents} (fuera de ventana ${window?.min}–${window?.max})`
     } else {
       gol = cents >= barrier.min && cents <= barrier.max
-      msg = gol ? `⚽ GOL — ${cents} (en ${barrier.min}–${barrier.max})` : `🧤 Fallo — ${cents} (fuera de ${barrier.min}–${barrier.max})`
+      msg = gol ? `GOL — ${cents} (en ${barrier.min}–${barrier.max})` : `Fallo — ${cents} (fuera de ${barrier.min}–${barrier.max})`
     }
 
     setFlash(gol ? 'goal' : 'miss')
@@ -202,7 +202,7 @@ export default function TrainingGame() {
         <button style={styles.back} onClick={() => navigate('/academy')}>←</button>
         <div>
           <span style={{...styles.diffTag, color: diffColor, borderColor: diffColor, background: `${diffColor}15`}}>{DIFF_LABELS[difficulty]}</span>
-          <div style={styles.typeLabel}>{type === 'penalty' ? '🥅 Penalty' : '🧤 Falta'}</div>
+          <div style={styles.typeLabel}>{type === 'penalty' ? 'Penalty' : 'Falta'}</div>
         </div>
         <div style={styles.sessionStats}>
           <span style={styles.statChip}>{sessionStats.goals}/{sessionStats.shots}</span>

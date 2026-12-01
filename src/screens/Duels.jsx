@@ -14,14 +14,14 @@ async function getPlayer() {
 }
 
 const ITEM_LABELS = { pro_shooter: 'Sniper', golden_glove: 'Iron Fist', hand_of_god: 'Mano de Dios' }
-const ITEM_ICONS = { pro_shooter: '🎯', golden_glove: '🧤', hand_of_god: '🙏' }
+const ITEM_ICONS = { pro_shooter: 'Sniper', golden_glove: 'Guante', hand_of_god: 'Mano' }
 const STATUS_LABELS = { pending: 'Pendiente', accepted: 'Aceptado', rejected: 'Rechazado', expired: 'Expirado', completed: 'Completado', cancelled: 'Cancelado' }
 
 function formatWager(wager) {
   if (!wager) return ''
   return Object.entries(wager)
     .filter(([, v]) => v > 0)
-    .map(([k, v]) => `${ITEM_ICONS[k] || ''}${v}`)
+    .map(([k, v]) => `${v}× ${ITEM_LABELS[k] || k}`)
     .join(' ')
 }
 
@@ -203,7 +203,7 @@ export default function Duels() {
     <div style={styles.container}>
       <div style={styles.header}>
         <button style={styles.backBtn} onClick={() => navigate('/')}>← volver</button>
-        <h1 style={styles.title}>⚔️ Mis Retos</h1>
+        <h1 style={styles.title}>Mis Retos</h1>
         <div style={styles.tabs}>
           <button style={{...styles.tab, ...(tab==='pending' ? styles.tabActive : {})}} onClick={() => setTab('pending')}>Pendientes</button>
           <button style={{...styles.tab, ...(tab==='history' ? styles.tabActive : {})}} onClick={() => setTab('history')}>Historial</button>
@@ -276,12 +276,12 @@ export default function Duels() {
                       </div>
                       {d.match_id ? (
                         <button style={styles.acceptBtn} onClick={() => navigate('/announce/' + d.match_id)}>
-                          ▶️ Entrar al partido
+                          ▶Entrar al partido
                         </button>
                       ) : (
                         <>
                           {opponentReady && !iAmReady && (
-                            <p style={{ fontSize: '0.78rem', color: '#25E0A3', margin: 0 }}>🔥 {d.other_username} ya está listo. ¡Pulsa Jugar antes de que pase el turno! ({secondsLeft}s)</p>
+                            <p style={{ fontSize: '0.78rem', color: '#25E0A3', margin: 0 }}>{d.other_username} ya está listo. ¡Pulsa Jugar antes de que pase el turno! ({secondsLeft}s)</p>
                           )}
                           {iAmReady && !opponentReady && (
                             <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.4)', margin: 0 }}>⏳ Esperando a que {d.other_username} confirme... ({secondsLeft}s)</p>
@@ -291,7 +291,7 @@ export default function Duels() {
                             disabled={busyId === d.id || iAmReady}
                             onClick={() => markReady(d)}
                           >
-                            {busyId === d.id ? '...' : iAmReady ? 'Esperando...' : '▶️ Jugar'}
+                            {busyId === d.id ? '...' : iAmReady ? 'Esperando...' : '▶Jugar'}
                           </button>
                         </>
                       )}
@@ -361,7 +361,7 @@ export default function Duels() {
         )}
       </div>
 
-      <button style={styles.newDuelBtn} onClick={() => navigate('/duel/new')}>⚔️ Retar a alguien</button>
+      <button style={styles.newDuelBtn} onClick={() => navigate('/duel/new')}>Retar a alguien</button>
 
       {confirmModal && (
         <div style={styles.modalOverlay}>

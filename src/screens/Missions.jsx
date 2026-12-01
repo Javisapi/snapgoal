@@ -12,12 +12,12 @@ async function getPlayer() {
 }
 
 const MISSION_META = {
-  win_streak_3:    { name: 'Hat-Trick de Victorias', desc: 'Gana 3 partidos seguidos sin perder', icon: '🏆', reward: '1 🎯 + 1 🧤' },
-  goals_20:        { name: 'Beast Mode',             desc: 'Mete 30 goles en un día',            icon: '💥', reward: '1 🎯 + 1 🧤' },
-  clean_sheet_win: { name: 'Muralla Infranqueable',  desc: 'Gana sin recibir ningún gol',        icon: '🛡️', reward: '1 🎯 + 1 🧤' },
-  falta_goals_10:  { name: 'Sniper de Élite',        desc: 'Mete 15 goles de falta hoy',         icon: '⚡', reward: '1 🎯 + 1 🧤' },
-  play_10:         { name: 'Maratoniano',             desc: 'Juega 25 partidos completados hoy',  icon: '🎮', reward: '1 🎯 + 1 🧤' },
-  secret:          { name: '???',                     desc: 'Completa 2 misiones para descubrir', icon: '🔒', reward: '2 🎯 + 2 🧤' },
+  win_streak_3:    { name: 'Hat-Trick de Victorias', desc: 'Gana 3 partidos seguidos sin perder', icon: '🏆', reward: '1 + 1 ' },
+  goals_20:        { name: 'Beast Mode',             desc: 'Mete 30 goles en un día',            icon: '💥', reward: '1 + 1 ' },
+  clean_sheet_win: { name: 'Muralla Infranqueable',  desc: 'Gana sin recibir ningún gol',        icon: '🛡️', reward: '1 + 1 ' },
+  falta_goals_10:  { name: 'Sniper de Élite',        desc: 'Mete 15 goles de falta hoy',         icon: '⚡', reward: '1 + 1 ' },
+  play_10:         { name: 'Maratoniano',             desc: 'Juega 25 partidos completados hoy',  icon: '🎮', reward: '1 + 1 ' },
+  secret:          { name: '???',                     desc: 'Completa 2 misiones para descubrir', icon: '🔒', reward: '2 + 2 ' },
 }
 
 const SECRET_TYPES = [
@@ -101,7 +101,7 @@ export default function Missions() {
   const nextMilestone = currentStreak === 0 ? 5 : posInCycle === 0 ? currentStreak + 5 : Math.ceil(currentStreak / 5) * 5
   const daysToMilestone = nextMilestone - currentStreak
   const milestoneRewardTimes = nextMilestone / 5
-  const milestoneReward = `${milestoneRewardTimes + 1} 🎯 + ${milestoneRewardTimes + 1} 🧤`
+  const milestoneReward = `${milestoneRewardTimes + 1} + ${milestoneRewardTimes + 1} `
 
   const completedToday = missions.filter(m => m.completed).length
   const secretUnlocked = completedToday >= 2
@@ -118,7 +118,7 @@ export default function Missions() {
     <div style={styles.container}>
       <div style={styles.header}>
         <button style={styles.backBtn} onClick={() => navigate('/')}>←</button>
-        <h1 style={styles.title}>🏟️ Vestuario</h1>
+        <h1 style={styles.title}>Vestuario</h1>
         <div style={{ width: '36px' }} />
       </div>
 
@@ -292,8 +292,8 @@ export default function Missions() {
             <span style={styles.missionIcon}>🔒</span>
             <div style={styles.missionInfo}>
               <p style={styles.missionName}>Catenaccio</p>
-              <p style={styles.missionDesc}>Protege tu cuenta con email y recibe 5 🎯 + 5 🧤</p>
-              <p style={styles.missionReward}>5 🎯 + 5 🧤 — recompensa única</p>
+              <p style={styles.missionDesc}>Protege tu cuenta con email y recibe 5 + 5 </p>
+              <p style={styles.missionReward}>5 + 5 — recompensa única</p>
             </div>
           </div>
           <button style={styles.btnCatenaccio} onClick={() => navigate('/?protect=1')}>

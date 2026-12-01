@@ -298,8 +298,8 @@ export default function Game() {
         if (updated.hand_of_god_state?.used && !handOfGodFlashShownRef.current && !iAmTheShooterRef.current) {
           handOfGodFlashShownRef.current = true
           const hog = updated.hand_of_god_state
-          setLastPlay({ emoji: '🙏', label: `🙏 ${hog.player} usó la Mano de Dios: :${String(hog.from).padStart(2,'0')} → :${String(hog.to).padStart(2,'0')}` })
-          triggerFlash('hog', '🙏 MANO DE DIOSSS')
+          setLastPlay({ emoji: '🙏', label: `${hog.player} usó la Mano de Dios: :${String(hog.from).padStart(2,'0')} → :${String(hog.to).padStart(2,'0')}` })
+          triggerFlash('hog', 'MANO DE DIOSSS')
         }
 
         // Detectar estado del Iron Fist
@@ -716,12 +716,12 @@ export default function Game() {
       await supabase.from('matches').update(update).eq('id', matchId)
       if (!runningRef.current || processingRef.current) return
       if (newYellow >= 2) {
-        setWarning({ type: 'red', text: `🟥 2 amarillas = Roja a ${p.username} — gol para el rival` })
+        setWarning({ type: 'red', text: `2 amarillas = Roja a ${p.username} — gol para el rival` })
         triggerFlash('red', 'ROJA')
         stopTimer(true)
       } else {
         triggerFlash('yellow', 'AMARILLA')
-        setWarning({ type: 'yellow', text: `🟨 Tarjeta amarilla a ${p.username} — para antes de 5s` })
+        setWarning({ type: 'yellow', text: `Tarjeta amarilla a ${p.username} — para antes de 5s` })
       }
     }, 2000)
 
@@ -729,7 +729,7 @@ export default function Game() {
       if (!runningRef.current || processingRef.current) return
       const p = playerRef.current
       triggerFlash('red', 'ROJA')
-      setWarning({ type: 'red', text: `🟥 Tarjeta roja a ${p.username} — gol para el rival` })
+      setWarning({ type: 'red', text: `Tarjeta roja a ${p.username} — gol para el rival` })
       stopTimer(true)
     }, 5000)
 
@@ -835,10 +835,10 @@ export default function Game() {
     setCentesimas(newTotal)
 
     // Animación rápida no bloqueante — igual que GOL/PALO/TARJETA
-    triggerFlash('hog', '🙏 MANO DE DIOSSS')
+    triggerFlash('hog', 'MANO DE DIOSSS')
 
     // Mensaje informativo para ambos jugadores (vía last_event normal)
-    const label = `🙏 ${p.username} usó la Mano de Dios: :${String(last2orig).padStart(2,'0')} → :${String(last2new).padStart(2,'0')}`
+    const label = `${p.username} usó la Mano de Dios: :${String(last2orig).padStart(2,'0')} → :${String(last2new).padStart(2,'0')}`
     setLastPlay({ emoji: '🙏', label })
 
     // Guardar hand_of_god_state solo como dato informativo (sin disparar overlay separado)
@@ -870,7 +870,7 @@ export default function Game() {
       // Volver al tiempo pre-tirada
       offsetRef.current = preShootOffsetRef.current
       setCentesimas(preShootOffsetRef.current)
-      const event = { emoji: '🟥', label: `🟥 Roja a ${p.username} — gol para ${opp.username}` }
+      const event = { emoji: '🟥', label: `Roja a ${p.username} — gol para ${opp.username}` }
       setLastPlay(event)
       resetPendingUI()
       // 2 rojas = partido terminado 5-0
@@ -883,7 +883,7 @@ export default function Game() {
           status: 'finished', winner_id: winnerId,
           elapsed_centesimas: preShootOffsetRef.current,
           timer_running: false,
-          last_event: JSON.stringify({ emoji: '🟥', label: `🟥 2 rojas a ${p.username} — partido terminado 5-0` }),
+          last_event: JSON.stringify({ emoji: '🟥', label: `2 rojas a ${p.username} — partido terminado 5-0` }),
           ended_at: new Date().toISOString(),
         }).eq('id', matchId)
         await updateStats(finalSp1, finalSp2, m, p)
@@ -905,8 +905,8 @@ export default function Game() {
       const isBotGame = matchRef.current?.is_bot_match || false
       const autoBarrier = isBotGame ? JSON.stringify({ min: 30, max: 35 }) : null
       const event = isBotGame
-        ? { emoji: '🧤', label: `🧤 FALTA de ${p.username} — barrera en 30-35` }
-        : { emoji: '🧤', label: `🧤 FALTA de ${p.username} — el rival elige la barrera` }
+        ? { emoji: '🧤', label: `FALTA de ${p.username} — barrera en 30-35` }
+        : { emoji: '🧤', label: `FALTA de ${p.username} — el rival elige la barrera` }
       setLastPlay(event)
       setPendingType('FALTA')
       if (isBotGame) setBarrierOptions(null)
@@ -924,7 +924,7 @@ export default function Game() {
     }
 
     if (ev.result === 'CORNER' && !isEmpateAlTiempo) {
-      const event = { emoji: '🚩', label: `🚩 CÓRNER de ${p.username} — para en múltiplo de 10 entre 20-80 para GOL` }
+      const event = { emoji: '🚩', label: `CÓRNER de ${p.username} — para en múltiplo de 10 entre 20-80 para GOL` }
       setLastPlay(event)
       setPendingType('CORNER')
       await supabase.from('matches').update({
@@ -939,7 +939,7 @@ export default function Game() {
     }
 
     if (ev.result === 'PENALTY' && !isEmpateAlTiempo) {
-      const event = { emoji: '🥅', label: `🥅 PENALTY de ${p.username} — elige par o impar` }
+      const event = { emoji: '🥅', label: `PENALTY de ${p.username} — elige par o impar` }
       setLastPlay(event)
       setPendingType('PENALTY')
       setShowPenaltyPopup(true)
@@ -979,18 +979,18 @@ export default function Game() {
 
       if (gg?.used) {
         if (gloveBlocked) {
-          label = `🧤 IRON FIST — Penalty parado por ${opp.username} (${p.username} eligió ${choice}, centésima: ${last2})`
+          label = `IRON FIST — Penalty parado por ${opp.username} (${p.username} eligió ${choice}, centésima: ${last2})`
           emoji = '🧤'
         } else {
           label = gol
-            ? `⚽ Gol de penalty de ${p.username} — el Iron Fist no llegó (${choice}, centésima: ${last2})`
-            : `🥅 Penalty fallado por ${p.username} (${choice}, centésima: ${last2})`
+            ? `Gol de penalty de ${p.username} — el Iron Fist no llegó (${choice}, centésima: ${last2})`
+            : `Penalty fallado por ${p.username} (${choice}, centésima: ${last2})`
           emoji = gol ? '⚽' : '🥅'
         }
       } else {
         label = gol
-          ? `⚽ Gol de penalty de ${p.username} (eligió ${choice}, centésima: ${last2})`
-          : `🥅 Penalty fallado por ${p.username} (eligió ${choice}, centésima: ${last2}${!inRange ? ' — fuera de 30-70' : ''})`
+          ? `Gol de penalty de ${p.username} (eligió ${choice}, centésima: ${last2})`
+          : `Penalty fallado por ${p.username} (eligió ${choice}, centésima: ${last2}${!inRange ? ' — fuera de 30-70' : ''})`
         emoji = gol ? '⚽' : '🥅'
       }
       if (gol) { if (p1) sp1 += 1; else sp2 += 1 }
@@ -998,8 +998,8 @@ export default function Game() {
       const last2 = total % 100
       gol = last2 % 10 === 0 && last2 >= 20 && last2 <= 80
       label = gol
-        ? `⚽ Gol de córner de ${p.username} (${last2})`
-        : `🚩 Córner fallado por ${p.username} (${last2})`
+        ? `Gol de córner de ${p.username} (${last2})`
+        : `Córner fallado por ${p.username} (${last2})`
       emoji = gol ? '⚽' : '🚩'
       if (gol) { if (p1) sp1 += 1; else sp2 += 1 }
     } else if (pending === 'FALTA') {
@@ -1008,31 +1008,31 @@ export default function Game() {
       if (range) {
         const effectiveMax = m.pro_shooter_active ? range.min + 10 : range.max
         gol = last2 >= range.min && last2 <= effectiveMax
-        const rangeLabel = m.pro_shooter_active ? `${range.min}-${effectiveMax} 🎯` : `${range.min}-${range.max}`
+        const rangeLabel = m.pro_shooter_active ? `${range.min}-${effectiveMax} ` : `${range.min}-${range.max}`
         label = gol
-          ? `⚽ Gol de falta de ${p.username} (${last2} en ${rangeLabel})`
-          : `🧤 Falta fallada por ${p.username} (${last2} fuera de ${rangeLabel})`
+          ? `Gol de falta de ${p.username} (${last2} en ${rangeLabel})`
+          : `Falta fallada por ${p.username} (${last2} fuera de ${rangeLabel})`
         emoji = gol ? '⚽' : '🧤'
         if (gol) { if (p1) sp1 += 1; else sp2 += 1 }
       }
     } else if (ev.result === 'GOL_DIRECTO') {
       gol = true
-      label = `⚽ GOL de ${p.username}`
+      label = `GOL de ${p.username}`
       if (p1) sp1 += 1; else sp2 += 1
     } else if (ev.result === 'AL_PALO') {
-      label = `🥅 ¡AL PALO! de ${p.username}`
+      label = `¡AL PALO! de ${p.username}`
       emoji = '🥅'
     } else if (ev.result === 'GOL_PROPIO' && !pending) {
-      label = `💥 GOL EN PROPIA de ${p.username} — punto para ${opp.username}`
+      label = `GOL EN PROPIA de ${p.username} — punto para ${opp.username}`
       emoji = '💥'
       if (p1) sp2 += 1; else sp1 += 1
     }
 
     if (gol) triggerFlash('goal', 'GOL')
     if (ev.result === 'GOL_PROPIO' && !pending) triggerFlash('owngoal', 'GOL PROPIO')
-    if (ev.result === 'AL_PALO' && !pending) triggerFlash('palo', '🥅 AL PALO')
+    if (ev.result === 'AL_PALO' && !pending) triggerFlash('palo', 'AL PALO')
     const ggState = m.golden_glove_state
-    if (ggState?.used && !gol && pending === 'PENALTY') triggerFlash('glove', '🧤 IRON FIST')
+    if (ggState?.used && !gol && pending === 'PENALTY') triggerFlash('glove', 'IRON FIST')
 
     const event = label ? { emoji, label } : null
     if (event) setLastPlay(event)
@@ -1058,7 +1058,7 @@ export default function Game() {
     setProShooterActive(true)
     // Notificar al rival
     const m = matchRef.current
-    const event = { emoji: '🎯', label: `🎯 ${p.username} usa el Sniper — ventana ampliada` }
+    const event = { emoji: '🎯', label: `${p.username} usa el Sniper — ventana ampliada` }
     setLastPlay(event)
     await supabase.from('matches').update({
       last_event: JSON.stringify(event),
@@ -1072,7 +1072,7 @@ export default function Game() {
     const range = JSON.stringify({ min, max })
     setBarrierOptions(null)
 
-    const event = { emoji: '🧤', label: `🧤 Barrera: el tirador debe parar entre ${min} y ${max}` }
+    const event = { emoji: '🧤', label: `Barrera: el tirador debe parar entre ${min} y ${max}` }
     setLastPlay(event)
 
     await supabase.from('matches').update({
@@ -1089,7 +1089,7 @@ export default function Game() {
     const p = playerRef.current
     setShowPenaltyPopup(false)
     setPenaltyChoice(choice)
-    const event = { emoji: '🥅', label: `🥅 ${p.username} eligió ${choice.toUpperCase()} — tira de nuevo` }
+    const event = { emoji: '🥅', label: `${p.username} eligió ${choice.toUpperCase()} — tira de nuevo` }
     setLastPlay(event)
 
     // Verificar si el rival tiene Iron Fist
@@ -1340,7 +1340,7 @@ export default function Game() {
       {showChat && (
         <div style={styles.chatOverlay} onClick={() => setShowChat(false)}>
           <div style={styles.chatBox} onClick={e => e.stopPropagation()}>
-            {['⚽ GOOOL', '💥 BOOOM', '😂 AHAHAH', '🚩 VAR!!!', '🤨 REF?', '🤝 GG', '😱 NOOO'].map(msg => (
+            {['GOOOL', 'BOOOM', 'AHAHAH', 'VAR!!!', 'REF?', 'GG', 'NOOO'].map(msg => (
               <button key={msg} style={styles.chatMsgBtn} onClick={() => sendChatMessage(msg)}>
                 {msg}
               </button>
@@ -1353,7 +1353,7 @@ export default function Game() {
       {showAbandon && (
         <div style={styles.overlay}>
           <div style={styles.modal}>
-            <p style={styles.modalTitle}>🏳️ Abandonar partido</p>
+            <p style={styles.modalTitle}>Abandonar partido</p>
             <p style={styles.modalText}>Si abandonas, perderás el partido 0-5 y se sumarán puntos al rival.</p>
             <button style={styles.btnConfirmAbandon} onClick={handleAbandon}>Sí, abandonar</button>
             <button style={styles.btnCancelAbandon} onClick={() => setShowAbandon(false)}>Cancelar</button>
@@ -1364,7 +1364,7 @@ export default function Game() {
       {/* Banner inactividad */}
       {inactivityWarning && myTurn && !running && (
         <div style={{ background: 'rgba(255,68,68,0.1)', border: '1px solid rgba(255,68,68,0.3)', borderRadius: '10px', padding: '0.6rem 1rem', textAlign: 'center', animation: 'inactivityBannerIn 0.3s ease forwards' }}>
-          <span style={{ color: '#ff4444', fontSize: '0.85rem', fontWeight: '700' }}>⚠️ ¡Tira ya! — 5 segundos para perder el partido</span>
+          <span style={{ color: '#ff4444', fontSize: '0.85rem', fontWeight: '700' }}>⚠¡Tira ya! — 5 segundos para perder el partido</span>
         </div>
       )}
 
@@ -1430,7 +1430,7 @@ export default function Game() {
             </div>
             <div style={{display:'flex',justifyContent:'space-between'}}><span style={{fontSize:'0.65rem',color:'rgba(255,255,255,0.25)'}}>00</span><span style={{fontSize:'0.65rem',color:'rgba(255,255,255,0.25)'}}>50</span><span style={{fontSize:'0.65rem',color:'rgba(255,255,255,0.25)'}}>99</span></div>
           </div>
-          <button style={{width:'100%',background:'rgba(34,197,94,0.2)',border:'2px solid #22c55e',borderRadius:'14px',padding:'18px',fontSize:'1.1rem',fontWeight:'900',color:'#22c55e',cursor:'pointer',boxShadow:'0 0 16px rgba(34,197,94,0.5),0 0 32px rgba(34,197,94,0.25)'}} onClick={() => activateProShooter(true)}>🎯 Activar Sniper</button>
+          <button style={{width:'100%',background:'rgba(34,197,94,0.2)',border:'2px solid #22c55e',borderRadius:'14px',padding:'18px',fontSize:'1.1rem',fontWeight:'900',color:'#22c55e',cursor:'pointer',boxShadow:'0 0 16px rgba(34,197,94,0.5),0 0 32px rgba(34,197,94,0.25)'}} onClick={() => activateProShooter(true)}>Activar Sniper</button>
           <button style={{width:'100%',background:'rgba(255,40,40,0.2)',border:'2px solid #ff4444',borderRadius:'14px',padding:'16px',color:'#ff4444',fontSize:'1rem',fontWeight:'900',cursor:'pointer',boxShadow:'0 0 12px rgba(255,60,60,0.5),0 0 24px rgba(255,60,60,0.25)'}} onClick={() => activateProShooter(false)}>✕ No usar el Sniper</button>
         </div>
       )}
@@ -1461,14 +1461,14 @@ export default function Game() {
       {/* Mensaje de espera al tirador */}
       {waitingForGlove && myTurn && (
         <div style={{position:'absolute',bottom:'160px',left:'50%',transform:'translateX(-50%)',background:'rgba(37,224,163,0.1)',border:'1px solid rgba(37,224,163,0.3)',borderRadius:'12px',padding:'0.6rem 1.2rem',zIndex:30}}>
-          <span style={{color:'#25E0A3',fontSize:'0.85rem',fontWeight:'700'}}>🧤 El rival decide...</span>
+          <span style={{color:'#25E0A3',fontSize:'0.85rem',fontWeight:'700'}}>El rival decide...</span>
         </div>
       )}
 
       {/* Popup penalty — solo el tirador */}
       {showPenaltyPopup && myTurn && (
         <div style={styles.barrierBox}>
-          <p style={styles.barrierTitle}>🥅 Penalty — elige par o impar</p>
+          <p style={styles.barrierTitle}>Penalty — elige par o impar</p>
           <p style={styles.barrierSub}>Si paras en una centésima de ese tipo y entre :30-:70, GOL</p>
           <div style={styles.barrierBtns}>
             <button style={styles.barrierBtn} onClick={() => selectPenaltyChoice('par')}>PAR</button>
@@ -1534,17 +1534,17 @@ export default function Game() {
           <p style={{fontSize:'0.9rem',color:'rgba(200,230,255,0.6)',textAlign:'center',margin:0,lineHeight:1.5}}>
             {(() => {
               const last2 = (handOfGodPendingCentsRef.current || 0) % 100
-              if (last2 === 99) return '🙏 :99 → :00 — GOL DIRECTO'
-              if (last2 === 1)  return '🙏 :01 → :00 — GOL DIRECTO'
-              if (last2 === 98) return '🙏 :98 → :99 — Penalty'
-              if (last2 === 97) return '🙏 :97 → :98 — Falta'
-              if (last2 === 96) return '🙏 :96 → :97 — Córner'
+              if (last2 === 99) return ':99 → :00 — GOL DIRECTO'
+              if (last2 === 1)  return ':01 → :00 — GOL DIRECTO'
+              if (last2 === 98) return ':98 → :99 — Penalty'
+              if (last2 === 97) return ':97 → :98 — Falta'
+              if (last2 === 96) return ':96 → :97 — Córner'
               return ''
             })()}
           </p>
           <div style={{fontSize:'0.85rem',fontWeight:'800',color:'#7dd3fc',background:'rgba(100,180,255,0.1)',borderRadius:'20px',padding:'6px 16px',border:'1px solid rgba(100,180,255,0.3)'}}>🙏 Te quedan {handOfGodStock}</div>
           <div style={{width:'100%',display:'flex',flexDirection:'column',gap:'0.75rem'}}>
-            <button style={{background:'linear-gradient(135deg,rgba(100,180,255,0.2),rgba(200,230,255,0.1))',border:'2px solid rgba(100,180,255,0.6)',borderRadius:'14px',padding:'1.1rem',fontSize:'1.1rem',fontWeight:'900',color:'#e0f0ff',cursor:'pointer',boxShadow:'0 0 20px rgba(100,180,255,0.4)'}} onClick={() => activateHandOfGod(true)}>🙏 Usar la Mano de Dios</button>
+            <button style={{background:'linear-gradient(135deg,rgba(100,180,255,0.2),rgba(200,230,255,0.1))',border:'2px solid rgba(100,180,255,0.6)',borderRadius:'14px',padding:'1.1rem',fontSize:'1.1rem',fontWeight:'900',color:'#e0f0ff',cursor:'pointer',boxShadow:'0 0 20px rgba(100,180,255,0.4)'}} onClick={() => activateHandOfGod(true)}>Usar la Mano de Dios</button>
             <button style={{background:'rgba(255,40,40,0.15)',border:'1.5px solid rgba(255,68,68,0.4)',borderRadius:'14px',padding:'1rem',color:'#ff6b6b',fontSize:'1rem',fontWeight:'800',cursor:'pointer'}} onClick={() => activateHandOfGod(false)}>✕ No usar</button>
           </div>
         </div>
@@ -1553,7 +1553,7 @@ export default function Game() {
       {/* Popup barrera — rival elige */}
       {barrierOptions && !myTurn && (
         <div style={styles.barrierBox}>
-          <p style={styles.barrierTitle}>🧱 Colocando la barrera</p>
+          <p style={styles.barrierTitle}>Colocando la barrera</p>
           <p style={styles.barrierSub}>Elige entre qué valores debe parar el rival para marcar</p>
           <div style={styles.barrierBtns}>
             {[[20,25],[30,35],[40,45]].map(([min,max]) => (
@@ -1568,7 +1568,7 @@ export default function Game() {
       {/* Esperando que rival elija barrera */}
       {pendingType === 'FALTA' && myTurn && !barrierRange && (
         <div style={styles.waitingBarrier}>
-          <span style={styles.waitingBarrierText}>🧱 El rival está colocando la barrera...</span>
+          <span style={styles.waitingBarrierText}>El rival está colocando la barrera...</span>
         </div>
       )}
 

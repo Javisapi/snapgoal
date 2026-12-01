@@ -18,16 +18,16 @@ const SECTIONS = [
     title: 'Resultado de cada tirada',
     color: '#25E0A3',
     rules: [
-      '⚽ :00 — Gol directo',
-      '🥅 :99 — Penalty',
-      '🧤 :98 — Falta',
-      '🚩 :97 — Córner',
-      '💥 :13 — Gol en propia',
+      ':00 — Gol directo',
+      ':99 — Penalty',
+      ':98 — Falta',
+      ':97 — Córner',
+      ':13 — Gol en propia',
       'Cualquier otro valor — sin gol, turno cambia',
     ]
   },
   {
-    title: '🥅 Penalty (:99)',
+    title: 'Penalty (:99)',
     color: 'rgba(255,255,255,0.7)',
     rules: [
       'El tirador elige par o impar.',
@@ -37,7 +37,7 @@ const SECTIONS = [
     ]
   },
   {
-    title: '🧤 Falta (:98)',
+    title: 'Falta (:98)',
     color: 'rgba(255,255,255,0.7)',
     rules: [
       'El rival elige la barrera: 20-25, 30-35 o 40-45.',
@@ -46,7 +46,7 @@ const SECTIONS = [
     ]
   },
   {
-    title: '🚩 Córner (:97)',
+    title: 'Córner (:97)',
     color: 'rgba(255,255,255,0.7)',
     rules: [
       'El tirador vuelve a tirar.',
@@ -54,7 +54,7 @@ const SECTIONS = [
     ]
   },
   {
-    title: '🟨 Tarjetas',
+    title: 'Tarjetas',
     color: 'rgba(255,255,255,0.7)',
     rules: [
       'Más de 2 segundos sin parar → tarjeta amarilla.',
@@ -117,11 +117,11 @@ const SECTIONS = [
     ]
   },
   {
-    title: '⚔️ Retos',
+    title: 'Retos',
     color: '#f87171',
     rules: [
       'Puedes retar a cualquier jugador que tenga al menos 1 skill.',
-      'Al crear el reto eliges cuántas skills apostar (Sniper 🎯, Iron Fist 🧤 o Mano de Dios 🙏). La apuesta no puede superar el mínimo entre tu stock y el del rival.',
+      'Al crear el reto eliges cuántas skills apostar (Sniper , Iron Fist o Mano de Dios ). La apuesta no puede superar el mínimo entre tu stock y el del rival.',
       'El rival tiene 24 horas para aceptar o rechazar el reto.',
       'Si acepta, ambos jugadores deben pulsar "Jugar" dentro de una ventana de 30 segundos para que empiece el partido.',
       'Si la ventana de 30s expira sin que ambos confirmen, el reto no se cancela — podéis reintentar indefinidamente hasta las 24h de expiración.',

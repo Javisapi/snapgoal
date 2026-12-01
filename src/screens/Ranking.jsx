@@ -182,36 +182,36 @@ export default function Ranking() {
               {isExpanded && (
                 <div style={styles.statsGrid}>
                   <div style={styles.statItem}>
-                    <span style={styles.statVal}>⚽ {p.goals_scored}</span>
+                    <span style={styles.statVal}>{p.goals_scored}</span>
                     <span style={styles.statLabel}>goles marcados</span>
                   </div>
                   <div style={styles.statItem}>
-                    <span style={styles.statVal}>🥅 {p.goals_conceded}</span>
+                    <span style={styles.statVal}>{p.goals_conceded}</span>
                     <span style={styles.statLabel}>goles recibidos</span>
                   </div>
                   <div style={styles.statItem}>
                     <span style={styles.statVal}>{avg(p.goals_scored, p.matches_played)}</span>
-                    <span style={styles.statLabel}>⚽ por partido</span>
+                    <span style={styles.statLabel}>marcados/partido</span>
                   </div>
                   <div style={styles.statItem}>
                     <span style={styles.statVal}>{avg(p.goals_conceded, p.matches_played)}</span>
-                    <span style={styles.statLabel}>🥅 por partido</span>
+                    <span style={styles.statLabel}>recibidos/partido</span>
                   </div>
                   <div style={styles.statItem}>
-                    <span style={styles.statVal}>🟨 {p.yellow_cards}</span>
+                    <span style={{...styles.statVal, color:'#F5A623'}}>{p.yellow_cards}</span>
                     <span style={styles.statLabel}>amarillas</span>
                   </div>
                   <div style={styles.statItem}>
-                    <span style={styles.statVal}>🟥 {p.red_cards}</span>
+                    <span style={{...styles.statVal, color:'#FF5577'}}>{p.red_cards}</span>
                     <span style={styles.statLabel}>rojas</span>
                   </div>
                   <div style={styles.statItem}>
                     <span style={styles.statVal}>{avg(p.yellow_cards, p.matches_played)}</span>
-                    <span style={styles.statLabel}>🟨 por partido</span>
+                    <span style={styles.statLabel}>amarillas/partido</span>
                   </div>
                   <div style={styles.statItem}>
                     <span style={styles.statVal}>{avg(p.red_cards, p.matches_played)}</span>
-                    <span style={styles.statLabel}>🟥 por partido</span>
+                    <span style={styles.statLabel}>rojas/partido</span>
                   </div>
                 </div>
               )}
@@ -234,27 +234,27 @@ export default function Ranking() {
                       </div>
                       <div style={styles.statsGrid}>
                         <div style={styles.statItem}>
-                          <span style={styles.statVal}>⚽ {h2hData[p.id].goals_scored}</span>
+                          <span style={styles.statVal}>{h2hData[p.id].goals_scored}</span>
                           <span style={styles.statLabel}>goles marcados</span>
                         </div>
                         <div style={styles.statItem}>
-                          <span style={styles.statVal}>🥅 {h2hData[p.id].goals_conceded}</span>
+                          <span style={styles.statVal}>{h2hData[p.id].goals_conceded}</span>
                           <span style={styles.statLabel}>goles recibidos</span>
                         </div>
                         <div style={styles.statItem}>
                           <span style={styles.statVal}>{avg(h2hData[p.id].goals_scored, h2hData[p.id].matches_played)}</span>
-                          <span style={styles.statLabel}>⚽ por partido</span>
+                          <span style={styles.statLabel}>marcados/partido</span>
                         </div>
                         <div style={styles.statItem}>
                           <span style={styles.statVal}>{avg(h2hData[p.id].goals_conceded, h2hData[p.id].matches_played)}</span>
-                          <span style={styles.statLabel}>🥅 por partido</span>
+                          <span style={styles.statLabel}>recibidos/partido</span>
                         </div>
                         <div style={styles.statItem}>
-                          <span style={styles.statVal}>🟨 {h2hData[p.id].yellow_cards}</span>
+                          <span style={{...styles.statVal, color:'#F5A623'}}>{h2hData[p.id].yellow_cards}</span>
                           <span style={styles.statLabel}>amarillas</span>
                         </div>
                         <div style={styles.statItem}>
-                          <span style={styles.statVal}>🟥 {h2hData[p.id].red_cards}</span>
+                          <span style={{...styles.statVal, color:'#FF5577'}}>{h2hData[p.id].red_cards}</span>
                           <span style={styles.statLabel}>rojas</span>
                         </div>
                       </div>

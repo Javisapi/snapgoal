@@ -103,8 +103,8 @@ export default function Shootout() {
       const newState2 = { ...freshState, b_scored: gol, b_choice: choice }
       const newScore = { ...freshScore, b: freshScore.b + (gol ? 1 : 0) }
       const label = gol
-        ? `⚽ Gol de Cerverai (${choice}, ${last1})`
-        : `🥅 Penalty fallado por Cerverai (${choice}, ${last1})`
+        ? `Gol de Cerverai (${choice}, ${last1})`
+        : `Penalty fallado por Cerverai (${choice}, ${last1})`
 
       const aScored = freshState.a_scored
       const round = freshState.round || 1
@@ -394,8 +394,8 @@ export default function Shootout() {
     const last1 = total % 10
     const gol = choice === 'par' ? last1 % 2 === 0 : last1 % 2 !== 0
     const msg = gol
-      ? `⚽ Gol de ${p.username} (eligió ${choice}, centésima ${last1})`
-      : `🥅 Fallo de ${p.username} (eligió ${choice}, centésima ${last1})`
+      ? `Gol de ${p.username} (eligió ${choice}, centésima ${last1})`
+      : `Fallo de ${p.username} (eligió ${choice}, centésima ${last1})`
 
     setLastMsg(msg)
     if (gol) {

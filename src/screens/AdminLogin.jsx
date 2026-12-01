@@ -33,7 +33,7 @@ export default function AdminLogin() {
         <p style={styles.title}>Panel de administración</p>
         {sent ? (
           <>
-            <p style={styles.icon}>📧</p>
+            <p style={styles.icon}></p>
             <p style={styles.sub}>Revisa tu email. Te hemos enviado un magic link para acceder.</p>
           </>
         ) : (

@@ -92,10 +92,10 @@ export default function MatchRecord() {
       </div>
 
       <div style={styles.legend}>
-        <span style={styles.legendItem}>⚽ Directo</span>
-        <span style={styles.legendItem}>🚩 Córner</span>
-        <span style={styles.legendItem}>🧤 Falta</span>
-        <span style={styles.legendItem}>🥅 Penalty</span>
+        <span style={{...styles.legendItem, color:'#25E0A3'}}>Directo</span>
+        <span style={{...styles.legendItem, color:'#F5A623'}}>Córner</span>
+        <span style={{...styles.legendItem, color:'#4EA8FF'}}>Falta</span>
+        <span style={{...styles.legendItem, color:'#FF5577'}}>Penalty</span>
       </div>
 
       {loading ? (
@@ -111,10 +111,10 @@ export default function MatchRecord() {
               <div style={styles.rowBottom}>
                 <span style={styles.date}>{fmtDate(r.played_at)}</span>
                 <div style={styles.goalBreakdown}>
-                  {r.gd_goals > 0 && <span style={styles.goalChip}>⚽×{r.gd_goals}</span>}
-                  {r.corner_goals > 0 && <span style={styles.goalChip}>🚩×{r.corner_goals}</span>}
-                  {r.falta_goals > 0 && <span style={styles.goalChip}>🧤×{r.falta_goals}</span>}
-                  {r.pen_goals > 0 && <span style={styles.goalChip}>🥅×{r.pen_goals}</span>}
+                  {r.gd_goals > 0 && <span style={{...styles.goalChip, color:'#25E0A3'}}>Directo ×{r.gd_goals}</span>}
+                  {r.corner_goals > 0 && <span style={{...styles.goalChip, color:'#F5A623'}}>Córner ×{r.corner_goals}</span>}
+                  {r.falta_goals > 0 && <span style={{...styles.goalChip, color:'#4EA8FF'}}>Falta ×{r.falta_goals}</span>}
+                  {r.pen_goals > 0 && <span style={{...styles.goalChip, color:'#FF5577'}}>Penalty ×{r.pen_goals}</span>}
                 </div>
               </div>
             </div>

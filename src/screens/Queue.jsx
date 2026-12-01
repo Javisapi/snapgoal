@@ -216,7 +216,7 @@ export default function Queue() {
           <div style={styles.radarRing1} />
           <div style={styles.radarRing2} />
           <div style={styles.radarRing3} />
-          <span style={styles.radarEmoji}>⚽</span>
+          <span style={styles.radarEmoji}></span>
         </div>
         <h2 style={styles.title}>Buscando rival{dots}</h2>
         <div style={styles.countdownBox}>

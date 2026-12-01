@@ -90,14 +90,14 @@ export default function Verify() {
         )}
         {status === 'success' && (
           <>
-            <p style={styles.icon}>✅</p>
+            <p style={styles.icon}></p>
             <p style={styles.title}>¡Cuenta protegida!</p>
             <p style={styles.sub}>Tu cuenta, puntos y victorias están seguros para siempre. Volviendo a SnapGoal...</p>
           </>
         )}
         {status === 'error' && (
           <>
-            <p style={styles.icon}>❌</p>
+            <p style={styles.icon}></p>
             <p style={styles.title}>Link expirado</p>
             <p style={styles.sub}>El enlace ha caducado. Vuelve a la app y solicita uno nuevo desde "Proteger mi cuenta".</p>
           </>

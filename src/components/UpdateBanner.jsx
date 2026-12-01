@@ -69,7 +69,7 @@ export default function UpdateBanner() {
   return (
     <div style={styles.overlay}>
       <div style={styles.card}>
-        <span style={styles.icon}>🔄</span>
+        <span style={styles.icon}></span>
         <h3 style={styles.title}>Actualización disponible</h3>
         <p style={styles.desc}>Hay una nueva versión de SnapGoal lista. Actualiza para ver las últimas mejoras.</p>
         <button style={styles.btn} onClick={handleAccept}>Aceptar</button>

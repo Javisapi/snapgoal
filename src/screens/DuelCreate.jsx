@@ -14,7 +14,7 @@ async function getPlayer() {
 }
 
 const ITEM_LABELS = { pro_shooter: 'Sniper', golden_glove: 'Iron Fist', hand_of_god: 'Mano de Dios' }
-const ITEM_ICONS = { pro_shooter: '🎯', golden_glove: '🧤', hand_of_god: '🙏' }
+const ITEM_ICONS = { pro_shooter: 'Sniper', golden_glove: 'Guante', hand_of_god: 'Mano' }
 
 export default function DuelCreate() {
   const { leagueId } = useParams()
@@ -135,7 +135,7 @@ export default function DuelCreate() {
     <div style={styles.container}>
       <div style={styles.header}>
         <button style={styles.backBtn} onClick={() => navigate(-1)}>← volver</button>
-        <h1 style={styles.title}>⚔️ Retar a alguien</h1>
+        <h1 style={styles.title}>Retar a alguien</h1>
       </div>
 
       {!selectedOpponent && (
@@ -150,9 +150,9 @@ export default function DuelCreate() {
             <button key={c.player_id} style={styles.candidateRow} onClick={() => selectOpponent(c)}>
               <span style={styles.candidateName}>{c.username}</span>
               <div style={styles.candidateStock}>
-                <span>🎯{c.pro_shooter_stock}</span>
-                <span>🧤{c.golden_glove_stock}</span>
-                <span>🙏{c.hand_of_god_stock}</span>
+                <span>Sniper {c.pro_shooter_stock}</span>
+                <span>Guante {c.golden_glove_stock}</span>
+                <span>Mano {c.hand_of_god_stock}</span>
               </div>
             </button>
           ))}
@@ -202,7 +202,7 @@ export default function DuelCreate() {
           {error && <p style={styles.errorText}>{error}</p>}
 
           <button style={styles.sendBtn} onClick={sendChallenge} disabled={sending}>
-            {sending ? 'Enviando...' : '⚔️ Enviar reto'}
+            {sending ? 'Enviando...' : 'Enviar reto'}
           </button>
         </div>
       )}
