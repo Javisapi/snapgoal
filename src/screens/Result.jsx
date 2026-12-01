@@ -1,6 +1,15 @@
 import { useEffect, useState, useRef } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import confetti from 'canvas-confetti'
+import Icon from '../components/Icon'
+
+// Mint/coral celebratory burst — fired once on a win.
+function celebrate() {
+  try {
+    confetti({ particleCount: 140, spread: 72, origin: { y: 0.6 }, colors: ['#25E0A3', '#FF5577', '#FFFFFF'], disableForReducedMotion: true })
+  } catch (e) { /* confetti is a nice-to-have */ }
+}
 
 async function getPlayer() {
   const { data: { session } } = await supabase.auth.getSession()
@@ -62,6 +71,7 @@ export default function Result() {
   const [xpDelta, setXpDelta] = useState(null)
   const [rematchRequest, setRematchRequest] = useState(null)
   const channelRef = useRef(null)
+  const confettiFired = useRef(false)
   const [completedMissions, setCompletedMissions] = useState([])
   const [showMissionBanner, setShowMissionBanner] = useState(false)
   const [duelReward, setDuelReward] = useState(null)
@@ -76,6 +86,17 @@ export default function Result() {
       setShowDuelBanner(true)
     }
   }, [duelReward, showMissionBanner, showReplay])
+
+  // Confeti en victoria — una sola vez, cuando ya se muestra la pantalla final.
+  useEffect(() => {
+    if (confettiFired.current) return
+    if (!match || !player || !updatedPlayer) return
+    if (showReplay || showMissionBanner || showDuelBanner) return
+    if (match.winner_id === player.id) {
+      confettiFired.current = true
+      celebrate()
+    }
+  }, [match, player, updatedPlayer, showReplay, showMissionBanner, showDuelBanner])
   const [replayCents, setReplayCents] = useState(null)
   const [replayResult, setReplayResult] = useState(null)
   const [replayGoalCents, setReplayGoalCents] = useState(null)
@@ -358,6 +379,22 @@ export default function Result() {
       league_id: m.league_id || null,
     }).select().single()
     return newMatch
+  }
+
+  async function shareSnapCard() {
+    if (!match || !player || !opponent) return
+    const isP1 = match.player1_id === player.id
+    const my = isP1 ? match.score_p1 : match.score_p2
+    const opp = isP1 ? match.score_p2 : match.score_p1
+    const won = match.winner_id === player.id
+    const url = `${window.location.origin}/result/${matchId}`
+    const text = won
+      ? `Gané ${my}-${opp} en SnapGoal contra ${opponent.username}. ¿Te atreves?`
+      : `Partidazo en SnapGoal: ${my}-${opp} contra ${opponent.username}. ¡Juega conmigo!`
+    if (navigator.share) {
+      try { await navigator.share({ title: 'SnapGoal', text, url }); return } catch (e) { if (e?.name === 'AbortError') return }
+    }
+    window.open(`https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`, '_blank')
   }
 
   if (!match || !opponent || !player || !updatedPlayer) return (
@@ -653,20 +690,9 @@ export default function Result() {
         {isRematch && !match?.is_bot_match && (
           <p style={styles.rematchCapNote}>Ya jugaste la revancha — busca un nuevo partido.</p>
         )}
-        {iWon && replayGoalCents && replayResult && replayResult !== 'NORMAL' && (() => {
-          const goalTypeMap = { 'GOL_DIRECTO':'Gol directo', 'FALTA':'Gol de falta', 'PENALTY':'Gol de penalty', 'CORNER':'Gol de córner', 'GOL_PROPIO':'Gol en propia' }
-          const goalType = goalTypeMap[replayResult] || 'Gol'
-          const secs = Math.floor(replayGoalCents / 100)
-          const cents = replayGoalCents % 100
-          const text = `${player?.username} ganó en SnapGoal — ${goalType} en ${String(secs).padStart(2,'0')}:${String(cents).padStart(2,'0')} (${myScore}-${oppScore}). ¡Juega conmigo! ${window.location.origin}/result/${matchId}`
-          console.log('SHARE URL:', `${window.location.origin}/result/${matchId}`, 'matchId:', matchId)
-          const url = `https://wa.me/?text=${encodeURIComponent(text)}`
-          return (
-            <a href={url} target="_blank" rel="noopener noreferrer" style={styles.btnShare}>
-              📲 Compartir en WhatsApp
-            </a>
-          )
-        })()}
+        <button style={styles.btnShare} onClick={shareSnapCard}>
+          <span style={{ display:'inline-flex', alignItems:'center', gap:'0.5rem', justifyContent:'center' }}><Icon name="share" size={18} />Compartir</span>
+        </button>
         <button style={styles.btnPrimary} onClick={() => {
           if (match?.league_id) navigate('/queue?league=' + match.league_id)
           else navigate('/queue')
