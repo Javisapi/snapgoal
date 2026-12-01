@@ -80,9 +80,9 @@ export default function UpdateBanner() {
 
 const styles = {
   overlay: { position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999, padding: '1.5rem' },
-  card: { background: '#1c1c1c', border: '1px solid rgba(255,180,0,0.25)', borderRadius: '18px', padding: '2rem 1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', maxWidth: '320px', textAlign: 'center' },
+  card: { background: '#1c1c1c', border: '1px solid rgba(37,224,163,0.25)', borderRadius: '18px', padding: '2rem 1.5rem', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', maxWidth: '320px', textAlign: 'center' },
   icon: { fontSize: '2.5rem', lineHeight: 1 },
-  title: { fontSize: '1.1rem', fontWeight: '900', color: '#ffb400', margin: 0 },
+  title: { fontSize: '1.1rem', fontWeight: '900', color: '#25E0A3', margin: 0 },
   desc: { fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', margin: 0, lineHeight: 1.5 },
-  btn: { background: '#ffb400', color: '#141414', border: 'none', borderRadius: '12px', padding: '0.9rem 2rem', fontSize: '0.95rem', fontWeight: '900', cursor: 'pointer', width: '100%', marginTop: '0.5rem' },
+  btn: { background: '#25E0A3', color: '#04120C', border: 'none', borderRadius: '12px', padding: '0.9rem 2rem', fontSize: '0.95rem', fontWeight: '900', cursor: 'pointer', width: '100%', marginTop: '0.5rem' },
 }

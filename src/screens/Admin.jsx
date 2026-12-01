@@ -9,10 +9,10 @@ const CSS = `
   * { box-sizing: border-box; }
   ::-webkit-scrollbar { width: 4px; height: 4px; }
   ::-webkit-scrollbar-track { background: transparent; }
-  ::-webkit-scrollbar-thumb { background: rgba(255,180,0,0.3); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb { background: rgba(37,224,163,0.3); border-radius: 2px; }
 `
 
-function KPI({ label, value, sub, color = '#ffb400', big = false }) {
+function KPI({ label, value, sub, color = '#25E0A3', big = false }) {
   return (
     <div style={styles.kpi}>
       <p style={{ ...styles.kpiValue, color, fontSize: big ? '2.8rem' : '2rem' }}>{value}</p>
@@ -32,7 +32,7 @@ function CustomTooltip({ active, payload, label, color }) {
   )
 }
 
-function BarChart({ data, valueKey, labelKey, color = '#ffb400', height = 200, type = 'bar' }) {
+function BarChart({ data, valueKey, labelKey, color = '#25E0A3', height = 200, type = 'bar' }) {
   if (!data?.length) return <p style={styles.empty}>Sin datos</p>
   const chartData = data.slice(0, 30).reverse().map(d => ({ ...d, label: d[labelKey], value: d[valueKey] || 0 }))
   if (type === 'area') return (
@@ -147,7 +147,7 @@ function AdminDashboard() {
   const abandonRate = totals.total_matches > 0 ? ((totals.total_abandoned / (Number(totals.total_matches) + Number(totals.total_abandoned))) * 100).toFixed(1) : 0
 
   if (loading) return (
-    <div style={{ height:'100%', display:'flex', alignItems:'center', justifyContent:'center', background:'#141414' }}>
+    <div style={{ height:'100%', display:'flex', alignItems:'center', justifyContent:'center', background:'#04120C' }}>
       <p style={{ color:'rgba(255,255,255,0.3)' }}>Cargando dashboard...</p>
     </div>
   )
@@ -163,8 +163,8 @@ function AdminDashboard() {
         </div>
         <div style={styles.headerRight}>
           <div style={styles.toggleWrap}>
-            <button style={{ ...styles.toggle, background: view === 'day' ? '#ffb400' : 'transparent', color: view === 'day' ? '#141414' : 'rgba(255,255,255,0.4)' }} onClick={() => setView('day')}>Día</button>
-            <button style={{ ...styles.toggle, background: view === 'week' ? '#ffb400' : 'transparent', color: view === 'week' ? '#141414' : 'rgba(255,255,255,0.4)' }} onClick={() => setView('week')}>Semana</button>
+            <button style={{ ...styles.toggle, background: view === 'day' ? '#25E0A3' : 'transparent', color: view === 'day' ? '#04120C' : 'rgba(255,255,255,0.4)' }} onClick={() => setView('day')}>Día</button>
+            <button style={{ ...styles.toggle, background: view === 'week' ? '#25E0A3' : 'transparent', color: view === 'week' ? '#04120C' : 'rgba(255,255,255,0.4)' }} onClick={() => setView('week')}>Semana</button>
           </div>
           <button style={styles.refreshBtn} onClick={loadData}>↻ Actualizar</button>
         </div>
@@ -173,7 +173,7 @@ function AdminDashboard() {
       {/* SECCIÓN: JUGADORES */}
       <p style={styles.sectionTitle}>👥 Jugadores</p>
       <div style={styles.grid4}>
-        <KPI label="Total jugadores" value={totals.total_players} sub={`+${todayPlayers} hoy`} color="#ffb400" big />
+        <KPI label="Total jugadores" value={totals.total_players} sub={`+${todayPlayers} hoy`} color="#25E0A3" big />
         <KPI label="Cuentas verificadas" value={totals.total_verified} sub={`${pctVerified}% del total`} color="#00c850" big />
         <KPI label="No verificados" value={Number(totals.total_players) - Number(totals.total_verified)} sub="sin protección" color="rgba(255,255,255,0.4)" big />
         <KPI label="Activos (7 días)" value={activePlayers} sub={`${pctActive}% retención`} color="#f472b6" big />
@@ -192,7 +192,7 @@ function AdminDashboard() {
           <p style={styles.chartTitle}>Nuevos jugadores por {view === 'day' ? 'día' : 'semana'}</p>
           <p style={styles.chartNote}>últimos {view === 'day' ? '30 días' : '12 semanas'}</p>
         </div>
-        <BarChart data={pData} valueKey="new_players" labelKey="label" color="#ffb400" height={220} />
+        <BarChart data={pData} valueKey="new_players" labelKey="label" color="#25E0A3" height={220} />
       </div>
 
       {/* GRÁFICO JUGADORES ACUMULADO */}
@@ -263,11 +263,11 @@ function AdminDashboard() {
           <tbody>
             {topPlayers.map((p, i) => (
               <tr key={i} style={{ borderBottom:'1px solid rgba(255,255,255,0.04)' }}>
-                <td style={{ ...styles.td, color: i === 0 ? '#ffb400' : i === 1 ? '#aaa' : i === 2 ? '#cd7f32' : 'rgba(255,255,255,0.3)', fontWeight:'800' }}>{i + 1}</td>
+                <td style={{ ...styles.td, color: i === 0 ? '#25E0A3' : i === 1 ? '#aaa' : i === 2 ? '#cd7f32' : 'rgba(255,255,255,0.3)', fontWeight:'800' }}>{i + 1}</td>
                 <td style={{ ...styles.td, color:'#fff', fontWeight:'700' }}>{p.username}</td>
                 <td style={styles.td}>{p.matches_played}</td>
                 <td style={{ ...styles.td, color:'#60a5fa' }}>{p.matches_won}</td>
-                <td style={{ ...styles.td, color:'#ffb400' }}>{p.total_points}</td>
+                <td style={{ ...styles.td, color:'#25E0A3' }}>{p.total_points}</td>
                 <td style={{ ...styles.td, color:'#a78bfa' }}>{p.xp_rating}</td>
                 <td style={styles.td}>{p.email_verified ? '✅' : '—'}</td>
               </tr>
@@ -284,7 +284,7 @@ function AdminDashboard() {
 }
 
 const styles = {
-  container: { minHeight:'100%', background:'#141414', padding:'2rem 2rem 5rem', display:'flex', flexDirection:'column', gap:'1.25rem', animation:'fadeIn 0.3s ease forwards', maxWidth:'1400px', margin:'0 auto' },
+  container: { minHeight:'100%', background:'#04120C', padding:'2rem 2rem 5rem', display:'flex', flexDirection:'column', gap:'1.25rem', animation:'fadeIn 0.3s ease forwards', maxWidth:'1400px', margin:'0 auto' },
   header: { display:'flex', justifyContent:'space-between', alignItems:'flex-start', paddingBottom:'0.5rem', borderBottom:'1px solid rgba(255,255,255,0.06)' },
   wordmark: { margin:0, fontSize:'2rem', fontWeight:'900', color:'#fff', letterSpacing:'-1.5px' },
   headerSub: { margin:'4px 0 0', fontSize:'0.72rem', color:'rgba(255,255,255,0.25)', letterSpacing:'0.5px' },

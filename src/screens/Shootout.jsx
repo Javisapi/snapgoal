@@ -489,7 +489,7 @@ export default function Shootout() {
       <p style={{fontSize:'0.7rem',color:'rgba(255,255,255,0.3)',letterSpacing:'3px',margin:0}}>EMPATE — TIEMPO AGOTADO</p>
       <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'0.5rem'}}>
         <span style={{fontSize:'4rem',lineHeight:1,animation:'tensionPulse 1s ease-in-out infinite'}}>🥅</span>
-        <h1 style={{fontSize:'2.5rem',fontWeight:'900',color:'#ffb400',margin:0,letterSpacing:'-1px',textAlign:'center'}}>TANDA DE<br/>PENALTIS</h1>
+        <h1 style={{fontSize:'2.5rem',fontWeight:'900',color:'#25E0A3',margin:0,letterSpacing:'-1px',textAlign:'center'}}>TANDA DE<br/>PENALTIS</h1>
         <p style={{fontSize:'0.9rem',color:'rgba(255,255,255,0.4)',margin:0,textAlign:'center'}}>Muerte súbita — turno por turno</p>
       </div>
       <div style={{display:'flex',alignItems:'center',gap:'1.5rem',background:'rgba(255,255,255,0.04)',border:'1px solid rgba(255,255,255,0.08)',borderRadius:'16px',padding:'1rem 2rem'}}>
@@ -504,7 +504,7 @@ export default function Shootout() {
         </div>
       </div>
       <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'0.5rem'}}>
-        <span style={{fontSize:'3rem',fontWeight:'900',color:'#ffb400'}}>{announceCountdown}</span>
+        <span style={{fontSize:'3rem',fontWeight:'900',color:'#25E0A3'}}>{announceCountdown}</span>
         <p style={{fontSize:'0.75rem',color:'rgba(255,255,255,0.25)',margin:0}}>segundos para empezar</p>
       </div>
     </div>
@@ -594,15 +594,15 @@ export default function Shootout() {
             <button
               style={{
                 ...styles.btnStop,
-                background: running ? '#ff4444' : '#ffb400',
+                background: running ? '#ff4444' : '#25E0A3',
                 boxShadow: running
                   ? '0 0 0 8px rgba(255,68,68,0.1),0 0 0 16px rgba(255,68,68,0.05)'
-                  : '0 0 0 8px rgba(255,180,0,0.1),0 0 0 16px rgba(255,180,0,0.05)',
+                  : '0 0 0 8px rgba(37,224,163,0.1),0 0 0 16px rgba(37,224,163,0.05)',
               }}
               onTouchEnd={handleTap}
               onClick={handleTap}
             >
-              <div style={{ width: running ? '22px' : '16px', height: running ? '22px' : '16px', background: '#141414', borderRadius: running ? '4px' : '50%' }} />
+              <div style={{ width: running ? '22px' : '16px', height: running ? '22px' : '16px', background: '#04120C', borderRadius: running ? '4px' : '50%' }} />
               <span style={styles.btnText}>{running ? 'PARAR' : 'START'}</span>
             </button>
           </div>
@@ -617,8 +617,8 @@ export default function Shootout() {
       <div style={styles.turnBox}>
         <span style={{
           ...styles.turnBadge,
-          background: isMyTurn ? 'rgba(255,180,0,0.15)' : 'rgba(255,255,255,0.05)',
-          color: isMyTurn ? '#ffb400' : 'rgba(255,255,255,0.3)',
+          background: isMyTurn ? 'rgba(37,224,163,0.15)' : 'rgba(255,255,255,0.05)',
+          color: isMyTurn ? '#25E0A3' : 'rgba(255,255,255,0.3)',
         }}>
           {isMyTurn ? 'TU TURNO' : `TURNO DE ${opponent.username.toUpperCase()}`}
         </span>
@@ -628,33 +628,33 @@ export default function Shootout() {
 }
 
 const styles = {
-  container: { height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '2rem 1.75rem 2.5rem', background: '#141414', position: 'relative', overflow: 'hidden', animation: 'shootoutIn 0.4s ease forwards' },
+  container: { height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '2rem 1.75rem 2.5rem', background: '#04120C', position: 'relative', overflow: 'hidden', animation: 'shootoutIn 0.4s ease forwards' },
   flashOverlay: { position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none', zIndex: 50 },
-  flashText: { fontSize: '4rem', fontWeight: '900', color: '#ffb400', animation: 'goalFlash 1.5s ease forwards' },
+  flashText: { fontSize: '4rem', fontWeight: '900', color: '#25E0A3', animation: 'goalFlash 1.5s ease forwards' },
   header: { display: 'flex', flexDirection: 'column', gap: '0.25rem', position: 'relative' },
   roundLabel: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.3)', letterSpacing: '2px', textTransform: 'uppercase', margin: 0 },
-  title: { fontSize: '3rem', fontWeight: '900', color: '#ffb400', letterSpacing: '-2px', margin: 0, lineHeight: 1 },
-  titleLine: { height: '3px', width: '48px', background: '#ffb400', borderRadius: '2px' },
+  title: { fontSize: '3rem', fontWeight: '900', color: '#25E0A3', letterSpacing: '-2px', margin: 0, lineHeight: 1 },
+  titleLine: { height: '3px', width: '48px', background: '#25E0A3', borderRadius: '2px' },
   scoreRow: { display: 'flex', alignItems: 'center', gap: '1.5rem' },
   scoreBlock: { display: 'flex', flexDirection: 'column', gap: '2px' },
   scoreName: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.4)', fontWeight: '600', letterSpacing: '0.5px', textTransform: 'uppercase' },
   scoreNum: { fontSize: '3.5rem', fontWeight: '900', color: '#fff', lineHeight: 1 },
-  choiceBadge: { fontSize: '0.7rem', color: '#ffb400', fontWeight: '800', letterSpacing: '1px' },
+  choiceBadge: { fontSize: '0.7rem', color: '#25E0A3', fontWeight: '800', letterSpacing: '1px' },
   scoreSep: { fontSize: '1.5rem', color: 'rgba(255,255,255,0.2)', fontWeight: '600' },
   msgBox: { background: 'rgba(255,255,255,0.04)', borderRadius: '12px', padding: '0.75rem 1rem' },
   msgText: { fontSize: '0.9rem', color: 'rgba(255,255,255,0.7)', fontWeight: '600' },
   timerArea: { textAlign: 'center' },
-  timerDisplay: { fontSize: '5rem', fontWeight: '900', color: '#ffb400', letterSpacing: '-2px', fontVariantNumeric: 'tabular-nums', lineHeight: 1 },
+  timerDisplay: { fontSize: '5rem', fontWeight: '900', color: '#25E0A3', letterSpacing: '-2px', fontVariantNumeric: 'tabular-nums', lineHeight: 1 },
   timerSep: { fontSize: '4rem', opacity: 0.5, margin: '0 2px' },
   timerLabel: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.2)', letterSpacing: '2px', marginTop: '4px' },
-  choiceBox: { background: 'rgba(255,180,0,0.08)', border: '1px solid rgba(255,180,0,0.2)', borderRadius: '16px', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' },
-  choiceTitle: { fontSize: '1rem', fontWeight: '800', color: '#ffb400', textAlign: 'center', margin: 0 },
+  choiceBox: { background: 'rgba(37,224,163,0.08)', border: '1px solid rgba(37,224,163,0.2)', borderRadius: '16px', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' },
+  choiceTitle: { fontSize: '1rem', fontWeight: '800', color: '#25E0A3', textAlign: 'center', margin: 0 },
   choiceSub: { fontSize: '0.8rem', color: 'rgba(255,255,255,0.3)', textAlign: 'center', margin: 0 },
   choiceRow: { display: 'flex', gap: '0.75rem' },
-  choiceBtn: { flex: 1, padding: '0.9rem', background: '#ffb400', color: '#141414', border: 'none', borderRadius: '10px', fontWeight: '900', fontSize: '1rem', letterSpacing: '1px', cursor: 'pointer' },
+  choiceBtn: { flex: 1, padding: '0.9rem', background: '#25E0A3', color: '#04120C', border: 'none', borderRadius: '10px', fontWeight: '900', fontSize: '1rem', letterSpacing: '1px', cursor: 'pointer' },
   btnArea: { display: 'flex', justifyContent: 'center', alignItems: 'center' },
   btnStop: { width: '130px', height: '130px', borderRadius: '50%', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '6px', WebkitTapHighlightColor: 'transparent' },
-  btnText: { fontSize: '0.8rem', fontWeight: '900', color: '#141414', letterSpacing: '1px' },
+  btnText: { fontSize: '0.8rem', fontWeight: '900', color: '#04120C', letterSpacing: '1px' },
   btnWaiting: { width: '130px', height: '130px', borderRadius: '50%', background: 'rgba(255,255,255,0.04)', border: '2px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center' },
   turnBox: { textAlign: 'center' },
   turnBadge: { display: 'inline-block', fontSize: '0.75rem', fontWeight: '700', padding: '5px 14px', borderRadius: '20px', letterSpacing: '0.5px' },

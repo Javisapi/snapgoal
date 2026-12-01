@@ -39,7 +39,7 @@ const DIFF_LABELS = {
 
 const DIFF_COLORS = {
   world_class: '#ff4444',
-  national: '#ffb400',
+  national: '#25E0A3',
   amateur: '#22c55e',
 }
 
@@ -191,7 +191,7 @@ export default function TrainingGame() {
       {/* Flash */}
       {flash && (
         <div style={{position:'absolute',inset:0,display:'flex',alignItems:'center',justifyContent:'center',pointerEvents:'none',zIndex:50}}>
-          <span style={{fontSize:'4rem',fontWeight:'900',color: flash==='goal' ? '#ffb400' : '#ff4444',animation: flash==='goal' ? 'goalFlash 0.8s ease forwards' : 'missFlash 0.8s ease forwards'}}>
+          <span style={{fontSize:'4rem',fontWeight:'900',color: flash==='goal' ? '#25E0A3' : '#ff4444',animation: flash==='goal' ? 'goalFlash 0.8s ease forwards' : 'missFlash 0.8s ease forwards'}}>
             {flash === 'goal' ? 'GOL' : 'FALLO'}
           </span>
         </div>
@@ -206,7 +206,7 @@ export default function TrainingGame() {
         </div>
         <div style={styles.sessionStats}>
           <span style={styles.statChip}>{sessionStats.goals}/{sessionStats.shots}</span>
-          {sessionStats.streak > 1 && <span style={{...styles.statChip, color:'#ffb400', borderColor:'rgba(255,180,0,0.3)'}}>🔥{sessionStats.streak}</span>}
+          {sessionStats.streak > 1 && <span style={{...styles.statChip, color:'#25E0A3', borderColor:'rgba(37,224,163,0.3)'}}>🔥{sessionStats.streak}</span>}
         </div>
       </div>
 
@@ -251,11 +251,11 @@ export default function TrainingGame() {
       {(phase === 'ready' || phase === 'running') && (
         <div style={styles.btnArea}>
           <button
-            style={{...styles.btn, background: running ? '#ff4444' : '#ffb400', boxShadow: running ? '0 0 0 8px rgba(255,68,68,0.1),0 0 0 16px rgba(255,68,68,0.05)' : '0 0 0 8px rgba(255,180,0,0.1),0 0 0 16px rgba(255,180,0,0.05)'}}
+            style={{...styles.btn, background: running ? '#ff4444' : '#25E0A3', boxShadow: running ? '0 0 0 8px rgba(255,68,68,0.1),0 0 0 16px rgba(255,68,68,0.05)' : '0 0 0 8px rgba(37,224,163,0.1),0 0 0 16px rgba(37,224,163,0.05)'}}
             onTouchEnd={handleTap}
             onClick={handleTap}
           >
-            <div style={{width: running ? '22px':'16px', height: running ? '22px':'16px', background:'#141414', borderRadius: running ? '4px':'50%'}} />
+            <div style={{width: running ? '22px':'16px', height: running ? '22px':'16px', background:'#04120C', borderRadius: running ? '4px':'50%'}} />
             <span style={styles.btnText}>{running ? 'PARAR' : 'START'}</span>
           </button>
         </div>
@@ -270,7 +270,7 @@ export default function TrainingGame() {
 }
 
 const styles = {
-  container: { height:'100%', display:'flex', flexDirection:'column', padding:'3.5rem 1.5rem 2rem', background:'#141414', position:'relative', animation:'trainIn 0.3s ease forwards' },
+  container: { height:'100%', display:'flex', flexDirection:'column', padding:'3.5rem 1.5rem 2rem', background:'#04120C', position:'relative', animation:'trainIn 0.3s ease forwards' },
   header: { display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'1.5rem' },
   back: { background:'transparent', border:'none', color:'rgba(255,255,255,0.4)', fontSize:'1.4rem', cursor:'pointer', padding:0 },
   diffTag: { fontSize:'0.72rem', fontWeight:'800', border:'1px solid', borderRadius:'6px', padding:'2px 8px', letterSpacing:'0.3px' },
@@ -279,19 +279,19 @@ const styles = {
   statChip: { fontSize:'0.78rem', fontWeight:'700', color:'rgba(255,255,255,0.5)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:'20px', padding:'3px 10px' },
   barrierBox: { background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.07)', borderRadius:'14px', padding:'1rem', textAlign:'center', marginBottom:'1rem' },
   barrierLabel: { fontSize:'0.7rem', color:'rgba(255,255,255,0.3)', letterSpacing:'1px', textTransform:'uppercase', margin:'0 0 4px' },
-  barrierRange: { fontSize:'2rem', fontWeight:'900', color:'#ffb400', margin:0, letterSpacing:'-1px' },
+  barrierRange: { fontSize:'2rem', fontWeight:'900', color:'#25E0A3', margin:0, letterSpacing:'-1px' },
   choiceTag: { fontSize:'0.78rem', color:'rgba(255,255,255,0.4)', margin:'6px 0 0' },
   timerArea: { flex:1, display:'flex', alignItems:'center', justifyContent:'center' },
   timer: { display:'flex', alignItems:'baseline', gap:'2px' },
   timerSecs: { fontSize:'5rem', fontWeight:'900', color:'#fff', letterSpacing:'-3px', lineHeight:1 },
   timerDot: { fontSize:'3rem', fontWeight:'900', color:'rgba(255,255,255,0.3)' },
-  timerCents: { fontSize:'3.5rem', fontWeight:'900', color:'#ffb400', letterSpacing:'-2px', lineHeight:1 },
+  timerCents: { fontSize:'3.5rem', fontWeight:'900', color:'#25E0A3', letterSpacing:'-2px', lineHeight:1 },
   choiceArea: { textAlign:'center', marginBottom:'1.5rem' },
   choiceTitle: { fontSize:'0.85rem', color:'rgba(255,255,255,0.4)', marginBottom:'0.75rem' },
   choiceRow: { display:'flex', gap:'0.75rem', justifyContent:'center' },
-  choiceBtn: { background:'rgba(255,180,0,0.1)', border:'1.5px solid rgba(255,180,0,0.4)', borderRadius:'14px', padding:'1rem 2rem', fontSize:'1.1rem', fontWeight:'900', color:'#ffb400', cursor:'pointer' },
+  choiceBtn: { background:'rgba(37,224,163,0.1)', border:'1.5px solid rgba(37,224,163,0.4)', borderRadius:'14px', padding:'1rem 2rem', fontSize:'1.1rem', fontWeight:'900', color:'#25E0A3', cursor:'pointer' },
   btnArea: { display:'flex', justifyContent:'center', marginBottom:'1.5rem' },
   btn: { width:'130px', height:'130px', borderRadius:'50%', border:'none', cursor:'pointer', display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column', gap:'6px', WebkitTapHighlightColor:'transparent' },
-  btnText: { fontSize:'0.8rem', fontWeight:'900', color:'#141414', letterSpacing:'1px' },
+  btnText: { fontSize:'0.8rem', fontWeight:'900', color:'#04120C', letterSpacing:'1px' },
   lastResult: { textAlign:'center', fontSize:'0.85rem', color:'rgba(255,255,255,0.4)', padding:'0.5rem' },
 }

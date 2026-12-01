@@ -9,7 +9,7 @@ const CSS = `
   @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
   @keyframes cardShake { 0%,100%{transform:translateX(0) rotate(0)} 20%{transform:translateX(-8px) rotate(-3deg)} 40%{transform:translateX(8px) rotate(3deg)} 60%{transform:translateX(-4px) rotate(-1deg)} 80%{transform:translateX(4px) rotate(1deg)} }
   @keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
-  @keyframes glow { 0%,100%{box-shadow:0 0 10px rgba(255,180,0,0.3)} 50%{box-shadow:0 0 30px rgba(255,180,0,0.8)} }
+  @keyframes glow { 0%,100%{box-shadow:0 0 10px rgba(37,224,163,0.3)} 50%{box-shadow:0 0 30px rgba(37,224,163,0.8)} }
   @keyframes countUp { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
   @keyframes streakFire { 0%,100%{transform:scale(1) rotate(-3deg)} 50%{transform:scale(1.2) rotate(3deg)} }
   @keyframes pillIn { from{opacity:0;transform:scale(0.7)} to{opacity:1;transform:scale(1)} }
@@ -20,11 +20,11 @@ function SlideWelcome() {
   return (
     <div style={S.slide}>
       <div style={{position:'relative',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:'0.5rem'}}>
-        <div style={{position:'absolute',width:'120px',height:'120px',borderRadius:'50%',border:'2px solid rgba(255,180,0,0.3)',animation:'pulse 2s ease-in-out infinite'}}/>
-        <div style={{position:'absolute',width:'80px',height:'80px',borderRadius:'50%',border:'2px solid rgba(255,180,0,0.2)',animation:'pulse 2s ease-in-out infinite 0.3s'}}/>
+        <div style={{position:'absolute',width:'120px',height:'120px',borderRadius:'50%',border:'2px solid rgba(37,224,163,0.3)',animation:'pulse 2s ease-in-out infinite'}}/>
+        <div style={{position:'absolute',width:'80px',height:'80px',borderRadius:'50%',border:'2px solid rgba(37,224,163,0.2)',animation:'pulse 2s ease-in-out infinite 0.3s'}}/>
         <span style={{fontSize:'4.5rem',lineHeight:1,position:'relative',zIndex:1}}>⚽</span>
       </div>
-      <h2 style={S.title}>Bienvenido a<br/><span style={{color:'#ffb400'}}>SnapGoal</span></h2>
+      <h2 style={S.title}>Bienvenido a<br/><span style={{color:'#25E0A3'}}>SnapGoal</span></h2>
       <p style={S.desc}>El fútbol más rápido del mundo.<br/>30 segundos. Un cronómetro compartido.<br/><strong style={{color:'rgba(255,255,255,0.9)'}}>Gana el más preciso.</strong></p>
     </div>
   )
@@ -64,24 +64,24 @@ function SlideCronometro() {
     <div style={S.slide}>
       <p style={S.eyebrow}>EL CRONÓMETRO</p>
       <div style={{position:'relative',display:'flex',flexDirection:'column',alignItems:'center',gap:'0.75rem'}}>
-        {gol && <div style={{position:'absolute',width:'200px',height:'200px',borderRadius:'50%',border:'3px solid #ffb400',animation:'goalRing 0.8s ease-out forwards',pointerEvents:'none'}}/>}
-        <div style={{...S.timerBox, borderColor: running ? 'rgba(255,180,0,0.6)' : gol ? '#ffb400' : 'rgba(255,255,255,0.1)', boxShadow: running ? '0 0 30px rgba(255,180,0,0.3)' : 'none', transition:'all 0.3s ease'}}>
+        {gol && <div style={{position:'absolute',width:'200px',height:'200px',borderRadius:'50%',border:'3px solid #25E0A3',animation:'goalRing 0.8s ease-out forwards',pointerEvents:'none'}}/>}
+        <div style={{...S.timerBox, borderColor: running ? 'rgba(37,224,163,0.6)' : gol ? '#25E0A3' : 'rgba(255,255,255,0.1)', boxShadow: running ? '0 0 30px rgba(37,224,163,0.3)' : 'none', transition:'all 0.3s ease'}}>
           <span style={{fontSize:'0.65rem',color:'rgba(255,255,255,0.3)',letterSpacing:'3px',marginBottom:'4px'}}>SEG : CEN</span>
           <div style={{display:'flex',alignItems:'center',gap:'4px'}}>
-            <span style={{fontSize:'4rem',fontWeight:'900',color: gol ? '#ffb400' : running ? '#fff' : 'rgba(255,255,255,0.6)',fontVariantNumeric:'tabular-nums',transition:'color 0.2s'}}>{String(secs).padStart(2,'0')}</span>
+            <span style={{fontSize:'4rem',fontWeight:'900',color: gol ? '#25E0A3' : running ? '#fff' : 'rgba(255,255,255,0.6)',fontVariantNumeric:'tabular-nums',transition:'color 0.2s'}}>{String(secs).padStart(2,'0')}</span>
             <span style={{fontSize:'3rem',color:'rgba(255,255,255,0.3)'}}>:</span>
-            <span style={{fontSize:'4rem',fontWeight:'900',color: gol ? '#ffb400' : running ? '#fff' : 'rgba(255,255,255,0.6)',fontVariantNumeric:'tabular-nums',transition:'color 0.2s'}}>{String(cents).padStart(2,'0')}</span>
+            <span style={{fontSize:'4rem',fontWeight:'900',color: gol ? '#25E0A3' : running ? '#fff' : 'rgba(255,255,255,0.6)',fontVariantNumeric:'tabular-nums',transition:'color 0.2s'}}>{String(cents).padStart(2,'0')}</span>
           </div>
         </div>
         {gol && (
           <div style={{animation:'goalPop 0.5s cubic-bezier(0.175,0.885,0.32,1.275) forwards',opacity:0}}>
-            <span style={{fontSize:'3rem',fontWeight:'900',color:'#ffb400',letterSpacing:'-1px'}}>⚽ GOL DIRECTO</span>
+            <span style={{fontSize:'3rem',fontWeight:'900',color:'#25E0A3',letterSpacing:'-1px'}}>⚽ GOL DIRECTO</span>
           </div>
         )}
       </div>
       {!gol
         ? <p style={S.desc}>{running ? 'El cronómetro corre... ¡para en :00!' : 'START → STOP. La centésima decide.'}</p>
-        : <p style={{...S.desc,color:'#ffb400',fontWeight:'700'}}>¡:00 = Gol directo!</p>
+        : <p style={{...S.desc,color:'#25E0A3',fontWeight:'700'}}>¡:00 = Gol directo!</p>
       }
     </div>
   )
@@ -109,7 +109,7 @@ function SlideEventos() {
   return (
     <div style={S.slide}>
       <p style={S.eyebrow}>CENTÉSIMAS ESPECIALES</p>
-      <h2 style={S.title}>Cada número<br/><span style={{color:'#ffb400'}}>tiene su destino</span></h2>
+      <h2 style={S.title}>Cada número<br/><span style={{color:'#25E0A3'}}>tiene su destino</span></h2>
       <div style={{width:'100%',display:'flex',flexDirection:'column',gap:'0.4rem'}}>
         {rows.map((row, i) => (
           <div key={i} style={{
@@ -119,7 +119,7 @@ function SlideEventos() {
             borderRadius:'12px',padding:'0.65rem 1rem',
             animation:'fadeUp 0.3s ease forwards',
           }}>
-            <span style={{fontSize:'1.1rem',fontWeight:'900',color:'#ffb400',fontVariantNumeric:'tabular-nums',minWidth:'36px'}}>{row.cent}</span>
+            <span style={{fontSize:'1.1rem',fontWeight:'900',color:'#25E0A3',fontVariantNumeric:'tabular-nums',minWidth:'36px'}}>{row.cent}</span>
             <span style={{fontSize:'0.9rem',color:'rgba(255,255,255,0.7)',fontWeight:'600'}}>{row.event}</span>
             <span style={{fontSize:'1.3rem'}}>{row.emoji}</span>
           </div>
@@ -183,7 +183,7 @@ function SlidePenalty() {
   return (
     <div style={S.slide}>
       <span style={{fontSize:'2.5rem',lineHeight:1}}>🥅</span>
-      <h2 style={{...S.title,fontSize:'1.5rem'}}><span style={{color:'#ffb400'}}>Penalty</span> — ¡Pruébalo!</h2>
+      <h2 style={{...S.title,fontSize:'1.5rem'}}><span style={{color:'#25E0A3'}}>Penalty</span> — ¡Pruébalo!</h2>
 
       {phase === 'choose' && (
         <>
@@ -204,27 +204,27 @@ function SlidePenalty() {
 
       {phase === 'shoot' && (
         <>
-          <p style={{...S.desc,color:'#ffb400',fontWeight:'700'}}>Elegiste <strong>{chosen.toUpperCase()}</strong> — ¡ahora tira!</p>
-          <div style={{...S.timerBox, borderColor: running ? 'rgba(255,180,0,0.6)' : 'rgba(255,255,255,0.1)', boxShadow: running ? '0 0 30px rgba(255,180,0,0.3)' : 'none', width:'100%'}}>
+          <p style={{...S.desc,color:'#25E0A3',fontWeight:'700'}}>Elegiste <strong>{chosen.toUpperCase()}</strong> — ¡ahora tira!</p>
+          <div style={{...S.timerBox, borderColor: running ? 'rgba(37,224,163,0.6)' : 'rgba(255,255,255,0.1)', boxShadow: running ? '0 0 30px rgba(37,224,163,0.3)' : 'none', width:'100%'}}>
             <span style={{fontSize:'0.65rem',color:'rgba(255,255,255,0.3)',letterSpacing:'3px',marginBottom:'4px'}}>SEG : CEN</span>
             <div style={{display:'flex',alignItems:'center',gap:'4px'}}>
               <span style={{fontSize:'3.5rem',fontWeight:'900',color:running?'#fff':'rgba(255,255,255,0.5)',fontVariantNumeric:'tabular-nums'}}>{String(secs).padStart(2,'0')}</span>
               <span style={{fontSize:'2.5rem',color:'rgba(255,255,255,0.3)'}}>:</span>
               <span style={{fontSize:'3.5rem',fontWeight:'900',color:running?'#fff':'rgba(255,255,255,0.5)',fontVariantNumeric:'tabular-nums'}}>{String(cents).padStart(2,'0')}</span>
             </div>
-            {running && <p style={{fontSize:'0.7rem',color:'rgba(255,255,255,0.3)',margin:'4px 0 0'}}>última cen: <strong style={{color:'#ffb400'}}>{last1} ({last1%2===0?'par':'impar'})</strong></p>}
+            {running && <p style={{fontSize:'0.7rem',color:'rgba(255,255,255,0.3)',margin:'4px 0 0'}}>última cen: <strong style={{color:'#25E0A3'}}>{last1} ({last1%2===0?'par':'impar'})</strong></p>}
           </div>
           <button
             style={{
               width:'120px',height:'120px',borderRadius:'50%',border:'none',cursor:'pointer',
-              background: running ? '#ff4444' : '#ffb400',
+              background: running ? '#ff4444' : '#25E0A3',
               display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'4px',
-              boxShadow: running ? '0 0 0 8px rgba(255,68,68,0.15)' : '0 0 0 8px rgba(255,180,0,0.15)',
-              fontSize:'0.8rem',fontWeight:'900',color:'#141414',
+              boxShadow: running ? '0 0 0 8px rgba(255,68,68,0.15)' : '0 0 0 8px rgba(37,224,163,0.15)',
+              fontSize:'0.8rem',fontWeight:'900',color:'#04120C',
             }}
             onClick={() => running ? stopTimer() : startTimer()}
           >
-            <div style={{width: running?'20px':'14px',height:running?'20px':'14px',background:'#141414',borderRadius:running?'4px':'50%'}}/>
+            <div style={{width: running?'20px':'14px',height:running?'20px':'14px',background:'#04120C',borderRadius:running?'4px':'50%'}}/>
             {running ? 'PARAR' : 'START'}
           </button>
         </>
@@ -234,11 +234,11 @@ function SlidePenalty() {
         <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'0.75rem',width:'100%'}}>
           <div style={{animation:'goalPop 0.5s cubic-bezier(0.175,0.885,0.32,1.275) forwards',opacity:0,display:'flex',flexDirection:'column',alignItems:'center',gap:'0.5rem'}}>
             <span style={{fontSize:'4rem'}}>{result ? '⚽' : '🥅'}</span>
-            <span style={{fontSize:'2rem',fontWeight:'900',color: result ? '#ffb400' : 'rgba(255,255,255,0.4)'}}>
+            <span style={{fontSize:'2rem',fontWeight:'900',color: result ? '#25E0A3' : 'rgba(255,255,255,0.4)'}}>
               {result ? '¡GOOOL!' : 'Fallado'}
             </span>
             <p style={{fontSize:'0.85rem',color:'rgba(255,255,255,0.4)',margin:0}}>
-              Elegiste <strong style={{color:'#fff'}}>{chosen}</strong> · Centésima: <strong style={{color:'#ffb400'}}>{totalCents % 10}</strong> ({(totalCents%10)%2===0?'par':'impar'})
+              Elegiste <strong style={{color:'#fff'}}>{chosen}</strong> · Centésima: <strong style={{color:'#25E0A3'}}>{totalCents % 10}</strong> ({(totalCents%10)%2===0?'par':'impar'})
             </p>
           </div>
           <button style={{
@@ -261,16 +261,16 @@ function SlideFalta() {
   return (
     <div style={S.slide}>
       <span style={{fontSize:'3.5rem',lineHeight:1}}>🧤</span>
-      <h2 style={S.title}><span style={{color:'#ffb400'}}>Falta</span></h2>
+      <h2 style={S.title}><span style={{color:'#25E0A3'}}>Falta</span></h2>
       <p style={S.desc}>Paraste en :98. Tu rival elige la barrera.<br/>Para dentro del rango → GOL.</p>
       <p style={{fontSize:'0.75rem',color:'rgba(255,255,255,0.3)',margin:0}}>Elige la barrera que pondrías:</p>
       <div style={{display:'flex',gap:'0.5rem',width:'100%'}}>
         {barriers.map(([min,max]) => (
           <button key={min} style={{
             flex:1,padding:'0.9rem 0.5rem',borderRadius:'12px',border:'2px solid',
-            borderColor: chosen?.[0]===min ? '#ffb400' : 'rgba(255,255,255,0.1)',
-            background: chosen?.[0]===min ? 'rgba(255,180,0,0.15)' : 'rgba(255,255,255,0.03)',
-            color: chosen?.[0]===min ? '#ffb400' : 'rgba(255,255,255,0.5)',
+            borderColor: chosen?.[0]===min ? '#25E0A3' : 'rgba(255,255,255,0.1)',
+            background: chosen?.[0]===min ? 'rgba(37,224,163,0.15)' : 'rgba(255,255,255,0.03)',
+            color: chosen?.[0]===min ? '#25E0A3' : 'rgba(255,255,255,0.5)',
             fontSize:'0.85rem',fontWeight:'900',cursor:'pointer',transition:'all 0.2s',
           }} onClick={() => setChosen([min,max])}>
             {min}–{max}
@@ -278,7 +278,7 @@ function SlideFalta() {
         ))}
       </div>
       {chosen && (
-        <p style={{fontSize:'0.85rem',color:'#ffb400',fontWeight:'700',animation:'fadeUp 0.3s ease forwards',opacity:0}}>
+        <p style={{fontSize:'0.85rem',color:'#25E0A3',fontWeight:'700',animation:'fadeUp 0.3s ease forwards',opacity:0}}>
           ✓ Barrera {chosen[0]}–{chosen[1]} puesta. El tirador debe parar aquí.
         </p>
       )}
@@ -318,19 +318,19 @@ function SlideCorner() {
   return (
     <div style={S.slide}>
       <span style={{fontSize:'3.5rem',lineHeight:1}}>🚩</span>
-      <h2 style={S.title}><span style={{color:'#ffb400'}}>Córner</span></h2>
+      <h2 style={S.title}><span style={{color:'#25E0A3'}}>Córner</span></h2>
       <p style={S.desc}>Paraste en :97. Tira de nuevo.<br/>Para en múltiplo de 10 entre 20 y 80 → GOL.</p>
-      <div style={{...S.timerBox, borderColor: gol ? '#ffb400' : running ? 'rgba(255,180,0,0.4)' : 'rgba(255,255,255,0.1)', boxShadow: gol ? '0 0 30px rgba(255,180,0,0.4)' : 'none', transition:'all 0.3s'}}>
+      <div style={{...S.timerBox, borderColor: gol ? '#25E0A3' : running ? 'rgba(37,224,163,0.4)' : 'rgba(255,255,255,0.1)', boxShadow: gol ? '0 0 30px rgba(37,224,163,0.4)' : 'none', transition:'all 0.3s'}}>
         <span style={{fontSize:'0.65rem',color:'rgba(255,255,255,0.3)',letterSpacing:'3px',marginBottom:'4px'}}>SEG : CEN</span>
         <div style={{display:'flex',alignItems:'center',gap:'4px'}}>
-          <span style={{fontSize:'3.5rem',fontWeight:'900',color: gol ? '#ffb400' : '#fff',fontVariantNumeric:'tabular-nums'}}>{String(secs).padStart(2,'0')}</span>
+          <span style={{fontSize:'3.5rem',fontWeight:'900',color: gol ? '#25E0A3' : '#fff',fontVariantNumeric:'tabular-nums'}}>{String(secs).padStart(2,'0')}</span>
           <span style={{fontSize:'2.5rem',color:'rgba(255,255,255,0.3)'}}>:</span>
-          <span style={{fontSize:'3.5rem',fontWeight:'900',color: gol ? '#ffb400' : '#fff',fontVariantNumeric:'tabular-nums'}}>{String(cents).padStart(2,'0')}</span>
+          <span style={{fontSize:'3.5rem',fontWeight:'900',color: gol ? '#25E0A3' : '#fff',fontVariantNumeric:'tabular-nums'}}>{String(cents).padStart(2,'0')}</span>
         </div>
       </div>
       {gol
         ? <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'0.25rem',animation:'goalPop 0.5s ease forwards',opacity:0}}>
-            <span style={{fontSize:'2rem',fontWeight:'900',color:'#ffb400'}}>⚽ ¡GOL de córner!</span>
+            <span style={{fontSize:'2rem',fontWeight:'900',color:'#25E0A3'}}>⚽ ¡GOL de córner!</span>
             <p style={{fontSize:'0.8rem',color:'rgba(255,255,255,0.5)',margin:0}}>:30 es múltiplo de 10 ✓</p>
           </div>
         : <p style={{fontSize:'0.8rem',color:'rgba(255,255,255,0.3)'}}>Múltiplos de 10 entre 20-80: :20 · :30 · :40 · :50 · :60 · :70 · :80</p>
@@ -352,14 +352,14 @@ function SlideTarjetas() {
   }, [])
   return (
     <div style={S.slide}>
-      <h2 style={S.title}>El reloj<br/><span style={{color:'#ffc800'}}>no perdona</span></h2>
+      <h2 style={S.title}>El reloj<br/><span style={{color:'#25E0A3'}}>no perdona</span></h2>
       <p style={S.desc}>Cuando es tu turno, el tiempo corre.</p>
       <div style={{width:'100%',display:'flex',flexDirection:'column',gap:'0.5rem'}}>
         {phase >= 1 && (
           <div style={{display:'flex',alignItems:'center',gap:'0.75rem',background:'rgba(255,200,0,0.08)',border:'1px solid rgba(255,200,0,0.2)',borderRadius:'12px',padding:'0.75rem 1rem',animation:'fadeUp 0.3s ease forwards',opacity:0}}>
             <span style={{fontSize:'1.8rem',animation:'cardShake 0.4s ease 0.1s both'}}>🟨</span>
             <div>
-              <p style={{margin:0,fontSize:'0.85rem',fontWeight:'800',color:'#ffc800'}}>+2s sin parar</p>
+              <p style={{margin:0,fontSize:'0.85rem',fontWeight:'800',color:'#25E0A3'}}>+2s sin parar</p>
               <p style={{margin:0,fontSize:'0.75rem',color:'rgba(255,255,255,0.4)'}}>Tarjeta amarilla</p>
             </div>
           </div>
@@ -392,7 +392,7 @@ function SlideFin() {
   return (
     <div style={S.slide}>
       <span style={{fontSize:'3.5rem',lineHeight:1}}>🏁</span>
-      <h2 style={S.title}>Fin del<br/><span style={{color:'#ffb400'}}>partido</span></h2>
+      <h2 style={S.title}>Fin del<br/><span style={{color:'#25E0A3'}}>partido</span></h2>
       <div style={{width:'100%',display:'flex',flexDirection:'column',gap:'0.5rem'}}>
         {[
           { icon:'⚡', label:'5 goles de ventaja', sub:'Victoria inmediata' },
@@ -417,17 +417,17 @@ function SlideSkills() {
   const [active, setActive] = useState(null)
   return (
     <div style={S.slide}>
-      <h2 style={S.title}><span style={{color:'#ffb400'}}>Skills</span></h2>
+      <h2 style={S.title}><span style={{color:'#25E0A3'}}>Skills</span></h2>
       <p style={S.desc}>Tres habilidades especiales que pueden cambiar el partido.</p>
       <div style={{width:'100%',display:'flex',flexDirection:'column',gap:'0.75rem'}}>
         {[
-          { icon:'🧤', name:'Iron Fist', color:'#ffb400', desc:'En penalty: bloquea todas las centésimas PAR o IMPAR. Si coincide con la elección del tirador, falla siempre. Tu rival no sabe qué portero elegiste.' },
-          { icon:'🎯', name:'Sniper',    color:'#ffb400', desc:'En falta: tu ventana de gol se amplía al doble. De 5 centésimas a 10.' },
+          { icon:'🧤', name:'Iron Fist', color:'#25E0A3', desc:'En penalty: bloquea todas las centésimas PAR o IMPAR. Si coincide con la elección del tirador, falla siempre. Tu rival no sabe qué portero elegiste.' },
+          { icon:'🎯', name:'Sniper',    color:'#25E0A3', desc:'En falta: tu ventana de gol se amplía al doble. De 5 centésimas a 10.' },
           { icon:'🙏', name:'Mano de Dios', color:'#7dd3fc', desc:'Si paras en :99 o :01 → se convierte en :00 → GOL. Si paras en :98 → Penalty. En :97 → Falta. En :96 → Córner. Tienes 5s para decidir. Solo se consigue completando las 6 misiones diarias.' },
         ].map((skill,i) => (
           <div key={i} style={{
-            background: active===i ? (i===2 ? 'rgba(100,180,255,0.08)' : 'rgba(255,180,0,0.08)') : 'rgba(255,255,255,0.03)',
-            border:`1px solid ${active===i ? (i===2 ? 'rgba(100,180,255,0.3)' : 'rgba(255,180,0,0.3)') : 'rgba(255,255,255,0.07)'}`,
+            background: active===i ? (i===2 ? 'rgba(100,180,255,0.08)' : 'rgba(37,224,163,0.08)') : 'rgba(255,255,255,0.03)',
+            border:`1px solid ${active===i ? (i===2 ? 'rgba(100,180,255,0.3)' : 'rgba(37,224,163,0.3)') : 'rgba(255,255,255,0.07)'}`,
             borderRadius:'14px',padding:'1rem',cursor:'pointer',transition:'all 0.2s',
           }} onClick={() => setActive(active===i ? null : i)}>
             <div style={{display:'flex',alignItems:'center',gap:'0.75rem'}}>
@@ -467,7 +467,7 @@ function SlideVestuario() {
     <div style={{...S.slide,gap:'0.6rem'}}>
       <div style={{display:'flex',alignItems:'center',gap:'0.5rem'}}>
         <span style={{fontSize:'2rem',lineHeight:1}}>🏟️</span>
-        <h2 style={{...S.title,fontSize:'1.5rem',margin:0}}>El <span style={{color:'#ffb400'}}>Vestuario</span></h2>
+        <h2 style={{...S.title,fontSize:'1.5rem',margin:0}}>El <span style={{color:'#25E0A3'}}>Vestuario</span></h2>
       </div>
       <p style={{...S.desc,fontSize:'0.82rem'}}>5 misiones diarias + 1 secreta. Complétalas para ganar skills.</p>
       <div style={{width:'100%',display:'flex',flexDirection:'column',gap:'0.4rem'}}>
@@ -484,12 +484,12 @@ function SlideVestuario() {
             {!m.locked && (
               <div style={{display:'flex',alignItems:'center',gap:'0.4rem'}}>
                 <div style={{width:'40px',height:'4px',background:'rgba(255,255,255,0.08)',borderRadius:'2px',overflow:'hidden'}}>
-                  <div style={{width:`${(m.progress/m.target)*100}%`,height:'100%',background:'#ffb400',borderRadius:'2px'}}/>
+                  <div style={{width:`${(m.progress/m.target)*100}%`,height:'100%',background:'#25E0A3',borderRadius:'2px'}}/>
                 </div>
                 <span style={{fontSize:'0.65rem',color:'rgba(255,255,255,0.3)',minWidth:'24px'}}>{m.progress}/{m.target}</span>
               </div>
             )}
-            <span style={{fontSize:'0.65rem',color:'#ffb400',fontWeight:'700',flexShrink:0}}>{m.reward}</span>
+            <span style={{fontSize:'0.65rem',color:'#25E0A3',fontWeight:'700',flexShrink:0}}>{m.reward}</span>
           </div>
         ))}
       </div>
@@ -551,11 +551,11 @@ function SlideLigas() {
   return (
     <div style={S.slide}>
       <span style={{fontSize:'3.5rem',lineHeight:1}}>🏆</span>
-      <h2 style={S.title}>Ligas<br/><span style={{color:'#ffb400'}}>privadas</span></h2>
+      <h2 style={S.title}>Ligas<br/><span style={{color:'#25E0A3'}}>privadas</span></h2>
       <p style={S.desc}>Crea o únete a una liga con tus amigos.<br/>Código de 6 caracteres. Solo entre vosotros.</p>
-      <div style={{background:'rgba(255,180,0,0.06)',border:'1px solid rgba(255,180,0,0.2)',borderRadius:'16px',padding:'1rem 1.5rem',display:'flex',flexDirection:'column',alignItems:'center',gap:'0.25rem'}}>
+      <div style={{background:'rgba(37,224,163,0.06)',border:'1px solid rgba(37,224,163,0.2)',borderRadius:'16px',padding:'1rem 1.5rem',display:'flex',flexDirection:'column',alignItems:'center',gap:'0.25rem'}}>
         <p style={{margin:0,fontSize:'0.7rem',color:'rgba(255,255,255,0.3)',letterSpacing:'2px'}}>CÓDIGO DE LIGA</p>
-        <p style={{margin:0,fontSize:'2.5rem',fontWeight:'900',color:'#ffb400',letterSpacing:'8px',fontVariantNumeric:'tabular-nums'}}>SG4X2K</p>
+        <p style={{margin:0,fontSize:'2.5rem',fontWeight:'900',color:'#25E0A3',letterSpacing:'8px',fontVariantNumeric:'tabular-nums'}}>SG4X2K</p>
       </div>
       <div style={{display:'flex',gap:'0.5rem',flexWrap:'wrap',justifyContent:'center'}}>
         {['Hasta 50 jugadores','Ranking propio','Chat en partido'].map((t,i) => (
@@ -571,13 +571,13 @@ function SlideProteger() {
   return (
     <div style={S.slide}>
       <span style={{fontSize:'3.5rem',lineHeight:1,animation:'pulse 1.5s ease-in-out infinite'}}>🔒</span>
-      <h2 style={S.title}>Protege<br/><span style={{color:'#ffb400'}}>tu cuenta</span></h2>
+      <h2 style={S.title}>Protege<br/><span style={{color:'#25E0A3'}}>tu cuenta</span></h2>
       <p style={S.desc}>Vincula tu email. No pierdas nunca tu progreso, puntos y victorias.</p>
       <div style={{display:'flex',gap:'1rem',width:'100%'}}>
         {[{e:'🎯',n:'5 Snipers'},{e:'🧤',n:'5 Iron Fists'}].map((item,i) => (
-          <div key={i} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',gap:'6px',background:'rgba(255,180,0,0.08)',border:'1px solid rgba(255,180,0,0.2)',borderRadius:'14px',padding:'1rem',animation:`pillIn 0.4s ease ${i*0.15}s both`}}>
+          <div key={i} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',gap:'6px',background:'rgba(37,224,163,0.08)',border:'1px solid rgba(37,224,163,0.2)',borderRadius:'14px',padding:'1rem',animation:`pillIn 0.4s ease ${i*0.15}s both`}}>
             <span style={{fontSize:'2rem'}}>{item.e}</span>
-            <span style={{fontSize:'0.85rem',fontWeight:'800',color:'#ffb400'}}>{item.n}</span>
+            <span style={{fontSize:'0.85rem',fontWeight:'800',color:'#25E0A3'}}>{item.n}</span>
             <span style={{fontSize:'0.7rem',color:'rgba(255,255,255,0.3)'}}>gratis</span>
           </div>
         ))}
@@ -615,7 +615,7 @@ export default function Tutorial() {
           {SLIDE_COMPONENTS.map((_, i) => (
             <div key={i} style={{
               ...styles.progressDot,
-              background: i === idx ? '#ffb400' : i < idx ? 'rgba(255,180,0,0.4)' : 'rgba(255,255,255,0.1)',
+              background: i === idx ? '#25E0A3' : i < idx ? 'rgba(37,224,163,0.4)' : 'rgba(255,255,255,0.1)',
               width: i === idx ? '20px' : '6px',
             }} />
           ))}
@@ -643,11 +643,11 @@ const S = {
   title: { fontSize:'1.8rem', fontWeight:'900', color:'#fff', margin:0, letterSpacing:'-0.5px', lineHeight:1.15 },
   desc: { fontSize:'0.9rem', color:'rgba(255,255,255,0.55)', lineHeight:1.65, margin:0 },
   timerBox: { background:'rgba(255,255,255,0.03)', border:'2px solid', borderRadius:'20px', padding:'1.25rem 2rem', display:'flex', flexDirection:'column', alignItems:'center', transition:'all 0.3s ease' },
-  pill: { background:'rgba(255,180,0,0.1)', border:'1px solid rgba(255,180,0,0.25)', borderRadius:'20px', padding:'5px 12px', fontSize:'0.8rem', color:'#ffb400', fontWeight:'700' },
+  pill: { background:'rgba(37,224,163,0.1)', border:'1px solid rgba(37,224,163,0.25)', borderRadius:'20px', padding:'5px 12px', fontSize:'0.8rem', color:'#25E0A3', fontWeight:'700' },
 }
 
 const styles = {
-  container: { height:'100%', display:'flex', flexDirection:'column', background:'#141414', padding:'2rem 1.5rem 3rem', gap:'1rem' },
+  container: { height:'100%', display:'flex', flexDirection:'column', background:'#04120C', padding:'2rem 1.5rem 3rem', gap:'1rem' },
   header: { display:'flex', justifyContent:'space-between', alignItems:'center', flexShrink:0 },
   progress: { display:'flex', gap:'4px', alignItems:'center' },
   progressDot: { height:'6px', borderRadius:'3px', transition:'all 0.3s ease' },
@@ -655,5 +655,5 @@ const styles = {
   slideWrapper: { flex:1, display:'flex', alignItems:'center', justifyContent:'center', overflow:'hidden' },
   footer: { display:'flex', flexDirection:'column', gap:'0.5rem', alignItems:'center', flexShrink:0 },
   counter: { fontSize:'0.7rem', color:'rgba(255,255,255,0.2)', margin:0 },
-  btnNext: { background:'#ffb400', color:'#141414', border:'none', borderRadius:'12px', padding:'1.1rem', fontSize:'1rem', fontWeight:'900', cursor:'pointer', width:'100%', letterSpacing:'0.5px' },
+  btnNext: { background:'#25E0A3', color:'#04120C', border:'none', borderRadius:'12px', padding:'1.1rem', fontSize:'1rem', fontWeight:'900', cursor:'pointer', width:'100%', letterSpacing:'0.5px' },
 }

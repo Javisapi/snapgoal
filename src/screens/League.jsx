@@ -218,7 +218,7 @@ export default function League() {
               return (
                 <div key={m.id} style={{ ...styles.memberCard, ...(isMe ? styles.memberCardMe : {}), animation: `fadeIn 0.3s ease ${i * 0.04}s both` }}>
                   <div style={styles.memberRank}>
-                    <span style={{ ...styles.rankNum, color: i === 0 ? '#ffb400' : i === 1 ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.2)' }}>
+                    <span style={{ ...styles.rankNum, color: i === 0 ? '#25E0A3' : i === 1 ? 'rgba(255,255,255,0.5)' : 'rgba(255,255,255,0.2)' }}>
                       #{i + 1}
                     </span>
                   </div>
@@ -327,45 +327,45 @@ export default function League() {
 }
 
 const styles = {
-  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#141414', overflow: 'hidden', position: 'relative' },
+  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#04120C', overflow: 'hidden', position: 'relative' },
   header: { padding: '2rem 1.75rem 0', flexShrink: 0 },
   backBtn: { background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.25)', fontSize: '0.8rem', cursor: 'pointer', padding: 0, marginBottom: '0.75rem', letterSpacing: '0.5px' },
   leagueHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' },
   leagueName: { fontSize: '1.8rem', fontWeight: '900', color: '#fff', letterSpacing: '-1px', margin: 0, lineHeight: 1 },
-  titleLine: { height: '3px', width: '28px', background: '#ffb400', borderRadius: '2px', margin: '0.4rem 0' },
+  titleLine: { height: '3px', width: '28px', background: '#25E0A3', borderRadius: '2px', margin: '0.4rem 0' },
   leagueMeta: { display: 'flex', alignItems: 'center', gap: '0.5rem' },
   leagueCode: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.25)', letterSpacing: '1px' },
   leagueStatusBadge: { fontSize: '0.7rem', fontWeight: '700', padding: '2px 8px', borderRadius: '10px' },
-  shareBtn: { background: 'rgba(255,180,0,0.1)', border: '1px solid rgba(255,180,0,0.2)', borderRadius: '10px', color: '#ffb400', fontSize: '0.8rem', fontWeight: '700', cursor: 'pointer', padding: '6px 12px' },
+  shareBtn: { background: 'rgba(37,224,163,0.1)', border: '1px solid rgba(37,224,163,0.2)', borderRadius: '10px', color: '#25E0A3', fontSize: '0.8rem', fontWeight: '700', cursor: 'pointer', padding: '6px 12px' },
   myStats: { display: 'flex', gap: '1rem', background: 'rgba(255,255,255,0.03)', borderRadius: '12px', padding: '0.75rem 1rem', marginBottom: '0.75rem' },
   myStatsItem: { display: 'flex', flexDirection: 'column', gap: '1px' },
   myStatsVal: { fontSize: '0.85rem', fontWeight: '800', color: '#fff' },
   myStatsLabel: { fontSize: '0.6rem', color: 'rgba(255,255,255,0.25)', letterSpacing: '0.5px' },
   tabs: { display: 'flex', gap: '0', borderBottom: '1px solid rgba(255,255,255,0.06)', marginBottom: '0' },
   tab: { background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.3)', fontSize: '0.85rem', fontWeight: '600', cursor: 'pointer', padding: '0.6rem 1rem', borderBottom: '2px solid transparent' },
-  tabActive: { color: '#ffb400', borderBottom: '2px solid #ffb400' },
+  tabActive: { color: '#25E0A3', borderBottom: '2px solid #25E0A3' },
   content: { flex: 1, overflowY: 'auto', padding: '0.75rem 1.75rem 1rem' },
   list: { display: 'flex', flexDirection: 'column', gap: '0.5rem' },
   memberCard: { background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '12px', padding: '0.75rem 1rem', display: 'flex', alignItems: 'center', gap: '0.75rem' },
-  memberCardMe: { background: 'rgba(255,180,0,0.06)', border: '1px solid rgba(255,180,0,0.2)' },
+  memberCardMe: { background: 'rgba(37,224,163,0.06)', border: '1px solid rgba(37,224,163,0.2)' },
   memberRank: { width: '28px', flexShrink: 0 },
   rankNum: { fontSize: '0.8rem', fontWeight: '800' },
   memberInfo: { flex: 1, display: 'flex', flexDirection: 'column', gap: '2px' },
   memberNameRow: { display: 'flex', alignItems: 'center', gap: '0.4rem' },
   memberName: { fontSize: '0.9rem', fontWeight: '700', color: '#fff' },
-  adminBadge: { fontSize: '0.6rem', fontWeight: '800', color: '#ffb400', background: 'rgba(255,180,0,0.15)', padding: '1px 5px', borderRadius: '4px' },
+  adminBadge: { fontSize: '0.6rem', fontWeight: '800', color: '#25E0A3', background: 'rgba(37,224,163,0.15)', padding: '1px 5px', borderRadius: '4px' },
   meBadge: { fontSize: '0.6rem', fontWeight: '700', color: 'rgba(255,255,255,0.4)' },
   memberWDL: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.25)' },
   memberPtsBlock: { display: 'flex', flexDirection: 'column', alignItems: 'flex-end' },
   memberPts: { fontSize: '1.2rem', fontWeight: '900', color: '#fff', lineHeight: 1 },
   memberPtsLabel: { fontSize: '0.6rem', color: 'rgba(255,255,255,0.25)' },
   kickBtn: { background: 'rgba(255,68,68,0.1)', border: '1px solid rgba(255,68,68,0.2)', borderRadius: '8px', color: '#ff4444', fontSize: '0.75rem', fontWeight: '700', cursor: 'pointer', padding: '4px 10px' },
-  duelBtn: { background: 'rgba(255,180,0,0.1)', border: '1px solid rgba(255,180,0,0.25)', borderRadius: '8px', color: '#ffb400', fontSize: '0.75rem', fontWeight: '700', cursor: 'pointer', padding: '4px 10px', marginRight: '6px' },
+  duelBtn: { background: 'rgba(37,224,163,0.1)', border: '1px solid rgba(37,224,163,0.25)', borderRadius: '8px', color: '#25E0A3', fontSize: '0.75rem', fontWeight: '700', cursor: 'pointer', padding: '4px 10px', marginRight: '6px' },
   leaveBtn: { background: 'transparent', border: '1px solid rgba(255,68,68,0.2)', borderRadius: '10px', color: 'rgba(255,68,68,0.5)', fontSize: '0.85rem', cursor: 'pointer', padding: '0.75rem', marginTop: '0.5rem' },
   btnAlert: { width: '100%', background: 'rgba(255,60,60,0.08)', border: '1px solid rgba(255,60,60,0.3)', borderRadius: '12px', color: 'rgba(255,80,80,0.9)', fontSize: '0.9rem', fontWeight: '700', cursor: 'pointer', padding: '1.1rem', marginTop: '0.5rem', boxShadow: '0 0 12px rgba(255,60,60,0.2)' },
   deleteLeagueBtn: { background: 'rgba(255,68,68,0.08)', border: '1px solid rgba(255,68,68,0.2)', borderRadius: '10px', color: '#ff4444', fontSize: '0.85rem', cursor: 'pointer', padding: '0.75rem', marginTop: '0.5rem', fontWeight: '700' },
   footer: { padding: '1rem 1.75rem 2rem', flexShrink: 0 },
-  btnPlay: { width: '100%', background: '#ffb400', color: '#141414', border: 'none', borderRadius: '12px', padding: '1.1rem', fontSize: '1rem', fontWeight: '800', cursor: 'pointer' },
+  btnPlay: { width: '100%', background: '#25E0A3', color: '#04120C', border: 'none', borderRadius: '12px', padding: '1.1rem', fontSize: '1rem', fontWeight: '800', cursor: 'pointer' },
   overlay: { position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.9)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem', zIndex: 100 },
   modal: { background: '#1a1a1a', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '20px', padding: '1.75rem', display: 'flex', flexDirection: 'column', gap: '1rem', width: '100%' },
   modalTitle: { fontSize: '1.1rem', fontWeight: '700', color: '#fff', margin: 0 },

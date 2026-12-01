@@ -60,14 +60,14 @@ export default function AdminLogin() {
 }
 
 const styles = {
-  container: { height:'100%', display:'flex', alignItems:'center', justifyContent:'center', background:'#141414', padding:'2rem' },
-  card: { background:'#1c1c1c', border:'1px solid rgba(255,180,0,0.2)', borderRadius:'20px', padding:'2.5rem 2rem', display:'flex', flexDirection:'column', gap:'1rem', width:'100%', maxWidth:'380px' },
+  container: { height:'100%', display:'flex', alignItems:'center', justifyContent:'center', background:'#04120C', padding:'2rem' },
+  card: { background:'#1c1c1c', border:'1px solid rgba(37,224,163,0.2)', borderRadius:'20px', padding:'2.5rem 2rem', display:'flex', flexDirection:'column', gap:'1rem', width:'100%', maxWidth:'380px' },
   wordmark: { margin:0, fontSize:'2rem', fontWeight:'900', color:'#fff', letterSpacing:'-2px' },
-  line: { height:'3px', width:'40px', background:'#ffb400', borderRadius:'2px' },
+  line: { height:'3px', width:'40px', background:'#25E0A3', borderRadius:'2px' },
   title: { margin:0, fontSize:'0.85rem', color:'rgba(255,255,255,0.3)', letterSpacing:'1px', textTransform:'uppercase' },
   icon: { margin:0, fontSize:'2.5rem', textAlign:'center' },
   sub: { margin:0, fontSize:'0.9rem', color:'rgba(255,255,255,0.4)', lineHeight:1.6, textAlign:'center' },
   input: { background:'transparent', border:'none', borderBottom:'1px solid rgba(255,255,255,0.15)', borderRadius:0, padding:'0.75rem 0', fontSize:'1.1rem', fontWeight:'600', color:'#fff', outline:'none', width:'100%' },
   error: { margin:0, fontSize:'0.8rem', color:'#ff4444' },
-  btn: { background:'#ffb400', color:'#141414', border:'none', borderRadius:'12px', padding:'1rem', fontSize:'1rem', fontWeight:'800', cursor:'pointer', width:'100%' },
+  btn: { background:'#25E0A3', color:'#04120C', border:'none', borderRadius:'12px', padding:'1rem', fontSize:'1rem', fontWeight:'800', cursor:'pointer', width:'100%' },
 }

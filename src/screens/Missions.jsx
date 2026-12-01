@@ -177,9 +177,9 @@ export default function Missions() {
             return (
               <div key={i} style={{
                 ...styles.streakCircle,
-                background: filled ? '#ffb400' : 'rgba(255,255,255,0.06)',
-                border: filled ? '2px solid #ffb400' : '2px solid rgba(255,255,255,0.1)',
-                boxShadow: filled ? '0 0 10px rgba(255,180,0,0.4)' : 'none',
+                background: filled ? '#25E0A3' : 'rgba(255,255,255,0.06)',
+                border: filled ? '2px solid #25E0A3' : '2px solid rgba(255,255,255,0.1)',
+                boxShadow: filled ? '0 0 10px rgba(37,224,163,0.4)' : 'none',
                 animation: filled ? `streakCirclePop 0.3s ease ${i * 0.05}s both` : 'none',
               }}>
                 {filled && <span style={{ fontSize: '0.7rem' }}>🔥</span>}
@@ -231,7 +231,7 @@ export default function Missions() {
                 <div style={{
                   ...styles.missionBarFill,
                   width: `${pct * 100}%`,
-                  background: m.completed ? '#00dc64' : '#ffb400',
+                  background: m.completed ? '#00dc64' : '#25E0A3',
                 }} />
               </div>
             </div>
@@ -246,8 +246,8 @@ export default function Missions() {
           return (
             <div style={{
               ...styles.missionCard,
-              borderColor: isCompleted ? 'rgba(0,220,100,0.3)' : isRevealed ? 'rgba(255,180,0,0.25)' : 'rgba(255,255,255,0.06)',
-              background: isCompleted ? 'rgba(0,220,100,0.04)' : isRevealed ? 'rgba(255,180,0,0.04)' : 'rgba(255,255,255,0.02)',
+              borderColor: isCompleted ? 'rgba(0,220,100,0.3)' : isRevealed ? 'rgba(37,224,163,0.25)' : 'rgba(255,255,255,0.06)',
+              background: isCompleted ? 'rgba(0,220,100,0.04)' : isRevealed ? 'rgba(37,224,163,0.04)' : 'rgba(255,255,255,0.02)',
               opacity: isRevealed ? 1 : 0.6,
             }}>
               <div style={styles.missionTop}>
@@ -269,7 +269,7 @@ export default function Missions() {
                   <div style={{
                     ...styles.missionBarFill,
                     width: isCompleted ? '100%' : '0%',
-                    background: isCompleted ? '#00dc64' : '#ffb400',
+                    background: isCompleted ? '#00dc64' : '#25E0A3',
                   }} />
                 </div>
               )}
@@ -310,29 +310,29 @@ export default function Missions() {
 }
 
 const styles = {
-  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#141414', padding: '2rem 1.5rem', gap: '1.25rem', overflowY: 'auto' },
+  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#04120C', padding: '2rem 1.5rem', gap: '1.25rem', overflowY: 'auto' },
   header: { display: 'flex', alignItems: 'center', justifyContent: 'space-between' },
   backBtn: { background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '10px', color: '#fff', fontSize: '1.1rem', padding: '6px 12px', cursor: 'pointer' },
   title: { fontSize: '1.2rem', fontWeight: '800', color: '#fff', margin: 0 },
-  totalBadge: { background: 'rgba(255,180,0,0.08)', border: '1px solid rgba(255,180,0,0.15)', borderRadius: '20px', padding: '6px 14px', alignSelf: 'center' },
-  totalBadgeText: { fontSize: '0.75rem', color: '#ffb400', fontWeight: '700' },
-  streakCard: { background: 'rgba(255,180,0,0.06)', border: '1px solid rgba(255,180,0,0.2)', borderRadius: '16px', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' },
+  totalBadge: { background: 'rgba(37,224,163,0.08)', border: '1px solid rgba(37,224,163,0.15)', borderRadius: '20px', padding: '6px 14px', alignSelf: 'center' },
+  totalBadgeText: { fontSize: '0.75rem', color: '#25E0A3', fontWeight: '700' },
+  streakCard: { background: 'rgba(37,224,163,0.06)', border: '1px solid rgba(37,224,163,0.2)', borderRadius: '16px', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' },
   streakTop: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' },
   streakLabel: { fontSize: '0.65rem', color: 'rgba(255,255,255,0.3)', letterSpacing: '2px', margin: '0 0 4px' },
   streakRow: { display: 'flex', alignItems: 'center', gap: '0.4rem' },
-  streakNumber: { fontSize: '3.5rem', fontWeight: '900', color: '#ffb400', lineHeight: 1 },
+  streakNumber: { fontSize: '3.5rem', fontWeight: '900', color: '#25E0A3', lineHeight: 1 },
   streakFire: { fontSize: '2rem', lineHeight: 1 },
   streakSub: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.3)', margin: '4px 0 0' },
   streakRight: { textAlign: 'right' },
   streakMilestoneLabel: { fontSize: '0.65rem', color: 'rgba(255,255,255,0.3)', letterSpacing: '1px', margin: '0 0 2px' },
   streakMilestoneVal: { fontSize: '1.4rem', fontWeight: '900', color: '#fff', margin: 0 },
-  streakMilestoneReward: { fontSize: '0.85rem', fontWeight: '700', color: '#ffb400', margin: '2px 0' },
+  streakMilestoneReward: { fontSize: '0.85rem', fontWeight: '700', color: '#25E0A3', margin: '2px 0' },
   streakMilestoneDays: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.3)', margin: 0 },
   streakCircles: { display: 'flex', gap: '0.5rem', justifyContent: 'center' },
   streakCircle: { width: '44px', height: '44px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.3s ease' },
   streakHint: { fontSize: '0.72rem', color: 'rgba(255,255,255,0.25)', margin: 0, textAlign: 'center' },
   sectionHeader: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
-  sectionTitle: { fontSize: '1.1rem', fontWeight: '800', color: '#ffb400', margin: 0, letterSpacing: '-0.3px' },
+  sectionTitle: { fontSize: '1.1rem', fontWeight: '800', color: '#25E0A3', margin: 0, letterSpacing: '-0.3px' },
   sectionCompleted: { fontSize: '0.85rem', fontWeight: '700', color: 'rgba(255,255,255,0.5)', margin: 0 },
   sectionReset: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.2)', margin: '-0.5rem 0 0' },
   missionsList: { display: 'flex', flexDirection: 'column', gap: '0.75rem' },
@@ -343,7 +343,7 @@ const styles = {
   missionInfo: { flex: 1 },
   missionName: { fontSize: '0.9rem', fontWeight: '800', color: '#fff', margin: '0 0 2px' },
   missionDesc: { fontSize: '0.72rem', color: 'rgba(255,255,255,0.4)', margin: '0 0 3px' },
-  missionReward: { fontSize: '0.72rem', color: '#ffb400', margin: 0, fontWeight: '600' },
+  missionReward: { fontSize: '0.72rem', color: '#25E0A3', margin: 0, fontWeight: '600' },
   missionDone: { fontSize: '1.1rem', color: '#00dc64', fontWeight: '900', flexShrink: 0 },
   missionProgress: { fontSize: '0.8rem', color: 'rgba(255,255,255,0.4)', fontWeight: '700', flexShrink: 0 },
   missionBarBg: { height: '3px', background: 'rgba(255,255,255,0.08)', borderRadius: '2px', overflow: 'hidden' },
@@ -353,10 +353,10 @@ const styles = {
   skillsRow: { display: 'flex', alignItems: 'center', gap: '2rem', justifyContent: 'center' },
   skillItem: { display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' },
   skillEmoji: { fontSize: '2rem', lineHeight: 1 },
-  skillCount: { fontSize: '2.5rem', fontWeight: '900', color: '#ffb400', lineHeight: 1 },
+  skillCount: { fontSize: '2.5rem', fontWeight: '900', color: '#25E0A3', lineHeight: 1 },
   skillLabel: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.3)', fontWeight: '600' },
   skillsDivider: { width: '1px', height: '60px', background: 'rgba(255,255,255,0.08)' },
-  btnPlay: { background: '#ffb400', color: '#141414', border: 'none', borderRadius: '12px', padding: '1.1rem', fontSize: '1rem', fontWeight: '800', cursor: 'pointer', width: '100%', marginTop: 'auto' },
-  catenaccioCard: { background: 'rgba(255,180,0,0.06)', border: '1px solid rgba(255,180,0,0.2)', borderRadius: '14px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' },
-  btnCatenaccio: { background: 'rgba(255,180,0,0.15)', border: '1px solid rgba(255,180,0,0.3)', borderRadius: '10px', padding: '0.75rem', fontSize: '0.9rem', fontWeight: '800', color: '#ffb400', cursor: 'pointer', width: '100%' },
+  btnPlay: { background: '#25E0A3', color: '#04120C', border: 'none', borderRadius: '12px', padding: '1.1rem', fontSize: '1rem', fontWeight: '800', cursor: 'pointer', width: '100%', marginTop: 'auto' },
+  catenaccioCard: { background: 'rgba(37,224,163,0.06)', border: '1px solid rgba(37,224,163,0.2)', borderRadius: '14px', padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.75rem' },
+  btnCatenaccio: { background: 'rgba(37,224,163,0.15)', border: '1px solid rgba(37,224,163,0.3)', borderRadius: '10px', padding: '0.75rem', fontSize: '0.9rem', fontWeight: '800', color: '#25E0A3', cursor: 'pointer', width: '100%' },
 }

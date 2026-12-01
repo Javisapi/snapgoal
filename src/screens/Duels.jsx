@@ -281,7 +281,7 @@ export default function Duels() {
                       ) : (
                         <>
                           {opponentReady && !iAmReady && (
-                            <p style={{ fontSize: '0.78rem', color: '#ffb400', margin: 0 }}>🔥 {d.other_username} ya está listo. ¡Pulsa Jugar antes de que pase el turno! ({secondsLeft}s)</p>
+                            <p style={{ fontSize: '0.78rem', color: '#25E0A3', margin: 0 }}>🔥 {d.other_username} ya está listo. ¡Pulsa Jugar antes de que pase el turno! ({secondsLeft}s)</p>
                           )}
                           {iAmReady && !opponentReady && (
                             <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.4)', margin: 0 }}>⏳ Esperando a que {d.other_username} confirme... ({secondsLeft}s)</p>
@@ -321,12 +321,12 @@ export default function Duels() {
                 ? (iWon ? '#22c55e' : '#ff4444')
                 : (d.status === 'cancelled' || d.status === 'rejected' || d.status === 'expired')
                   ? 'rgba(255,255,255,0.15)'
-                  : '#ffb400'
+                  : '#25E0A3'
               const statusColor = isCompleted
                 ? (iWon ? '#22c55e' : '#ff4444')
                 : (d.status === 'cancelled' || d.status === 'rejected' || d.status === 'expired')
                   ? 'rgba(255,255,255,0.3)'
-                  : '#ffb400'
+                  : '#25E0A3'
               return (
                 <div key={d.id} style={{ ...styles.historyCard, borderLeft: `4px solid ${stripeColor}` }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
@@ -389,30 +389,30 @@ export default function Duels() {
 }
 
 const styles = {
-  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#141414', overflow: 'hidden', position: 'relative' },
+  container: { height: '100%', display: 'flex', flexDirection: 'column', background: '#04120C', overflow: 'hidden', position: 'relative' },
   header: { padding: '2.5rem 1.75rem 1rem', flexShrink: 0 },
   backBtn: { background: 'transparent', border: 'none', color: 'rgba(255,255,255,0.25)', fontSize: '0.8rem', cursor: 'pointer', padding: 0, marginBottom: '1rem' },
   title: { fontSize: '1.8rem', fontWeight: '900', color: '#fff', margin: 0, letterSpacing: '-1px' },
   list: { flex: 1, overflowY: 'auto', padding: '0 1.75rem 6rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' },
   sectionTitle: { fontSize: '0.7rem', color: 'rgba(255,255,255,0.3)', letterSpacing: '2px', margin: '0.75rem 0 0.25rem' },
-  duelCard: { background: 'rgba(255,180,0,0.06)', border: '1px solid rgba(255,180,0,0.2)', borderRadius: '16px', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' },
+  duelCard: { background: 'rgba(37,224,163,0.06)', border: '1px solid rgba(37,224,163,0.2)', borderRadius: '16px', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '1rem' },
   duelCardSmall: { background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: '14px', padding: '1.1rem 1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
   duelRow: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', width: '100%' },
   duelName: { fontSize: '0.9rem', fontWeight: '700', color: '#fff' },
-  duelWager: { fontSize: '1rem', color: '#ffb400', fontWeight: '800', textAlign: 'right' },
+  duelWager: { fontSize: '1rem', color: '#25E0A3', fontWeight: '800', textAlign: 'right' },
   duelActions: { display: 'flex', gap: '0.5rem' },
-  acceptBtn: { flex: 1, background: '#ffb400', color: '#141414', border: 'none', borderRadius: '10px', padding: '0.7rem', fontSize: '0.85rem', fontWeight: '800', cursor: 'pointer' },
+  acceptBtn: { flex: 1, background: '#25E0A3', color: '#04120C', border: 'none', borderRadius: '10px', padding: '0.7rem', fontSize: '0.85rem', fontWeight: '800', cursor: 'pointer' },
   rejectBtn: { flex: 1, background: 'transparent', color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '10px', padding: '0.7rem', fontSize: '0.85rem', cursor: 'pointer' },
   statusBadge: { fontSize: '0.75rem', fontWeight: '700' },
-  newDuelBtn: { position: 'fixed', bottom: '1.5rem', left: '1.5rem', right: '1.5rem', background: '#ffb400', color: '#141414', border: 'none', borderRadius: '14px', padding: '1rem', fontSize: '0.95rem', fontWeight: '900', cursor: 'pointer' },
+  newDuelBtn: { position: 'fixed', bottom: '1.5rem', left: '1.5rem', right: '1.5rem', background: '#25E0A3', color: '#04120C', border: 'none', borderRadius: '14px', padding: '1rem', fontSize: '0.95rem', fontWeight: '900', cursor: 'pointer' },
   modalOverlay: { position: 'fixed', inset: 0, background: '#000000', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: '1.5rem' },
-  modalCard: { background: '#1c1c1c', border: '1px solid rgba(255,180,0,0.25)', borderRadius: '18px', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', maxWidth: '320px', width: '100%' },
-  modalTitle: { fontSize: '1.1rem', fontWeight: '900', color: '#ffb400', margin: 0 },
+  modalCard: { background: '#1c1c1c', border: '1px solid rgba(37,224,163,0.25)', borderRadius: '18px', padding: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.75rem', maxWidth: '320px', width: '100%' },
+  modalTitle: { fontSize: '1.1rem', fontWeight: '900', color: '#25E0A3', margin: 0 },
   modalDesc: { fontSize: '0.85rem', color: 'rgba(255,255,255,0.6)', margin: 0, lineHeight: 1.5 },
   modalWagerList: { display: 'flex', gap: '0.75rem', flexWrap: 'wrap' },
-  modalWagerItem: { background: 'rgba(255,180,0,0.1)', borderRadius: '10px', padding: '0.4rem 0.7rem', fontSize: '0.8rem', color: '#ffb400', fontWeight: '700' },
+  modalWagerItem: { background: 'rgba(37,224,163,0.1)', borderRadius: '10px', padding: '0.4rem 0.7rem', fontSize: '0.8rem', color: '#25E0A3', fontWeight: '700' },
   modalBtns: { display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.5rem' },
-  modalConfirmBtn: { background: '#ffb400', color: '#141414', border: 'none', borderRadius: '12px', padding: '0.9rem', fontSize: '0.95rem', fontWeight: '900', cursor: 'pointer' },
+  modalConfirmBtn: { background: '#25E0A3', color: '#04120C', border: 'none', borderRadius: '12px', padding: '0.9rem', fontSize: '0.95rem', fontWeight: '900', cursor: 'pointer' },
   modalCancelBtn: { background: 'transparent', color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '12px', padding: '0.9rem', fontSize: '0.9rem', cursor: 'pointer' },
   tabs: { display: 'flex', gap: '0.5rem', marginTop: '1rem' },
   tab: { flex: 1, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: '10px', padding: '0.5rem', fontSize: '0.8rem', fontWeight: '700', color: 'rgba(255,255,255,0.4)', cursor: 'pointer' },

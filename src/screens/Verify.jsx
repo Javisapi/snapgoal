@@ -108,8 +108,8 @@ export default function Verify() {
 }
 
 const styles = {
-  container: { height:'100%', display:'flex', alignItems:'center', justifyContent:'center', background:'#141414', padding:'2rem' },
-  card: { background:'#1c1c1c', border:'1px solid rgba(255,180,0,0.2)', borderRadius:'20px', padding:'2.5rem 2rem', display:'flex', flexDirection:'column', alignItems:'center', gap:'1rem', width:'100%', maxWidth:'380px', textAlign:'center' },
+  container: { height:'100%', display:'flex', alignItems:'center', justifyContent:'center', background:'#04120C', padding:'2rem' },
+  card: { background:'#1c1c1c', border:'1px solid rgba(37,224,163,0.2)', borderRadius:'20px', padding:'2.5rem 2rem', display:'flex', flexDirection:'column', alignItems:'center', gap:'1rem', width:'100%', maxWidth:'380px', textAlign:'center' },
   icon: { fontSize:'3rem', margin:0 },
   title: { fontSize:'1.4rem', fontWeight:'800', color:'#fff', margin:0, letterSpacing:'-0.5px' },
   sub: { fontSize:'0.9rem', color:'rgba(255,255,255,0.4)', margin:0, lineHeight:1.6 },

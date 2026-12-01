@@ -18,7 +18,7 @@ const RANK_CSS = `
 `
 
 function medal(i) {
-  if (i === 0) return { bg: 'rgba(255,180,0,0.15)', color: '#ffb400', label: '1' }
+  if (i === 0) return { bg: 'rgba(37,224,163,0.15)', color: '#25E0A3', label: '1' }
   if (i === 1) return { bg: 'rgba(180,180,180,0.1)', color: 'rgba(255,255,255,0.5)', label: '2' }
   if (i === 2) return { bg: 'rgba(180,100,50,0.1)', color: 'rgba(200,130,80,0.8)', label: '3' }
   return { bg: 'rgba(255,255,255,0.04)', color: 'rgba(255,255,255,0.2)', label: String(i+1) }
@@ -172,7 +172,7 @@ export default function Ranking() {
                   </div>
                 </div>
                 <div style={styles.ptsBlock}>
-                  <span style={styles.ptsNum}>{p.xp_rating || 1500} <span style={{fontSize:'0.6rem',color:'rgba(255,180,0,0.5)'}}>XP</span></span>
+                  <span style={styles.ptsNum}>{p.xp_rating || 1500} <span style={{fontSize:'0.6rem',color:'rgba(37,224,163,0.5)'}}>XP</span></span>
                   <span style={styles.ptsLabel}>{p.total_points} pts</span>
                 </div>
               </div>
@@ -276,25 +276,25 @@ export default function Ranking() {
 }
 
 const styles = {
-  container: { height:'100%', display:'flex', flexDirection:'column', background:'#141414', overflow:'hidden' },
+  container: { height:'100%', display:'flex', flexDirection:'column', background:'#04120C', overflow:'hidden' },
   header: { padding:'2.5rem 1.75rem 1rem', flexShrink:0 },
   backBtn: { background:'transparent', border:'none', color:'rgba(255,255,255,0.25)', fontSize:'0.8rem', cursor:'pointer', padding:0, marginBottom:'1rem', letterSpacing:'0.5px' },
-  proStatsBtn: { flex:1, background:'linear-gradient(135deg, rgba(255,180,0,0.18), rgba(255,140,0,0.1))', border:'1.5px solid rgba(255,180,0,0.4)', borderRadius:'14px', color:'#ffb400', fontSize:'0.85rem', fontWeight:'800', cursor:'pointer', padding:'10px 12px', boxShadow:'0 0 16px rgba(255,180,0,0.15)', letterSpacing:'0.3px' },
+  proStatsBtn: { flex:1, background:'linear-gradient(135deg, rgba(37,224,163,0.18), rgba(255,140,0,0.1))', border:'1.5px solid rgba(37,224,163,0.4)', borderRadius:'14px', color:'#25E0A3', fontSize:'0.85rem', fontWeight:'800', cursor:'pointer', padding:'10px 12px', boxShadow:'0 0 16px rgba(37,224,163,0.15)', letterSpacing:'0.3px' },
   matchRecordBtn: { flex:1, background:'linear-gradient(135deg, rgba(96,165,250,0.18), rgba(59,130,246,0.1))', border:'1.5px solid rgba(147,197,253,0.4)', borderRadius:'14px', color:'#93c5fd', fontSize:'0.85rem', fontWeight:'800', cursor:'pointer', padding:'10px 12px', boxShadow:'0 0 16px rgba(147,197,253,0.15)', letterSpacing:'0.3px' },
   headerTitle: { display:'flex', flexDirection:'column', gap:'0.5rem', marginBottom:'0.5rem' },
   title: { fontSize:'2.5rem', fontWeight:'900', color:'#fff', letterSpacing:'-2px', margin:0, lineHeight:1 },
-  titleLine: { height:'3px', width:'36px', background:'#ffb400', borderRadius:'2px' },
+  titleLine: { height:'3px', width:'36px', background:'#25E0A3', borderRadius:'2px' },
   myRank: { fontSize:'0.8rem', color:'rgba(255,255,255,0.3)', margin:0, letterSpacing:'0.5px' },
   list: { flex:1, overflowY:'auto', padding:'0.5rem 1.75rem 2rem' },
   card: { background:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.06)', borderRadius:'14px', padding:'1rem', marginBottom:'0.6rem', cursor:'pointer' },
-  cardMe: { background:'rgba(255,180,0,0.06)', border:'1px solid rgba(255,180,0,0.2)' },
+  cardMe: { background:'rgba(37,224,163,0.06)', border:'1px solid rgba(37,224,163,0.2)' },
   cardMain: { display:'flex', alignItems:'center', gap:'0.75rem' },
   rankBadge: { width:'34px', height:'34px', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 },
   rankNum: { fontSize:'0.8rem', fontWeight:'800' },
   playerInfo: { flex:1, display:'flex', flexDirection:'column', gap:'3px' },
   playerTopRow: { display:'flex', alignItems:'center', gap:'0.5rem' },
   playerUsername: { fontSize:'0.95rem', fontWeight:'700', color:'#fff' },
-  youBadge: { fontSize:'0.65rem', color:'#ffb400', fontWeight:'700', letterSpacing:'0.5px', textTransform:'uppercase' },
+  youBadge: { fontSize:'0.65rem', color:'#25E0A3', fontWeight:'700', letterSpacing:'0.5px', textTransform:'uppercase' },
   playerWDL: { display:'flex', alignItems:'center', gap:'4px' },
   wVal: { fontSize:'0.78rem', fontWeight:'600', color:'rgba(255,255,255,0.4)' },
   wLabel: { fontSize:'0.65rem', color:'rgba(255,255,255,0.2)', marginLeft:'1px' },
@@ -312,8 +312,8 @@ const styles = {
   clearBtn: { position: 'absolute', right: '2.1rem', top: '0.55rem', background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', fontSize: '0.9rem', cursor: 'pointer' },
   suggestionsBox: { position: 'absolute', top: '100%', left: '1.75rem', right: '1.75rem', background: '#1c1c1c', border: '1px solid rgba(255,255,255,0.12)', borderRadius: '10px', marginTop: '4px', overflow: 'hidden', zIndex: 10 },
   suggestionItem: { display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', color: '#fff', padding: '0.6rem 0.9rem', fontSize: '0.82rem', cursor: 'pointer' },
-  h2hBox: { borderTop: '1px solid rgba(255,180,0,0.15)', marginTop: '0.75rem', paddingTop: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' },
-  h2hTitle: { fontSize: '0.68rem', color: '#ffb400', letterSpacing: '1px', margin: 0, fontWeight: '800' },
+  h2hBox: { borderTop: '1px solid rgba(37,224,163,0.15)', marginTop: '0.75rem', paddingTop: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.6rem' },
+  h2hTitle: { fontSize: '0.68rem', color: '#25E0A3', letterSpacing: '1px', margin: 0, fontWeight: '800' },
   h2hLoading: { fontSize: '0.78rem', color: 'rgba(255,255,255,0.3)', margin: 0 },
   h2hWDL: { display: 'flex', alignItems: 'center', gap: '6px' },
   h2hWDLItem: { fontSize: '0.8rem', color: 'rgba(255,255,255,0.6)' },
