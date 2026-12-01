@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import Icon, { EMOJI_TO_ICON } from '../components/Icon'
 
 async function getPlayer() {
   const { data: { session } } = await supabase.auth.getSession()
@@ -125,26 +126,26 @@ export default function Missions() {
       {/* Contador total */}
       {player?.missions_completed > 0 && (
         <div style={styles.totalBadge}>
-          <span style={styles.totalBadgeText}>⚡ {player.missions_completed} misiones completadas en total</span>
+          <span style={styles.totalBadgeText}>{player.missions_completed} misiones completadas en total</span>
         </div>
       )}
       <div style={styles.skillsCard}>
         <p style={styles.skillsTitle}>TUS SKILLS</p>
         <div style={styles.skillsRow}>
           <div style={styles.skillItem}>
-            <span style={styles.skillEmoji}>🎯</span>
+            <Icon name="target" size={30} color="#25E0A3" />
             <span style={styles.skillCount}>{skills.sniper}</span>
             <span style={styles.skillLabel}>Sniper</span>
           </div>
           <div style={styles.skillsDivider}/>
           <div style={styles.skillItem}>
-            <span style={styles.skillEmoji}>🧤</span>
+            <Icon name="glove" size={30} color="#25E0A3" />
             <span style={styles.skillCount}>{skills.glove}</span>
             <span style={styles.skillLabel}>Iron Fist</span>
           </div>
           <div style={styles.skillsDivider}/>
           <div style={styles.skillItem}>
-            <span style={styles.skillEmoji}>🙏</span>
+            <Icon name="hand" size={30} color="#7dd3fc" />
             <span style={styles.skillCount}>{skills.hog}</span>
             <span style={styles.skillLabel}>Mano de Dios</span>
           </div>
@@ -158,7 +159,7 @@ export default function Missions() {
             <p style={styles.streakLabel}>RACHA ACTUAL</p>
             <div style={styles.streakRow}>
               <span style={styles.streakNumber}>{currentStreak}</span>
-              <span style={styles.streakFire}>🔥</span>
+              <Icon name="flame" size={30} color="#F5A623" />
             </div>
             <p style={styles.streakSub}>Mejor racha: {streak?.longest_streak || 0} días</p>
           </div>
@@ -182,7 +183,7 @@ export default function Missions() {
                 boxShadow: filled ? '0 0 10px rgba(37,224,163,0.4)' : 'none',
                 animation: filled ? `streakCirclePop 0.3s ease ${i * 0.05}s both` : 'none',
               }}>
-                {filled && <span style={{ fontSize: '0.7rem' }}>🔥</span>}
+                {filled && <Icon name="flame" size={16} color="#04120C" />}
               </div>
             )
           })}
@@ -216,7 +217,7 @@ export default function Missions() {
               animation: m.completed ? 'missionComplete 0.4s ease' : 'none',
             }}>
               <div style={styles.missionTop}>
-                <span style={styles.missionIcon}>{meta.icon}</span>
+                <Icon name={EMOJI_TO_ICON[meta.icon] || 'star'} size={26} color="#25E0A3" />
                 <div style={styles.missionInfo}>
                   <p style={styles.missionName}>{meta.name}</p>
                   <p style={styles.missionDesc}>{meta.desc}</p>
@@ -251,7 +252,7 @@ export default function Missions() {
               opacity: isRevealed ? 1 : 0.6,
             }}>
               <div style={styles.missionTop}>
-                <span style={styles.missionIcon}>{isCompleted ? '💥' : isRevealed ? SECRET_REVEALED.icon : '🔒'}</span>
+                <Icon name={isCompleted ? 'bolt' : isRevealed ? (EMOJI_TO_ICON[SECRET_REVEALED.icon] || 'star') : 'lock'} size={26} color="#25E0A3" />
                 <div style={styles.missionInfo}>
                   <p style={styles.missionName}>{isCompleted ? SECRET_REVEALED.name : isRevealed ? SECRET_REVEALED.name : '??? Misión Secreta'}</p>
                   <p style={styles.missionDesc}>{isRevealed ? SECRET_REVEALED.desc : 'Completa 2 misiones para desbloquear'}</p>
@@ -279,7 +280,7 @@ export default function Missions() {
       </div>
 
       <div style={{background:'rgba(100,180,255,0.06)',border:'1px solid rgba(100,180,255,0.2)',borderRadius:'14px',padding:'1rem',display:'flex',alignItems:'center',gap:'0.75rem'}}>
-        <span style={{fontSize:'2rem'}}>🙏</span>
+        <Icon name="hand" size={30} color="#7dd3fc" />
         <div>
           <p style={{margin:'0 0 2px',fontSize:'0.88rem',fontWeight:'800',color:'#7dd3fc'}}>Mano de Dios</p>
           <p style={{margin:0,fontSize:'0.75rem',color:'rgba(200,230,255,0.5)',lineHeight:1.4}}>Completa las 6 misiones del día (incluida la secreta) para conseguirla</p>
@@ -289,7 +290,7 @@ export default function Missions() {
       {!player?.email_verified && (
         <div style={styles.catenaccioCard}>
           <div style={styles.missionTop}>
-            <span style={styles.missionIcon}>🔒</span>
+            <Icon name="lock" size={26} color="#25E0A3" />
             <div style={styles.missionInfo}>
               <p style={styles.missionName}>Catenaccio</p>
               <p style={styles.missionDesc}>Protege tu cuenta con email y recibe 5 + 5 </p>
@@ -297,13 +298,13 @@ export default function Missions() {
             </div>
           </div>
           <button style={styles.btnCatenaccio} onClick={() => navigate('/?protect=1')}>
-            🔒 Proteger mi cuenta
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'center' }}><Icon name="lock" size={16} />Proteger mi cuenta</span>
           </button>
         </div>
       )}
 
       <button style={styles.btnPlay} onClick={() => navigate('/queue')}>
-        ⚽ Buscar partido
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'center' }}><Icon name="ball" size={18} color="#04120C" />Buscar partido</span>
       </button>
     </div>
   )
