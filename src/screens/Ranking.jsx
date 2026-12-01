@@ -4,6 +4,7 @@ import StatusDot from '../components/StatusDot'
 import { ProtectedBadge } from '../components/ProtectAccount'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import { PageTransition } from '../motion/motion.jsx'
 
 async function getPlayer() {
   const { data: { session } } = await supabase.auth.getSession()
@@ -101,7 +102,7 @@ export default function Ranking() {
   )
 
   return (
-    <div style={styles.container}>
+    <PageTransition style={styles.container}>
       <div style={styles.header}>
         <button style={styles.backBtn} onClick={() => navigate('/')}>← volver</button>
         <div style={styles.headerTitle}>
@@ -131,8 +132,8 @@ export default function Ranking() {
       </div>
 
       <div style={{display:'flex', gap:'0.6rem', padding:'0 1.75rem 1rem'}}>
-        <button style={styles.proStatsBtn} onClick={() => navigate('/pro-stats')}>🏅 Estadísticas PRO</button>
-        <button style={styles.matchRecordBtn} onClick={() => navigate('/match-record')}>🗒️ Match Record</button>
+        <button style={styles.proStatsBtn} onClick={() => navigate('/pro-stats')}>Estadísticas PRO</button>
+        <button style={styles.matchRecordBtn} onClick={() => navigate('/match-record')}>Match Record</button>
       </div>
 
       <div style={styles.list}>
@@ -271,7 +272,7 @@ export default function Ranking() {
           )
         })}
       </div>
-    </div>
+    </PageTransition>
   )
 }
 
@@ -279,10 +280,10 @@ const styles = {
   container: { height:'100%', display:'flex', flexDirection:'column', background:'#04120C', overflow:'hidden' },
   header: { padding:'2.5rem 1.75rem 1rem', flexShrink:0 },
   backBtn: { background:'transparent', border:'none', color:'rgba(255,255,255,0.25)', fontSize:'0.8rem', cursor:'pointer', padding:0, marginBottom:'1rem', letterSpacing:'0.5px' },
-  proStatsBtn: { flex:1, background:'linear-gradient(135deg, rgba(37,224,163,0.18), rgba(255,140,0,0.1))', border:'1.5px solid rgba(37,224,163,0.4)', borderRadius:'14px', color:'#25E0A3', fontSize:'0.85rem', fontWeight:'800', cursor:'pointer', padding:'10px 12px', boxShadow:'0 0 16px rgba(37,224,163,0.15)', letterSpacing:'0.3px' },
-  matchRecordBtn: { flex:1, background:'linear-gradient(135deg, rgba(96,165,250,0.18), rgba(59,130,246,0.1))', border:'1.5px solid rgba(147,197,253,0.4)', borderRadius:'14px', color:'#93c5fd', fontSize:'0.85rem', fontWeight:'800', cursor:'pointer', padding:'10px 12px', boxShadow:'0 0 16px rgba(147,197,253,0.15)', letterSpacing:'0.3px' },
+  proStatsBtn: { flex:1, background:'rgba(37,224,163,0.08)', border:'1px solid rgba(37,224,163,0.28)', borderRadius:'12px', color:'#25E0A3', fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'0.85rem', fontWeight:'700', cursor:'pointer', padding:'11px 12px', letterSpacing:'0.2px' },
+  matchRecordBtn: { flex:1, background:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.12)', borderRadius:'12px', color:'rgba(255,255,255,0.75)', fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'0.85rem', fontWeight:'700', cursor:'pointer', padding:'11px 12px', letterSpacing:'0.2px' },
   headerTitle: { display:'flex', flexDirection:'column', gap:'0.5rem', marginBottom:'0.5rem' },
-  title: { fontSize:'2.5rem', fontWeight:'900', color:'#fff', letterSpacing:'-2px', margin:0, lineHeight:1 },
+  title: { fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'2.5rem', fontWeight:'700', color:'#fff', letterSpacing:'-2px', margin:0, lineHeight:1 },
   titleLine: { height:'3px', width:'36px', background:'#25E0A3', borderRadius:'2px' },
   myRank: { fontSize:'0.8rem', color:'rgba(255,255,255,0.3)', margin:0, letterSpacing:'0.5px' },
   list: { flex:1, overflowY:'auto', padding:'0.5rem 1.75rem 2rem' },
@@ -290,7 +291,7 @@ const styles = {
   cardMe: { background:'rgba(37,224,163,0.06)', border:'1px solid rgba(37,224,163,0.2)' },
   cardMain: { display:'flex', alignItems:'center', gap:'0.75rem' },
   rankBadge: { width:'34px', height:'34px', borderRadius:'50%', display:'flex', alignItems:'center', justifyContent:'center', flexShrink:0 },
-  rankNum: { fontSize:'0.8rem', fontWeight:'800' },
+  rankNum: { fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'0.85rem', fontWeight:'700', fontVariantNumeric:'tabular-nums' },
   playerInfo: { flex:1, display:'flex', flexDirection:'column', gap:'3px' },
   playerTopRow: { display:'flex', alignItems:'center', gap:'0.5rem' },
   playerUsername: { fontSize:'0.95rem', fontWeight:'700', color:'#fff' },
@@ -300,7 +301,7 @@ const styles = {
   wLabel: { fontSize:'0.65rem', color:'rgba(255,255,255,0.2)', marginLeft:'1px' },
   wDot: { fontSize:'0.7rem', color:'rgba(255,255,255,0.15)' },
   ptsBlock: { display:'flex', flexDirection:'column', alignItems:'flex-end', gap:'1px' },
-  ptsNum: { fontSize:'1.4rem', fontWeight:'900', color:'#fff', lineHeight:1 },
+  ptsNum: { fontFamily:"'Space Grotesk',system-ui,sans-serif", fontSize:'1.4rem', fontWeight:'700', color:'#fff', lineHeight:1, fontVariantNumeric:'tabular-nums' },
   ptsLabel: { fontSize:'0.65rem', color:'rgba(255,255,255,0.25)', letterSpacing:'0.5px' },
   statsGrid: { display:'grid', gridTemplateColumns:'1fr 1fr 1fr 1fr', gap:'0.6rem', borderTop:'1px solid rgba(255,255,255,0.06)', paddingTop:'0.75rem', marginTop:'0.75rem' },
   statItem: { display:'flex', flexDirection:'column', gap:'2px' },
