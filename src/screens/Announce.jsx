@@ -299,7 +299,7 @@ const styles = {
   readyYes: { fontSize: '0.75rem', color: '#00dc64', fontWeight: '700' },
   readyNo: { fontSize: '0.75rem', color: 'rgba(255,255,255,0.25)' },
   vsCol: { display: 'flex', flexDirection: 'column', alignItems: 'center' },
-  vs: { fontSize: '1rem', fontWeight: '900', color: 'rgba(255,255,255,0.2)', animation: 'vsFlash 2s ease-in-out infinite' },
+  vs: { fontSize: '1rem', fontWeight: '900', color: 'rgba(255,255,255,0.2)' },
   countdownBar: { height: '4px', background: 'rgba(255,255,255,0.08)', borderRadius: '2px', overflow: 'hidden' },
   countdownFill: { height: '100%', borderRadius: '2px' },
   countdownText: { fontSize: '0.75rem', color: 'rgba(255,255,255,0.25)', textAlign: 'center', margin: 0 },
