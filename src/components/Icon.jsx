@@ -8,26 +8,37 @@
 import {
   Target, Hand, Trophy, Shield, Zap, Flame, Gamepad2, Lock, Swords,
   Skull, Clock, RefreshCw, Star, MessageCircle, Flag, Plug, Share2,
-  Medal, Crown, Search, User, CalendarDays, BarChart3, Icon as LucideIcon,
+  Medal, Crown, Search, User, Calendar,
 } from 'lucide-react'
-import { soccerBall, goalNet, soccerPitch } from '@lucide/lab'
 
-// name -> Lucide component
+// name -> Lucide component (core, stable export names)
 const LUCIDE = {
   target: Target, hand: Hand, trophy: Trophy, shield: Shield, bolt: Zap,
   flame: Flame, gamepad: Gamepad2, lock: Lock, swords: Swords, skull: Skull,
   clock: Clock, refresh: RefreshCw, star: Star, chat: MessageCircle,
   flag: Flag, plug: Plug, share: Share2, medal: Medal, crown: Crown,
-  search: Search, user: User, calendar: CalendarDays, bars: BarChart3,
+  search: Search, user: User, calendar: Calendar, bars: Medal,
 }
-
-// name -> Lucide Lab iconNode (football glyphs the core set lacks)
-const LAB = { ball: soccerBall, goalpost: goalNet, pitch: soccerPitch }
 
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round' }
 
-// Bespoke football glyphs neither Lucide core nor Lab cover — same grid/stroke.
+// Bespoke football glyphs Lucide core doesn't cover — same grid/stroke.
 const CUSTOM = {
+  ball: (<>
+    <circle cx="12" cy="12" r="8.5" {...P} />
+    <path d="M12 7.2l3.1 2.3-1.2 3.7h-3.8L8.9 9.5z" {...P} />
+    <path d="M12 7.2V4.5M15.1 9.5l2.6-.8M13.9 13.2l1.7 2.2M10.1 13.2l-1.7 2.2M8.9 9.5l-2.6-.8" {...P} />
+  </>),
+  goalpost: (<>
+    <path d="M4 6v12M20 6v12M4 6h16" {...P} />
+    <path d="M4 10h16M4 14h16M8 6v12M12 6v12M16 6v12" style={{ ...P, strokeWidth: 1, opacity: 0.5 }} />
+  </>),
+  pitch: (<>
+    <rect x="3" y="5" width="18" height="14" rx="2" {...P} />
+    <path d="M12 5v14" {...P} />
+    <circle cx="12" cy="12" r="2.6" {...P} />
+    <path d="M3 9v6M21 9v6" style={{ ...P, strokeWidth: 1.4 }} />
+  </>),
   cornerflag: (<>
     <path d="M7 3v18" {...P} />
     <path d="M7 4h10l-3 3 3 3H7z" {...P} />
@@ -50,21 +61,6 @@ function Card({ size, color }) {
 
 export default function Icon({ name, size = 20, color, strokeWidth = 1.9, style, className }) {
   if (name === 'card') return <Card size={size} color={color || '#F5A623'} />
-
-  const lab = LAB[name]
-  if (lab) {
-    return (
-      <LucideIcon
-        iconNode={lab}
-        size={size}
-        color={color || 'currentColor'}
-        strokeWidth={strokeWidth}
-        className={className}
-        style={{ display: 'block', flexShrink: 0, ...style }}
-        aria-hidden="true"
-      />
-    )
-  }
 
   const L = LUCIDE[name]
   if (L) {
