@@ -219,7 +219,7 @@ export default function Home() {
   }
 
   function handleInvite() {
-    const text = 'Únete a SnapGoal. Partidos rápidos de 30 segundos, ligas y retos. https://snapgoal.vercel.app'
+    const text = t('home_invite_text')
     window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank')
   }
 
@@ -301,26 +301,26 @@ export default function Home() {
                     <span style={styles.youName}>{player.username}</span>
                     {player?.email_verified && <ProtectedBadge />}
                   </div>
-                  <div style={styles.youMeta}>{player.matches_played} partidos · {player.matches_won}V {player.matches_lost}D</div>
+                  <div style={styles.youMeta}>{player.matches_played} {t('home_matches')} · {player.matches_won}{t('home_wl_win_abbr')} {player.matches_lost}{t('home_wl_loss_abbr')}</div>
                 </div>
               </div>
               <div style={styles.youStats}>
-                <div style={styles.youStat}><span style={styles.youStatNum}>{player.xp_rating || 1500}</span><span style={styles.youStatLbl}>XP</span></div>
-                <div style={styles.youStat}><span style={styles.youStatNum}>{player.total_points}</span><span style={styles.youStatLbl}>Puntos de liga</span></div>
-                <div style={styles.youStat}><span style={styles.youStatNum}>{skills.sniper + skills.glove + skills.hog}</span><span style={styles.youStatLbl}>Skills</span></div>
+                <div style={styles.youStat}><span style={styles.youStatNum}>{player.xp_rating || 1500}</span><span style={styles.youStatLbl}>{t('home_xp')}</span></div>
+                <div style={styles.youStat}><span style={styles.youStatNum}>{player.total_points}</span><span style={styles.youStatLbl}>{t('home_league_points')}</span></div>
+                <div style={styles.youStat}><span style={styles.youStatNum}>{skills.sniper + skills.glove + skills.hog}</span><span style={styles.youStatLbl}>{t('home_skills')}</span></div>
               </div>
               <div style={styles.youList}>
-                <button style={styles.youRow} onClick={() => navigate('/academy')}>Academia<span style={styles.youChev}>›</span></button>
-                <button style={styles.youRow} onClick={() => navigate('/missions')}>Vestuario{streak > 0 && <span style={styles.youStreak}>{streak} de racha</span>}<span style={styles.youChev}>›</span></button>
-                <button style={styles.youRow} onClick={() => navigate('/skills')}>Skills<span style={styles.youChev}>›</span></button>
-                <button style={styles.youRow} onClick={() => navigate('/rules')}>Reglas<span style={styles.youChev}>›</span></button>
-                <button style={styles.youRow} onClick={() => navigate('/tutorial')}>Cómo se juega<span style={styles.youChev}>›</span></button>
-                <button style={styles.youRow} onClick={handleInvite}>Invita a un amigo<span style={styles.youChev}>›</span></button>
+                <button style={styles.youRow} onClick={() => navigate('/academy')}>{t('home_academy')}<span style={styles.youChev}>›</span></button>
+                <button style={styles.youRow} onClick={() => navigate('/missions')}>{t('home_locker_room')}{streak > 0 && <span style={styles.youStreak}>{streak} {t('home_streak_suffix')}</span>}<span style={styles.youChev}>›</span></button>
+                <button style={styles.youRow} onClick={() => navigate('/skills')}>{t('home_skills')}<span style={styles.youChev}>›</span></button>
+                <button style={styles.youRow} onClick={() => navigate('/rules')}>{t('home_rules')}<span style={styles.youChev}>›</span></button>
+                <button style={styles.youRow} onClick={() => navigate('/tutorial')}>{t('home_how_to_play')}<span style={styles.youChev}>›</span></button>
+                <button style={styles.youRow} onClick={handleInvite}>{t('home_invite')}<span style={styles.youChev}>›</span></button>
               </div>
               <div style={styles.youList}>
-                <button style={styles.youRow} onClick={toggleLang}>Idioma<span style={styles.youValue}>{lang === 'es' ? 'Español' : 'English'}</span></button>
-                <button style={styles.youRow} onClick={() => { setShowYou(false); setShowInstall(true) }}>Instalar la app<span style={styles.youChev}>›</span></button>
-                {!player?.email_verified && <button style={styles.youRow} onClick={() => { setShowYou(false); setShowProtect(true) }}>Proteger mi cuenta<span style={{ ...styles.youValue, color: '#25E0A3' }}>Recomendado</span></button>}
+                <button style={styles.youRow} onClick={toggleLang}>{t('home_language')}<span style={styles.youValue}>{lang === 'es' ? 'Español' : 'English'}</span></button>
+                <button style={styles.youRow} onClick={() => { setShowYou(false); setShowInstall(true) }}>{t('home_install_app')}<span style={styles.youChev}>›</span></button>
+                {!player?.email_verified && <button style={styles.youRow} onClick={() => { setShowYou(false); setShowProtect(true) }}>{t('home_protect_account')}<span style={{ ...styles.youValue, color: '#25E0A3' }}>{t('home_recommended')}</span></button>}
               </div>
               <button style={styles.youDelete} onClick={() => { setShowYou(false); setShowDeleteConfirm(true) }}>{t('home_delete_account')}</button>
             </div>
@@ -338,7 +338,7 @@ export default function Home() {
               </div>
               <button style={styles.ligasPill} onClick={() => navigate('/leagues')}>
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="#CFEFE2" strokeWidth="1.6" strokeLinejoin="round" /></svg>
-                Mis Ligas
+                {t('home_my_leagues')}
               </button>
             </div>
 
@@ -347,15 +347,15 @@ export default function Home() {
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="11" cy="11" r="7" stroke="#04120C" strokeWidth="2.2" /><path d="M20 20l-3.2-3.2" stroke="#04120C" strokeWidth="2.2" strokeLinecap="round" /></svg>
               </span>
               <span style={styles.buscarTexts}>
-                <span style={styles.buscarTitle}>Buscar partido</span>
-                <span style={styles.buscarSub}>Emparejamiento en ~10s · {onlineCount || 1} en línea</span>
+                <span style={styles.buscarTitle}>{t('home_buscar')}</span>
+                <span style={styles.buscarSub}>{t('home_matchmaking')} · {onlineCount || 1} {t('home_online')}</span>
               </span>
               <span style={styles.buscarChev}>›</span>
             </button>
 
             <div style={styles.seg}>
-              <button style={{ ...styles.segBtn, ...(feedFilter === 'hoy' ? styles.segOn : {}) }} onClick={() => setFeedFilter('hoy')}>Hoy</button>
-              <button style={{ ...styles.segBtn, ...(feedFilter === 'ayer' ? styles.segOn : {}) }} onClick={() => setFeedFilter('ayer')}>Ayer</button>
+              <button style={{ ...styles.segBtn, ...(feedFilter === 'hoy' ? styles.segOn : {}) }} onClick={() => setFeedFilter('hoy')}>{t('home_hoy')}</button>
+              <button style={{ ...styles.segBtn, ...(feedFilter === 'ayer' ? styles.segOn : {}) }} onClick={() => setFeedFilter('ayer')}>{t('home_ayer')}</button>
             </div>
           </div>
 
@@ -363,21 +363,21 @@ export default function Home() {
             {pendingDuels > 0 && (
               <button style={styles.duelCta} onClick={() => navigate('/duels')}>
                 <span style={styles.duelDot} />
-                <span style={styles.duelCtaText}>Tienes {pendingDuels} {pendingDuels === 1 ? 'reto pendiente' : 'retos pendientes'}</span>
+                <span style={styles.duelCtaText}>{t('home_you_have')} {pendingDuels} {pendingDuels === 1 ? t('home_duel_pending_one') : t('home_duel_pending_many')}</span>
                 <span style={styles.buscarChev}>›</span>
               </button>
             )}
 
             <div style={styles.secHead}>
-              <span style={styles.secTitle}>{feedFilter === 'hoy' ? 'Tus partidos de hoy' : 'Tus partidos de ayer'}</span>
-              <button style={styles.secLink} onClick={() => navigate('/ranking')}>Historial</button>
+              <span style={styles.secTitle}>{feedFilter === 'hoy' ? t('home_matches_today') : t('home_matches_yesterday')}</span>
+              <button style={styles.secLink} onClick={() => navigate('/ranking')}>{t('home_history')}</button>
             </div>
 
             {feed.length === 0 ? (
               <div style={styles.empty}>
-                <p style={styles.emptyTitle}>{feedFilter === 'hoy' ? 'Aún no has jugado hoy' : 'No jugaste ayer'}</p>
-                <p style={styles.emptySub}>Pulsa Buscar partido y encadena tu primera racha.</p>
-                <button style={styles.emptyBtn} onClick={handlePlay}>Jugar ahora</button>
+                <p style={styles.emptyTitle}>{feedFilter === 'hoy' ? t('home_empty_today') : t('home_empty_yesterday')}</p>
+                <p style={styles.emptySub}>{t('home_empty_sub')}</p>
+                <button style={styles.emptyBtn} onClick={handlePlay}>{t('home_play_now')}</button>
               </div>
             ) : (
               feed.map((m, i) => {
@@ -386,14 +386,14 @@ export default function Home() {
                   <div key={i} style={styles.card}>
                     <div style={styles.cardHead}>
                       <span style={styles.cardTag}>RANKED</span>
-                      <span style={{ ...styles.cardResult, color: meWon ? '#25E0A3' : '#FF5577' }}>{meWon ? 'Victoria' : 'Derrota'} · {matchTime(m.played_at)}</span>
+                      <span style={{ ...styles.cardResult, color: meWon ? '#25E0A3' : '#FF5577' }}>{meWon ? t('home_result_win') : t('home_result_loss')} · {matchTime(m.played_at)}</span>
                     </div>
                     <div style={styles.cardRow}>
                       <div style={styles.cardPlayer}>
                         <span style={{ ...styles.avatar, background: '#25E0A3' }}>{initials(player.username)}</span>
                         <div style={{ minWidth: 0 }}>
                           <div style={styles.cardName}>{player.username}</div>
-                          <div style={styles.cardSub}>tú</div>
+                          <div style={styles.cardSub}>{t('home_you')}</div>
                         </div>
                       </div>
                       <span style={{ ...styles.cardScore, color: meWon ? '#fff' : 'rgba(255,255,255,0.45)' }}>{m.my_score}</span>
@@ -403,7 +403,7 @@ export default function Home() {
                         <span style={{ ...styles.avatar, background: colorFor(m.opponent_username) }}>{initials(m.opponent_username)}</span>
                         <div style={{ minWidth: 0 }}>
                           <div style={styles.cardName}>{m.opponent_username}</div>
-                          <div style={styles.cardSub}>rival</div>
+                          <div style={styles.cardSub}>{t('home_rival')}</div>
                         </div>
                       </div>
                       <span style={{ ...styles.cardScore, color: !meWon ? '#fff' : 'rgba(255,255,255,0.45)' }}>{m.opp_score}</span>
@@ -418,26 +418,26 @@ export default function Home() {
         <nav style={styles.tabbar}>
           <button style={styles.tab} onClick={() => setFeedFilter('hoy')}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="4" y="5" width="16" height="16" rx="3" stroke="#25E0A3" strokeWidth="1.8" /><path d="M4 9h16M8 3v4M16 3v4" stroke="#25E0A3" strokeWidth="1.8" strokeLinecap="round" /></svg>
-            <span style={{ ...styles.tabLbl, color: '#25E0A3' }}>Hoy</span>
+            <span style={{ ...styles.tabLbl, color: '#25E0A3' }}>{t('nav_today')}</span>
           </button>
           <button style={styles.tab} onClick={() => navigate('/duels')}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M14 4h4v4L8 18H4v-4z" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" strokeLinejoin="round" /><path d="M10 4H6v4l10 10h4v-4" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" strokeLinejoin="round" /></svg>
-            <span style={styles.tabLbl}>Compite</span>
+            <span style={styles.tabLbl}>{t('nav_compete')}</span>
             {pendingDuels > 0 && <span style={styles.tabBadge}>{pendingDuels}</span>}
           </button>
           <button style={styles.tabPlay} onClick={handlePlay}>
             <span style={styles.tabPlayDisc}>
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#04120C" strokeWidth="2" /><circle cx="12" cy="12" r="3.4" fill="#04120C" /></svg>
             </span>
-            <span style={{ ...styles.tabLbl, color: '#25E0A3' }}>Jugar</span>
+            <span style={{ ...styles.tabLbl, color: '#25E0A3' }}>{t('nav_play')}</span>
           </button>
           <button style={styles.tab} onClick={() => navigate('/ranking')}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="4" y="13" width="4" height="7" rx="1.2" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" /><rect x="10" y="8" width="4" height="12" rx="1.2" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" /><rect x="16" y="4" width="4" height="16" rx="1.2" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" /></svg>
-            <span style={styles.tabLbl}>Ranking</span>
+            <span style={styles.tabLbl}>{t('nav_ranking')}</span>
           </button>
           <button style={styles.tab} onClick={() => setShowYou(true)}>
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="12" cy="8" r="4" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" /><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" strokeLinecap="round" /></svg>
-            <span style={styles.tabLbl}>Tú</span>
+            <span style={styles.tabLbl}>{t('nav_you')}</span>
           </button>
         </nav>
       </PageTransition>
@@ -465,7 +465,7 @@ export default function Home() {
             <button style={styles.topBtn} onClick={() => setShowInstall(true)}>{t('home_install')}</button>
           </div>
         </div>
-        <p style={styles.tagline}>Sin VAR. Sin lesiones. 30 segundos son muy largos.</p>
+        <p style={styles.tagline}>{t('home_tagline')}</p>
       </div>
 
       <div style={styles.registerSection}>
