@@ -2,7 +2,7 @@ import { useEffect, useState, useRef } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import confetti from 'canvas-confetti'
-import Icon from '../components/Icon'
+import Icon, { EMOJI_TO_ICON } from '../components/Icon'
 
 // Mint/coral celebratory burst — fired once on a win.
 function celebrate() {
@@ -439,7 +439,7 @@ export default function Result() {
   }
 
   if (showDuelBanner && duelReward) {
-    const ICONS = { pro_shooter: '🎯', golden_glove: '🧤', hand_of_god: '🙏' }
+    const ICONS = { pro_shooter: 'target', golden_glove: 'glove', hand_of_god: 'hand' }
     const NAMES = { pro_shooter: 'Sniper', golden_glove: 'Iron Fist', hand_of_god: 'Mano de Dios' }
     const items = Object.entries(duelReward).filter(([,v]) => v > 0)
     return (
@@ -447,7 +447,7 @@ export default function Result() {
         <p style={{ fontSize:'0.65rem', color:'rgba(255,255,255,0.25)', letterSpacing:'3px', textTransform:'uppercase', margin:0 }}>RETO GANADO</p>
 
         <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'2rem' }}>
-          <span style={{ fontSize:'5rem', lineHeight:1 }}>🏆</span>
+          <Icon name="trophy" size={80} color="#25E0A3" />
           <h2 style={{ fontSize:'2.2rem', fontWeight:'900', color:'#25E0A3', margin:0, textAlign:'center', letterSpacing:'-0.5px', textShadow:'0 0 30px rgba(37,224,163,0.5)', lineHeight:1.1 }}>
             ¡Has ganado el reto!
           </h2>
@@ -456,7 +456,7 @@ export default function Result() {
             <div style={{ display:'flex', gap:'1rem', width:'100%', justifyContent:'center' }}>
               {items.map(([k, v]) => (
                 <div key={k} style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'6px', background:'rgba(37,224,163,0.1)', border:'1px solid rgba(37,224,163,0.3)', borderRadius:'14px', padding:'1.25rem 1rem' }}>
-                  <span style={{ fontSize:'2rem' }}>{ICONS[k]}</span>
+                  <Icon name={ICONS[k]} size={30} color="#25E0A3" />
                   <span style={{ fontSize:'1.5rem', fontWeight:'900', color:'#25E0A3' }}>+{v}</span>
                   <span style={{ fontSize:'0.7rem', color:'rgba(255,255,255,0.3)' }}>{NAMES[k]}</span>
                 </div>
@@ -469,7 +469,7 @@ export default function Result() {
           style={{ background:'#25E0A3', color:'#04120C', border:'none', borderRadius:'12px', padding:'1.25rem', fontSize:'1.1rem', fontWeight:'900', cursor:'pointer', width:'100%', letterSpacing:'0.5px' }}
           onClick={() => setShowDuelBanner(false)}
         >
-          💰 Recoger recompensa
+          Recoger recompensa
         </button>
       </div>
     )
@@ -490,15 +490,15 @@ export default function Result() {
       })(),
     }
     const missionIcons = {
-      win_streak_3: '🏆', goals_20: '💥', clean_sheet_win: '🛡️',
-      falta_goals_10: '⚡', play_10: '🎮', secret: (() => { const doy = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000); return ['💥','⚡','🎯','🔥'][doy % 4] })(),
+      win_streak_3: 'trophy', goals_20: 'bolt', clean_sheet_win: 'shield',
+      falta_goals_10: 'bolt', play_10: 'gamepad', secret: (() => { const doy = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000); return ['bolt','bolt','target','flame'][doy % 4] })(),
     }
     return (
       <div style={{ height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'space-between', background:'#04120C', padding:'3rem 2rem 4rem', animation:'missionBannerIn 0.4s ease forwards' }}>
         <p style={{ fontSize:'0.65rem', color:'rgba(255,255,255,0.25)', letterSpacing:'3px', textTransform:'uppercase', margin:0 }}>MISIÓN COMPLETADA</p>
 
         <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'2rem' }}>
-          <span style={{ fontSize:'5rem', lineHeight:1 }}>{missionIcons[mission.mission] || '⚡'}</span>
+          <Icon name={missionIcons[mission.mission] || 'bolt'} size={80} color="#25E0A3" />
           <h2 style={{ fontSize:'2.2rem', fontWeight:'900', color:'#25E0A3', margin:0, textAlign:'center', letterSpacing:'-0.5px', textShadow:'0 0 30px rgba(37,224,163,0.4)', lineHeight:1.1 }}>
             {missionNames[mission.mission] || mission.mission}
           </h2>
@@ -506,12 +506,12 @@ export default function Result() {
             <p style={{ fontSize:'0.75rem', color:'rgba(255,255,255,0.3)', margin:0, letterSpacing:'1px' }}>RECOMPENSA</p>
             <div style={{ display:'flex', gap:'1rem', width:'100%' }}>
               <div style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'6px', background:'rgba(37,224,163,0.1)', border:'1px solid rgba(37,224,163,0.25)', borderRadius:'14px', padding:'1.25rem 1rem' }}>
-                <span style={{ fontSize:'2rem' }}>🎯</span>
+                <Icon name="target" size={30} color="#25E0A3" />
                 <span style={{ fontSize:'1.5rem', fontWeight:'900', color:'#25E0A3' }}>+{mission.snipers}</span>
                 <span style={{ fontSize:'0.7rem', color:'rgba(255,255,255,0.3)' }}>Sniper</span>
               </div>
               <div style={{ flex:1, display:'flex', flexDirection:'column', alignItems:'center', gap:'6px', background:'rgba(37,224,163,0.1)', border:'1px solid rgba(37,224,163,0.25)', borderRadius:'14px', padding:'1.25rem 1rem' }}>
-                <span style={{ fontSize:'2rem' }}>🧤</span>
+                <Icon name="glove" size={30} color="#25E0A3" />
                 <span style={{ fontSize:'1.5rem', fontWeight:'900', color:'#25E0A3' }}>+{mission.gloves}</span>
                 <span style={{ fontSize:'0.7rem', color:'rgba(255,255,255,0.3)' }}>Iron Fist</span>
               </div>
@@ -529,7 +529,7 @@ export default function Result() {
             style={{ background:'#25E0A3', color:'#04120C', border:'none', borderRadius:'12px', padding:'1.25rem', fontSize:'1.1rem', fontWeight:'900', cursor:'pointer', width:'100%', letterSpacing:'0.5px' }}
             onClick={handleClaimMission}
           >
-            🎁 Recoger Skills
+            Recoger Skills
           </button>
         </div>
       </div>
@@ -584,7 +584,7 @@ export default function Result() {
 
       {isLastFrame && (
         <div style={{ position:'absolute', inset:0, pointerEvents:'none', display:'flex', alignItems:'center', justifyContent:'center' }}>
-          <div style={{ fontSize:'8rem', lineHeight:1, animation:'replayGoalPop 0.4s ease forwards', opacity:0 }}>{goalEmoji}</div>
+          <div style={{ animation:'replayGoalPop 0.4s ease forwards', opacity:0 }}><Icon name={EMOJI_TO_ICON[goalEmoji] || 'ball'} size={128} color="#25E0A3" /></div>
         </div>
       )}
     </div>

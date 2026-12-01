@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import Icon from '../components/Icon'
 import LatencyIndicator from '../components/LatencyIndicator'
 import { useTrackPresence } from '../hooks/usePresence'
 import { useBotPlayer } from '../hooks/useBotPlayer'
@@ -58,21 +59,21 @@ const ProShooterIcon = () => (
 
 const ProShooterStock = ({ stock }) => (
   <span style={{display:'flex',alignItems:'center',gap:'2px',fontSize:'0.65rem',color:'#25E0A3',fontWeight:'700'}}>
-    <ProShooterIcon />
+    <Icon name="target" size={13} color="#25E0A3" />
     {stock > 1 && <span>×{stock}</span>}
   </span>
 )
 
 const HogStock = ({ stock }) => (
   <span style={{display:'flex',alignItems:'center',gap:'2px',fontSize:'0.65rem',color:'#7dd3fc',fontWeight:'700'}}>
-    🙏
+    <Icon name="hand" size={13} color="#7dd3fc" />
     {stock > 1 && <span>×{stock}</span>}
   </span>
 )
 
 const GloveStock = ({ stock }) => (
   <span style={{display:'flex',alignItems:'center',gap:'2px',fontSize:'0.65rem',color:'#25E0A3',fontWeight:'700'}}>
-    <GloveIcon />
+    <Icon name="glove" size={13} color="#25E0A3" />
     {stock > 1 && <span>×{stock}</span>}
   </span>
 )
@@ -1364,14 +1365,14 @@ export default function Game() {
       {/* Banner inactividad */}
       {inactivityWarning && myTurn && !running && (
         <div style={{ background: 'rgba(255,68,68,0.1)', border: '1px solid rgba(255,68,68,0.3)', borderRadius: '10px', padding: '0.6rem 1rem', textAlign: 'center', animation: 'inactivityBannerIn 0.3s ease forwards' }}>
-          <span style={{ color: '#ff4444', fontSize: '0.85rem', fontWeight: '700' }}>⚠¡Tira ya! — 5 segundos para perder el partido</span>
+          <span style={{ color: '#ff4444', fontSize: '0.85rem', fontWeight: '700' }}>¡Tira ya! — 5 segundos para perder el partido</span>
         </div>
       )}
 
       {/* Banner desconexión */}
       {opponentGone === 'warning' && (
         <div style={styles.disconnectBanner}>
-          <span style={styles.disconnectBannerText}>⚽ Rival desaparecido — victoria en {disconnectCountdown}s</span>
+          <span style={styles.disconnectBannerText}>Rival desaparecido — victoria en {disconnectCountdown}s</span>
         </div>
       )}
 
@@ -1382,8 +1383,8 @@ export default function Game() {
         <div style={styles.playerChip}>
           <span style={styles.playerName}>
             {player.username.toUpperCase()}
-            {(isP1 ? cards.p1 : cards.p2).yellow > 0 && ' 🟨'.repeat((isP1 ? cards.p1 : cards.p2).yellow)}
-            {(isP1 ? cards.p1 : cards.p2).red > 0 && ' 🟥'.repeat((isP1 ? cards.p1 : cards.p2).red)}
+            {(isP1 ? cards.p1 : cards.p2).yellow > 0 && <span style={{marginLeft:4,display:'inline-flex',alignItems:'center',gap:2,verticalAlign:'middle'}}><Icon name="card" size={12} color="#F5C518" />{(isP1 ? cards.p1 : cards.p2).yellow > 1 ? (isP1 ? cards.p1 : cards.p2).yellow : ''}</span>}
+            {(isP1 ? cards.p1 : cards.p2).red > 0 && <span style={{marginLeft:4,display:'inline-flex',alignItems:'center',gap:2,verticalAlign:'middle'}}><Icon name="card" size={12} color="#FF4444" />{(isP1 ? cards.p1 : cards.p2).red > 1 ? (isP1 ? cards.p1 : cards.p2).red : ''}</span>}
           </span>
           <span style={styles.playerScore}>{scoreMe}</span>
           {goldenGloveStock > 0 && <GloveStock stock={goldenGloveStock} />}
@@ -1397,8 +1398,8 @@ export default function Game() {
         <div style={styles.playerChip}>
           <span style={styles.playerName}>
             {opponent.username.toUpperCase()}
-            {(isP1 ? cards.p2 : cards.p1).yellow > 0 && ' 🟨'.repeat((isP1 ? cards.p2 : cards.p1).yellow)}
-            {(isP1 ? cards.p2 : cards.p1).red > 0 && ' 🟥'.repeat((isP1 ? cards.p2 : cards.p1).red)}
+            {(isP1 ? cards.p2 : cards.p1).yellow > 0 && <span style={{marginLeft:4,display:'inline-flex',alignItems:'center',gap:2,verticalAlign:'middle'}}><Icon name="card" size={12} color="#F5C518" />{(isP1 ? cards.p2 : cards.p1).yellow > 1 ? (isP1 ? cards.p2 : cards.p1).yellow : ''}</span>}
+            {(isP1 ? cards.p2 : cards.p1).red > 0 && <span style={{marginLeft:4,display:'inline-flex',alignItems:'center',gap:2,verticalAlign:'middle'}}><Icon name="card" size={12} color="#FF4444" />{(isP1 ? cards.p2 : cards.p1).red > 1 ? (isP1 ? cards.p2 : cards.p1).red : ''}</span>}
           </span>
           <span style={styles.playerScore}>{scoreOpp}</span>
           {oppGoldenGloveStock > 0 && <GloveStock stock={oppGoldenGloveStock} />}
@@ -1410,10 +1411,10 @@ export default function Game() {
       {/* Popup Sniper — solo el tirador */}
       {showProShooterPopup && (
         <div style={{position:'absolute',inset:0,background:'rgba(0,0,0,0.93)',display:'flex',alignItems:'center',justifyContent:'center',zIndex:60,flexDirection:'column',gap:'14px',padding:'24px 18px'}}>
-          <span style={{fontSize:'4rem',lineHeight:1}}>🎯</span>
+          <Icon name="target" size={64} color="#25E0A3" />
           <p style={{color:'#fff',fontWeight:'900',fontSize:'1.7rem',letterSpacing:'-0.5px',margin:0}}>Sniper</p>
           <p style={{color:'rgba(255,255,255,0.5)',fontSize:'0.95rem',textAlign:'center',lineHeight:1.5,margin:0}}>Tu rival eligió la barrera {barrierRange?.min}–{barrierRange?.max}.<br/>El Sniper la amplía a {barrierRange?.min}–{barrierRange ? barrierRange.min+10 : ''}.</p>
-          <div style={{fontSize:'0.95rem',fontWeight:'800',color:'#25E0A3',background:'rgba(37,224,163,0.15)',borderRadius:'20px',padding:'6px 16px',border:'1px solid rgba(37,224,163,0.4)'}}>🎯 Te quedan {proShooterStock}</div>
+          <div style={{fontSize:'0.95rem',fontWeight:'800',color:'#25E0A3',background:'rgba(37,224,163,0.15)',borderRadius:'20px',padding:'6px 16px',border:'1px solid rgba(37,224,163,0.4)'}}>Te quedan {proShooterStock}</div>
           <div style={{width:'100%',background:'rgba(255,255,255,0.04)',borderRadius:'12px',padding:'14px'}}>
             <p style={{fontSize:'0.7rem',color:'rgba(255,255,255,0.3)',textAlign:'center',margin:'0 0 8px',letterSpacing:'0.5px'}}>SIN SNIPER</p>
             <div style={{position:'relative',height:'36px',background:'rgba(255,255,255,0.06)',borderRadius:'8px',overflow:'hidden',marginBottom:'4px'}}>
@@ -1438,18 +1439,18 @@ export default function Game() {
       {/* Popup Iron Fist — solo el defensor */}
       {showGlovePopup && (
         <div style={{position:'absolute',inset:0,background:'#000000',display:'flex',alignItems:'center',justifyContent:'center',zIndex:60,flexDirection:'column',gap:'14px',padding:'24px 18px'}}>
-          <svg width='64' height='64' viewBox='0 0 24 24' fill='none'><path d='M6 8V6a2 2 0 0 1 2-2h1a2 2 0 0 1 2 2v1h1V5a2 2 0 0 1 2-2h1a1 1 0 0 1 1 1v4l1-1a1.5 1.5 0 0 1 2 2l-3 4v3a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3v-5L4 10a1.5 1.5 0 0 1 2-2l0 0z' fill='#25E0A3' stroke='#cc8800' strokeWidth='0.5'/></svg>
+          <Icon name="glove" size={64} color="#25E0A3" />
           <p style={{color:'#fff',fontWeight:'900',fontSize:'1.7rem',letterSpacing:'-0.5px',margin:0}}>Iron Fist</p>
           <p style={{color:'rgba(255,255,255,0.5)',fontSize:'0.95rem',textAlign:'center',lineHeight:1.5,margin:0}}>Bloquea todas las centésimas PAR o IMPAR.<br/>Tu rival no sabrá qué portero elegiste.</p>
-          <div style={{fontSize:'0.95rem',fontWeight:'800',color:'#25E0A3',background:'rgba(37,224,163,0.15)',borderRadius:'20px',padding:'6px 16px',border:'1px solid rgba(37,224,163,0.4)'}}>🧤 Te quedan {goldenGloveStock}</div>
+          <div style={{fontSize:'0.95rem',fontWeight:'800',color:'#25E0A3',background:'rgba(37,224,163,0.15)',borderRadius:'20px',padding:'6px 16px',border:'1px solid rgba(37,224,163,0.4)'}}>Te quedan {goldenGloveStock}</div>
           <div style={{display:'flex',gap:'12px',width:'100%'}}>
             <button style={{flex:1,background:'rgba(37,224,163,0.1)',border:'1.5px solid rgba(37,224,163,0.4)',borderRadius:'18px',padding:'20px 8px',display:'flex',flexDirection:'column',alignItems:'center',gap:'8px',cursor:'pointer'}} onClick={() => activateGloveDecision(true, 'par')}>
-              <span style={{fontSize:'1.4rem',color:'#25E0A3',lineHeight:1}}>🧤</span>
+              <Icon name="glove" size={22} color="#25E0A3" />
               <span style={{fontSize:'1.1rem',fontWeight:'900',color:'#25E0A3',letterSpacing:'0.5px'}}>PORTERO PAR</span>
               <span style={{fontSize:'0.78rem',color:'rgba(255,255,255,0.4)',textAlign:'center',lineHeight:1.4}}>bloquear<br/>centésimas pares</span>
             </button>
             <button style={{flex:1,background:'rgba(37,224,163,0.1)',border:'1.5px solid rgba(37,224,163,0.4)',borderRadius:'18px',padding:'20px 8px',display:'flex',flexDirection:'column',alignItems:'center',gap:'8px',cursor:'pointer'}} onClick={() => activateGloveDecision(true, 'impar')}>
-              <span style={{fontSize:'1.4rem',color:'#25E0A3',lineHeight:1}}>🧤</span>
+              <Icon name="glove" size={22} color="#25E0A3" />
               <span style={{fontSize:'1.1rem',fontWeight:'900',color:'#25E0A3',letterSpacing:'0.5px'}}>PORTERO IMPAR</span>
               <span style={{fontSize:'0.78rem',color:'rgba(255,255,255,0.4)',textAlign:'center',lineHeight:1.4}}>bloquear<br/>centésimas impares</span>
             </button>
@@ -1481,7 +1482,7 @@ export default function Game() {
         <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
           {Object.entries(duelWager).filter(([,v]) => v > 0).map(([k, v]) => (
             <span key={k} style={{ fontSize: '0.75rem', background: 'rgba(37,224,163,0.12)', border: '1px solid rgba(37,224,163,0.3)', borderRadius: '20px', padding: '3px 10px', color: '#25E0A3', fontWeight: '700' }}>
-              {k === 'pro_shooter' ? '🎯' : k === 'golden_glove' ? '🧤' : '🙏'}{v}
+              <Icon name={k === 'pro_shooter' ? 'target' : k === 'golden_glove' ? 'glove' : 'hand'} size={13} color="#25E0A3" />{v}
             </span>
           ))}
         </div>
@@ -1528,7 +1529,7 @@ export default function Game() {
         <div style={{position:'absolute',inset:0,background:'rgba(0,20,60,0.97)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',zIndex:70,gap:'1.5rem',padding:'2rem',animation:'hogIn 0.3s ease forwards'}}>
           <div style={{position:'relative',display:'flex',alignItems:'center',justifyContent:'center'}}>
             <div style={{position:'absolute',width:'160px',height:'160px',borderRadius:'50%',background:'conic-gradient(rgba(100,180,255,0.3),rgba(200,230,255,0.1),rgba(100,180,255,0.3))',animation:'hogRays 3s linear infinite'}}/>
-            <span style={{fontSize:'6rem',lineHeight:1,position:'relative',zIndex:1,animation:'hogGlow 1.5s ease-in-out infinite'}}>🙏</span>
+            <Icon name="hand" size={96} color="#7dd3fc" style={{position:'relative',zIndex:1,animation:'hogGlow 1.5s ease-in-out infinite'}} />
           </div>
           <h2 style={{fontSize:'2rem',fontWeight:'900',color:'#e0f0ff',margin:0,textAlign:'center',letterSpacing:'-0.5px',textShadow:'0 0 30px rgba(100,180,255,0.8)'}}>MANO DE DIOS</h2>
           <p style={{fontSize:'0.9rem',color:'rgba(200,230,255,0.6)',textAlign:'center',margin:0,lineHeight:1.5}}>
@@ -1542,7 +1543,7 @@ export default function Game() {
               return ''
             })()}
           </p>
-          <div style={{fontSize:'0.85rem',fontWeight:'800',color:'#7dd3fc',background:'rgba(100,180,255,0.1)',borderRadius:'20px',padding:'6px 16px',border:'1px solid rgba(100,180,255,0.3)'}}>🙏 Te quedan {handOfGodStock}</div>
+          <div style={{fontSize:'0.85rem',fontWeight:'800',color:'#7dd3fc',background:'rgba(100,180,255,0.1)',borderRadius:'20px',padding:'6px 16px',border:'1px solid rgba(100,180,255,0.3)'}}>Te quedan {handOfGodStock}</div>
           <div style={{width:'100%',display:'flex',flexDirection:'column',gap:'0.75rem'}}>
             <button style={{background:'linear-gradient(135deg,rgba(100,180,255,0.2),rgba(200,230,255,0.1))',border:'2px solid rgba(100,180,255,0.6)',borderRadius:'14px',padding:'1.1rem',fontSize:'1.1rem',fontWeight:'900',color:'#e0f0ff',cursor:'pointer',boxShadow:'0 0 20px rgba(100,180,255,0.4)'}} onClick={() => activateHandOfGod(true)}>Usar la Mano de Dios</button>
             <button style={{background:'rgba(255,40,40,0.15)',border:'1.5px solid rgba(255,68,68,0.4)',borderRadius:'14px',padding:'1rem',color:'#ff6b6b',fontSize:'1rem',fontWeight:'800',cursor:'pointer'}} onClick={() => activateHandOfGod(false)}>✕ No usar</button>
@@ -1576,7 +1577,7 @@ export default function Game() {
       {pendingType === 'FALTA' && myTurn && barrierRange && (
         <div style={styles.faltaInstructions}>
           <span style={styles.faltaInstructionsText}>
-            Para entre {barrierRange.min} y {proShooterActive ? barrierRange.min + 10 : barrierRange.max} para marcar{proShooterActive && ' 🎯'}
+            Para entre {barrierRange.min} y {proShooterActive ? barrierRange.min + 10 : barrierRange.max} para marcar{proShooterActive && <Icon name="target" size={14} color="#25E0A3" style={{ display: 'inline-block', verticalAlign: 'middle', marginLeft: 4 }} />}
           </span>
         </div>
       )}
@@ -1638,7 +1639,7 @@ export default function Game() {
         </div>
         {(
           <button style={styles.chatBtnBottom} onClick={() => setShowChat(true)}>
-            💬
+            <Icon name="chat" size={20} color="rgba(255,255,255,0.7)" />
           </button>
         )}
         <div style={styles.bottomItem}>
