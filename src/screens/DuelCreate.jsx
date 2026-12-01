@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate, useParams, useLocation } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import { useTranslation } from '../contexts/LanguageContext'
 
 async function getPlayer() {
   const { data: { session } } = await supabase.auth.getSession()
@@ -19,6 +20,7 @@ const ITEM_ICONS = { pro_shooter: 'Sniper', golden_glove: 'Guante', hand_of_god:
 export default function DuelCreate() {
   const { leagueId } = useParams()
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const location = useLocation()
   const preselected = location.state?.preselectedOpponentId
   const [player, setPlayer] = useState(null)
@@ -101,8 +103,8 @@ export default function DuelCreate() {
 
     if (result?.error) {
       setError(result.error === 'wager_exceeds_max'
-        ? `Máximo permitido de ${ITEM_LABELS[result.item]}: ${result.max_allowed}`
-        : 'No se pudo crear el reto. Inténtalo de nuevo.')
+        ? `${t('dc_max_allowed')} ${ITEM_LABELS[result.item]}: ${result.max_allowed}`
+        : t('dc_create_error'))
       setSending(false)
       return
     }
@@ -127,22 +129,22 @@ export default function DuelCreate() {
 
   if (loading || !player) return (
     <div style={styles.container}>
-      <p style={{ color: 'rgba(255,255,255,0.3)', textAlign: 'center', fontSize: '0.9rem' }}>Cargando...</p>
+      <p style={{ color: 'rgba(255,255,255,0.3)', textAlign: 'center', fontSize: '0.9rem' }}>{t('common_loading')}</p>
     </div>
   )
 
   return (
     <div style={styles.container}>
       <div style={styles.header}>
-        <button style={styles.backBtn} onClick={() => navigate(-1)}>← volver</button>
-        <h1 style={styles.title}>Retar a alguien</h1>
+        <button style={styles.backBtn} onClick={() => navigate(-1)}>{t('common_back')}</button>
+        <h1 style={styles.title}>{t('duels_new')}</h1>
       </div>
 
       {!selectedOpponent && (
         <div style={styles.list}>
           <input
             style={styles.searchInput}
-            placeholder="Buscar jugador..."
+            placeholder={t('dc_search_placeholder')}
             value={search}
             onChange={e => setSearch(e.target.value)}
           />
@@ -158,7 +160,7 @@ export default function DuelCreate() {
           ))}
           {filteredCandidates.length === 0 && (
             <p style={{ color: 'rgba(255,255,255,0.3)', textAlign: 'center', fontSize: '0.85rem', marginTop: '2rem' }}>
-              No hay jugadores disponibles con ese nombre.
+              {t('dc_no_players')}
             </p>
           )}
         </div>
@@ -167,20 +169,19 @@ export default function DuelCreate() {
       {selectedOpponent && (
         <div style={styles.wagerArea}>
           <div style={styles.opponentBanner}>
-            <span>Retando a <strong style={{ color: '#25E0A3' }}>{selectedOpponent.username}</strong></span>
-            <button style={styles.changeBtn} onClick={() => setSelectedOpponent(null)}>Cambiar</button>
+            <span>{t('dc_challenging')} <strong style={{ color: '#25E0A3' }}>{selectedOpponent.username}</strong></span>
+            <button style={styles.changeBtn} onClick={() => setSelectedOpponent(null)}>{t('dc_change')}</button>
           </div>
 
-          <p style={styles.wagerHint}>Elige cuántas skills apostar. El máximo depende del stock de ambos jugadores.</p>
+          <p style={styles.wagerHint}>{t('dc_wager_hint')}</p>
 
           {Object.keys(ITEM_LABELS).map(itemType => {
             const max = maxFor(itemType)
             return (
               <div key={itemType} style={styles.wagerRow}>
                 <div style={styles.wagerLabel}>
-                  <span style={{ fontSize: '1.3rem' }}>{ITEM_ICONS[itemType]}</span>
                   <span>{ITEM_LABELS[itemType]}</span>
-                  <span style={styles.wagerMax}>máx. {max}</span>
+                  <span style={styles.wagerMax}>{t('dc_max')} {max}</span>
                 </div>
                 <div style={styles.wagerControls}>
                   <button
@@ -202,7 +203,7 @@ export default function DuelCreate() {
           {error && <p style={styles.errorText}>{error}</p>}
 
           <button style={styles.sendBtn} onClick={sendChallenge} disabled={sending}>
-            {sending ? 'Enviando...' : 'Enviar reto'}
+            {sending ? t('dc_sending') : t('dc_send')}
           </button>
         </div>
       )}

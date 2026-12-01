@@ -5,6 +5,7 @@ import { ProtectedBadge } from '../components/ProtectAccount'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { PageTransition } from '../motion/motion.jsx'
+import { useTranslation } from '../contexts/LanguageContext'
 
 async function getPlayer() {
   const { data: { session } } = await supabase.auth.getSession()
@@ -32,6 +33,7 @@ function avg(val, matches) {
 
 export default function Ranking() {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const [players, setPlayers] = useState([])
   const [presenceMap, setPresenceMap] = useState({})
   usePresenceMap(setPresenceMap)
@@ -97,25 +99,25 @@ export default function Ranking() {
 
   if (loading) return (
     <div style={styles.container}>
-      <p style={{ color:'rgba(255,255,255,0.2)', textAlign:'center', fontSize:'0.85rem' }}>Cargando...</p>
+      <p style={{ color:'rgba(255,255,255,0.2)', textAlign:'center', fontSize:'0.85rem' }}>{t('common_loading')}</p>
     </div>
   )
 
   return (
     <PageTransition style={styles.container}>
       <div style={styles.header}>
-        <button style={styles.backBtn} onClick={() => navigate('/')}>← volver</button>
+        <button style={styles.backBtn} onClick={() => navigate('/')}>{t('common_back')}</button>
         <div style={styles.headerTitle}>
           <h1 style={styles.title}>Ranking</h1>
           <div style={styles.titleLine} />
         </div>
-        {myRank && <p style={styles.myRank}>Tu posición — #{myRank}</p>}
+        {myRank && <p style={styles.myRank}>{t('rank_my_pos')} #{myRank}</p>}
       </div>
 
       <div style={styles.searchWrap}>
         <input
           style={styles.searchInput}
-          placeholder="Buscar rival..."
+          placeholder={t('rank_search')}
           value={search}
           onChange={e => { setSearch(e.target.value); setSelectedOpponent(null) }}
         />
@@ -132,7 +134,7 @@ export default function Ranking() {
       </div>
 
       <div style={{display:'flex', gap:'0.6rem', padding:'0 1.75rem 1rem'}}>
-        <button style={styles.proStatsBtn} onClick={() => navigate('/pro-stats')}>Estadísticas PRO</button>
+        <button style={styles.proStatsBtn} onClick={() => navigate('/pro-stats')}>{t('rank_pro_stats')}</button>
         <button style={styles.matchRecordBtn} onClick={() => navigate('/match-record')}>Match Record</button>
       </div>
 
@@ -162,14 +164,14 @@ export default function Ranking() {
                     <StatusDot status={presenceMap[p.id] || 'offline'} size={8} />
                     <span style={styles.playerUsername}>{p.username}</span>
                     {p.email_verified && <ProtectedBadge size={14} />}
-                    {isMe && <span style={styles.youBadge}>tú</span>}
+                    {isMe && <span style={styles.youBadge}>{t('home_you')}</span>}
                   </div>
                   <div style={styles.playerWDL}>
-                    <span style={styles.wVal}>{p.matches_won}<span style={styles.wLabel}>V</span></span>
+                    <span style={styles.wVal}>{p.matches_won}<span style={styles.wLabel}>{t('home_wl_win_abbr')}</span></span>
                     <span style={styles.wDot}>·</span>
                     
                     <span style={styles.wDot}>·</span>
-                    <span style={styles.wVal}>{p.matches_lost}<span style={styles.wLabel}>D</span></span>
+                    <span style={styles.wVal}>{p.matches_lost}<span style={styles.wLabel}>{t('home_wl_loss_abbr')}</span></span>
                   </div>
                 </div>
                 <div style={styles.ptsBlock}>
@@ -183,79 +185,79 @@ export default function Ranking() {
                 <div style={styles.statsGrid}>
                   <div style={styles.statItem}>
                     <span style={styles.statVal}>{p.goals_scored}</span>
-                    <span style={styles.statLabel}>goles marcados</span>
+                    <span style={styles.statLabel}>{t('stat_goals_scored')}</span>
                   </div>
                   <div style={styles.statItem}>
                     <span style={styles.statVal}>{p.goals_conceded}</span>
-                    <span style={styles.statLabel}>goles recibidos</span>
+                    <span style={styles.statLabel}>{t('stat_goals_conceded')}</span>
                   </div>
                   <div style={styles.statItem}>
                     <span style={styles.statVal}>{avg(p.goals_scored, p.matches_played)}</span>
-                    <span style={styles.statLabel}>marcados/partido</span>
+                    <span style={styles.statLabel}>{t('stat_scored_per')}</span>
                   </div>
                   <div style={styles.statItem}>
                     <span style={styles.statVal}>{avg(p.goals_conceded, p.matches_played)}</span>
-                    <span style={styles.statLabel}>recibidos/partido</span>
+                    <span style={styles.statLabel}>{t('stat_conceded_per')}</span>
                   </div>
                   <div style={styles.statItem}>
                     <span style={{...styles.statVal, color:'#F5A623'}}>{p.yellow_cards}</span>
-                    <span style={styles.statLabel}>amarillas</span>
+                    <span style={styles.statLabel}>{t('stat_yellows')}</span>
                   </div>
                   <div style={styles.statItem}>
                     <span style={{...styles.statVal, color:'#FF5577'}}>{p.red_cards}</span>
-                    <span style={styles.statLabel}>rojas</span>
+                    <span style={styles.statLabel}>{t('stat_reds')}</span>
                   </div>
                   <div style={styles.statItem}>
                     <span style={styles.statVal}>{avg(p.yellow_cards, p.matches_played)}</span>
-                    <span style={styles.statLabel}>amarillas/partido</span>
+                    <span style={styles.statLabel}>{t('stat_yellows_per')}</span>
                   </div>
                   <div style={styles.statItem}>
                     <span style={styles.statVal}>{avg(p.red_cards, p.matches_played)}</span>
-                    <span style={styles.statLabel}>rojas/partido</span>
+                    <span style={styles.statLabel}>{t('stat_reds_per')}</span>
                   </div>
                 </div>
               )}
 
               {isExpanded && !isMe && (
                 <div style={styles.h2hBox}>
-                  <p style={styles.h2hTitle}>VS {p.username.toUpperCase()} — CARA A CARA</p>
+                  <p style={styles.h2hTitle}>VS {p.username.toUpperCase()} — {t('rank_h2h_title')}</p>
                   {!h2hData[p.id] ? (
-                    <p style={styles.h2hLoading}>Cargando...</p>
+                    <p style={styles.h2hLoading}>{t('common_loading')}</p>
                   ) : h2hData[p.id].matches_played === 0 ? (
-                    <p style={styles.h2hLoading}>Todavía no os habéis enfrentado.</p>
+                    <p style={styles.h2hLoading}>{t('rank_not_faced')}</p>
                   ) : (
                     <>
                       <div style={styles.h2hWDL}>
-                        <span style={styles.h2hWDLItem}><strong style={{color:'#22c55e'}}>{h2hData[p.id].wins}</strong> V</span>
+                        <span style={styles.h2hWDLItem}><strong style={{color:'#22c55e'}}>{h2hData[p.id].wins}</strong> {t('home_wl_win_abbr')}</span>
                         <span style={styles.wDot}>·</span>
-                        <span style={styles.h2hWDLItem}><strong style={{color:'#ff4444'}}>{h2hData[p.id].losses}</strong> D</span>
+                        <span style={styles.h2hWDLItem}><strong style={{color:'#ff4444'}}>{h2hData[p.id].losses}</strong> {t('home_wl_loss_abbr')}</span>
                         <span style={styles.wDot}>·</span>
-                        <span style={styles.h2hWDLItem}>{h2hData[p.id].matches_played} jugados</span>
+                        <span style={styles.h2hWDLItem}>{h2hData[p.id].matches_played} {t('rank_played')}</span>
                       </div>
                       <div style={styles.statsGrid}>
                         <div style={styles.statItem}>
                           <span style={styles.statVal}>{h2hData[p.id].goals_scored}</span>
-                          <span style={styles.statLabel}>goles marcados</span>
+                          <span style={styles.statLabel}>{t('stat_goals_scored')}</span>
                         </div>
                         <div style={styles.statItem}>
                           <span style={styles.statVal}>{h2hData[p.id].goals_conceded}</span>
-                          <span style={styles.statLabel}>goles recibidos</span>
+                          <span style={styles.statLabel}>{t('stat_goals_conceded')}</span>
                         </div>
                         <div style={styles.statItem}>
                           <span style={styles.statVal}>{avg(h2hData[p.id].goals_scored, h2hData[p.id].matches_played)}</span>
-                          <span style={styles.statLabel}>marcados/partido</span>
+                          <span style={styles.statLabel}>{t('stat_scored_per')}</span>
                         </div>
                         <div style={styles.statItem}>
                           <span style={styles.statVal}>{avg(h2hData[p.id].goals_conceded, h2hData[p.id].matches_played)}</span>
-                          <span style={styles.statLabel}>recibidos/partido</span>
+                          <span style={styles.statLabel}>{t('stat_conceded_per')}</span>
                         </div>
                         <div style={styles.statItem}>
                           <span style={{...styles.statVal, color:'#F5A623'}}>{h2hData[p.id].yellow_cards}</span>
-                          <span style={styles.statLabel}>amarillas</span>
+                          <span style={styles.statLabel}>{t('stat_yellows')}</span>
                         </div>
                         <div style={styles.statItem}>
                           <span style={{...styles.statVal, color:'#FF5577'}}>{h2hData[p.id].red_cards}</span>
-                          <span style={styles.statLabel}>rojas</span>
+                          <span style={styles.statLabel}>{t('stat_reds')}</span>
                         </div>
                       </div>
                     </>
@@ -265,7 +267,7 @@ export default function Ranking() {
 
               <div style={styles.expandHint}>
                 <span style={{ color:'rgba(255,255,255,0.15)', fontSize:'0.7rem' }}>
-                  {isExpanded ? '▲ menos' : '▼ estadísticas'}
+                  {isExpanded ? '▲ ' + t('rank_less') : '▼ ' + t('rank_stats')}
                 </span>
               </div>
             </div>
