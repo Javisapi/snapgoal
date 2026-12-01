@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import { useTranslation } from '../contexts/LanguageContext'
 
 async function getPlayer() {
   const { data: { session } } = await supabase.auth.getSession()
@@ -27,6 +28,7 @@ function formatWager(wager) {
 
 export default function Duels() {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const [player, setPlayer] = useState(null)
   const [duels, setDuels] = useState([])
   const [loading, setLoading] = useState(true)
@@ -176,7 +178,7 @@ export default function Duels() {
   async function cancelDuel(duel) {
     setBusyId(duel.id)
     const { data: result } = await supabase.rpc('cancel_duel_challenge', { p_challenge_id: duel.id, p_player_id: player.id })
-    if (!result?.success) setError('No se pudo cancelar el reto.')
+    if (!result?.success) setError(t('duels_cancel_error'))
     await loadDuels(player.id)
     setBusyId(null)
   }
@@ -190,7 +192,7 @@ export default function Duels() {
 
   if (loading || !player) return (
     <div style={styles.container}>
-      <p style={{ color: 'rgba(255,255,255,0.3)', textAlign: 'center', fontSize: '0.9rem' }}>Cargando...</p>
+      <p style={{ color: 'rgba(255,255,255,0.3)', textAlign: 'center', fontSize: '0.9rem' }}>{t('common_loading')}</p>
     </div>
   )
 
@@ -202,11 +204,11 @@ export default function Duels() {
   return (
     <div style={styles.container}>
       <div style={styles.header}>
-        <button style={styles.backBtn} onClick={() => navigate('/')}>← volver</button>
-        <h1 style={styles.title}>Mis Retos</h1>
+        <button style={styles.backBtn} onClick={() => navigate('/')}>{t('common_back')}</button>
+        <h1 style={styles.title}>{t('duels_title')}</h1>
         <div style={styles.tabs}>
-          <button style={{...styles.tab, ...(tab==='pending' ? styles.tabActive : {})}} onClick={() => setTab('pending')}>Pendientes</button>
-          <button style={{...styles.tab, ...(tab==='history' ? styles.tabActive : {})}} onClick={() => setTab('history')}>Historial</button>
+          <button style={{...styles.tab, ...(tab==='pending' ? styles.tabActive : {})}} onClick={() => setTab('pending')}>{t('duels_tab_pending')}</button>
+          <button style={{...styles.tab, ...(tab==='history' ? styles.tabActive : {})}} onClick={() => setTab('history')}>{t('duels_tab_history')}</button>
         </div>
       </div>
 
@@ -217,16 +219,16 @@ export default function Duels() {
           <>
             {sent.length > 0 && (
               <>
-                <p style={styles.sectionTitle}>ENVIADOS</p>
+                <p style={styles.sectionTitle}>{t('duels_sent')}</p>
                 {sent.map(d => (
                   <div key={d.id} style={styles.duelCard}>
                     <div style={styles.duelRow}>
                       <span style={styles.duelName}>{d.other_username}</span>
-                      <span style={styles.duelWager}>Apuesta: {formatWager(d.wager)}</span>
+                      <span style={styles.duelWager}>{t('duels_wager')} {formatWager(d.wager)}</span>
                     </div>
-                    <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.35)', margin: 0 }}>⏳ Esperando respuesta...</p>
+                    <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.35)', margin: 0 }}>{t('duels_waiting_response')}</p>
                     <button style={styles.cancelDuelBtn} disabled={busyId === d.id} onClick={() => cancelDuel(d)}>
-                      Cancelar reto
+                      {t('duels_cancel_duel')}
                     </button>
                   </div>
                 ))}
@@ -235,23 +237,23 @@ export default function Duels() {
 
             {received.length > 0 && (
               <>
-                <p style={styles.sectionTitle}>RECIBIDOS</p>
+                <p style={styles.sectionTitle}>{t('duels_received')}</p>
                 {received.map(d => (
                   <div key={d.id} style={styles.duelCard}>
                     <div style={styles.duelRow}>
                       <span style={styles.duelName}>{d.other_username}</span>
-                      <span style={styles.duelWager}>Apuesta: {formatWager(d.wager)}</span>
+                      <span style={styles.duelWager}>{t('duels_wager')} {formatWager(d.wager)}</span>
                     </div>
                     <div style={styles.duelActions}>
                       <button style={styles.acceptBtn} disabled={busyId === d.id} onClick={() => respond(d, true)}>
-                        {busyId === d.id ? '...' : 'Aceptar'}
+                        {busyId === d.id ? '...' : t('duels_accept')}
                       </button>
                       <button style={styles.rejectBtn} disabled={busyId === d.id} onClick={() => respond(d, false)}>
-                        Rechazar
+                        {t('duels_reject')}
                       </button>
                     </div>
                     <button style={styles.cancelDuelBtn} disabled={busyId === d.id} onClick={() => cancelDuel(d)}>
-                      Cancelar reto
+                      {t('duels_cancel_duel')}
                     </button>
                   </div>
                 ))}
@@ -260,7 +262,7 @@ export default function Duels() {
 
             {readyToPlay.length > 0 && (
               <>
-                <p style={styles.sectionTitle}>LISTOS PARA JUGAR</p>
+                <p style={styles.sectionTitle}>{t('duels_ready')}</p>
                 {readyToPlay.map(d => {
                   const windowExpired = d.ready_started_at && (Date.now() - new Date(d.ready_started_at).getTime()) > 30000
                   const iAmReady = !windowExpired && (d.ready_players || []).includes(player.id)
@@ -272,31 +274,31 @@ export default function Duels() {
                     <div key={d.id} style={styles.duelCard}>
                       <div style={styles.duelRow}>
                         <span style={styles.duelName}>{d.other_username}</span>
-                        <span style={styles.duelWager}>Apuesta: {formatWager(d.final_wager || d.wager)}</span>
+                        <span style={styles.duelWager}>{t('duels_wager')} {formatWager(d.final_wager || d.wager)}</span>
                       </div>
                       {d.match_id ? (
                         <button style={styles.acceptBtn} onClick={() => navigate('/announce/' + d.match_id)}>
-                          ▶Entrar al partido
+                          {t('duels_enter_match')}
                         </button>
                       ) : (
                         <>
                           {opponentReady && !iAmReady && (
-                            <p style={{ fontSize: '0.78rem', color: '#25E0A3', margin: 0 }}>{d.other_username} ya está listo. ¡Pulsa Jugar antes de que pase el turno! ({secondsLeft}s)</p>
+                            <p style={{ fontSize: '0.78rem', color: '#25E0A3', margin: 0 }}>{d.other_username} {t('duels_opp_ready_suffix')} ({secondsLeft}s)</p>
                           )}
                           {iAmReady && !opponentReady && (
-                            <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.4)', margin: 0 }}>⏳ Esperando a que {d.other_username} confirme... ({secondsLeft}s)</p>
+                            <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.4)', margin: 0 }}>{t('duels_waiting_confirm_pre')} {d.other_username} {t('duels_waiting_confirm_post')} ({secondsLeft}s)</p>
                           )}
                           <button
                             style={{ ...styles.acceptBtn, opacity: iAmReady ? 0.5 : 1 }}
                             disabled={busyId === d.id || iAmReady}
                             onClick={() => markReady(d)}
                           >
-                            {busyId === d.id ? '...' : iAmReady ? 'Esperando...' : '▶Jugar'}
+                            {busyId === d.id ? '...' : iAmReady ? t('duels_waiting_short') : t('duels_play')}
                           </button>
                         </>
                       )}
                       <button style={styles.cancelDuelBtn} disabled={busyId === d.id} onClick={() => cancelDuel(d)}>
-                        Cancelar reto
+                        {t('duels_cancel_duel')}
                       </button>
                     </div>
                   )
@@ -306,7 +308,7 @@ export default function Duels() {
 
             {received.length === 0 && readyToPlay.length === 0 && (
               <p style={{ color: 'rgba(255,255,255,0.3)', textAlign: 'center', fontSize: '0.85rem', marginTop: '2rem' }}>
-                No tienes retos pendientes.
+                {t('duels_no_pending')}
               </p>
             )}
           </>
@@ -332,20 +334,20 @@ export default function Duels() {
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
                       <span style={styles.duelName}>
-                        {d.role === 'sent' ? `Tú → ${d.other_username}` : `${d.other_username} → Tú`}
+                        {d.role === 'sent' ? `${t('home_you')} → ${d.other_username}` : `${d.other_username} → ${t('home_you')}`}
                       </span>
                       <span style={styles.historyWager}>{formatWager(d.final_wager || d.wager)}</span>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.4rem' }}>
-                      <span style={{ ...styles.statusBadge, color: statusColor }}>{STATUS_LABELS[d.status] || d.status}</span>
+                      <span style={{ ...styles.statusBadge, color: statusColor }}>{t('duel_status_' + d.status)}</span>
                       {isCompleted && (
                         <span style={{ fontSize: '0.78rem', fontWeight: '800', color: iWon ? '#22c55e' : '#ff4444' }}>
-                          {iWon ? '▲ Ganado' : '▼ Perdido'}
+                          {iWon ? '▲ ' + t('duels_won') : '▼ ' + t('duels_lost')}
                         </span>
                       )}
                       {d.status === 'cancelled' && (
                         <button style={styles.dismissBtn} disabled={busyId === d.id} onClick={() => dismissDuel(d)}>
-                          Eliminar
+                          {t('duels_remove')}
                         </button>
                       )}
                     </div>
@@ -354,32 +356,32 @@ export default function Duels() {
               )
             }) : (
               <p style={{ color: 'rgba(255,255,255,0.3)', textAlign: 'center', fontSize: '0.85rem', marginTop: '2rem' }}>
-                No hay historial todavía.
+                {t('duels_no_history')}
               </p>
             )}
           </>
         )}
       </div>
 
-      <button style={styles.newDuelBtn} onClick={() => navigate('/duel/new')}>Retar a alguien</button>
+      <button style={styles.newDuelBtn} onClick={() => navigate('/duel/new')}>{t('duels_new')}</button>
 
       {confirmModal && (
         <div style={styles.modalOverlay}>
           <div style={styles.modalCard}>
-            <p style={styles.modalTitle}>El stock ha cambiado</p>
+            <p style={styles.modalTitle}>{t('duels_stock_changed')}</p>
             <p style={styles.modalDesc}>
-              Algunas skills ya no están disponibles en la cantidad original. La apuesta se ajustará a:
+              {t('duels_stock_desc')}
             </p>
             <div style={styles.modalWagerList}>
               {Object.entries(confirmModal.maxWager).filter(([, v]) => v > 0).map(([k, v]) => (
-                <span key={k} style={styles.modalWagerItem}>{ITEM_ICONS[k]} {v} {ITEM_LABELS[k]}</span>
+                <span key={k} style={styles.modalWagerItem}>{v} {ITEM_LABELS[k]}</span>
               ))}
             </div>
             <div style={styles.modalBtns}>
               <button style={styles.modalConfirmBtn} onClick={() => respond(confirmModal.duel, true, confirmModal.maxWager)}>
-                Confirmar y jugar
+                {t('duels_confirm_play')}
               </button>
-              <button style={styles.modalCancelBtn} onClick={() => setConfirmModal(null)}>Cancelar</button>
+              <button style={styles.modalCancelBtn} onClick={() => setConfirmModal(null)}>{t('home_cancel')}</button>
             </div>
           </div>
         </div>
