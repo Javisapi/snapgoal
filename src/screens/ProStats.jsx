@@ -73,10 +73,10 @@ export default function ProStats() {
               <tr>
                 <th style={styles.thPos}>#</th>
                 <th style={styles.thName}>Jugador</th>
-                <th style={styles.th}>⚽ Directo</th>
-                <th style={styles.th}>🧤 Falta</th>
-                <th style={styles.th}>🥅 Penalty</th>
-                <th style={styles.th}>🚩 Córner</th>
+                <th style={{...styles.th, color:'#25E0A3'}}>Directo</th>
+                <th style={{...styles.th, color:'#4EA8FF'}}>Falta</th>
+                <th style={{...styles.th, color:'#FF5577'}}>Penalty</th>
+                <th style={{...styles.th, color:'#F5A623'}}>Córner</th>
               </tr>
             </thead>
             <tbody>

@@ -54,7 +54,7 @@ export default function ProtectAccount({ player, onDone, onDismiss, inline = fal
 
   if (sent) return (
     <div style={styles.wrap(inline)}>
-      <p style={styles.title}>✅ ¡Listo! Revisa tu email</p>
+      <p style={styles.title}>¡Listo! Revisa tu email</p>
       <p style={styles.sub}>Te hemos enviado un enlace de verificación a <strong>{email}</strong>. Haz clic en él para activar la protección de tu cuenta.</p>
     </div>
   )
@@ -62,7 +62,7 @@ export default function ProtectAccount({ player, onDone, onDismiss, inline = fal
   return (
     <div style={styles.wrap(inline)}>
       <div style={styles.header}>
-        <span style={styles.icon}>🏆</span>
+        <span style={styles.icon}></span>
         <div>
           <p style={styles.title}>
             ¡Llevas {player?.matches_played} partidos! No pierdas tu progreso

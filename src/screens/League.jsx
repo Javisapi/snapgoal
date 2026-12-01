@@ -22,12 +22,12 @@ const CSS = `
 `
 
 const CHAT_MESSAGES = [
-  '⚽ ¡Vaya golazo!',
-  '💥 BOOOM',
-  '😂 ahahahahah',
-  '🚩 ¡Exijo VAR!',
-  '🤨 El árbitro está comprado',
-  '🤝 Buen partido',
+  '¡Vaya golazo!',
+  'BOOOM',
+  'ahahahahah',
+  '¡Exijo VAR!',
+  'El árbitro está comprado',
+  'Buen partido',
 ]
 
 export default function League() {
@@ -259,7 +259,7 @@ export default function League() {
                     <span style={styles.memberWDL}>Desde {new Date(m.joined_at).toLocaleDateString('es-ES')}</span>
                   </div>
                   {!isMe && (
-                    <button style={styles.duelBtn} onClick={() => navigate('/duel/new/' + leagueId, { state: { preselectedOpponentId: m.players.id, preselectedOpponentName: m.players.username } })}>⚔️ Retar</button>
+                    <button style={styles.duelBtn} onClick={() => navigate('/duel/new/' + leagueId, { state: { preselectedOpponentId: m.players.id, preselectedOpponentName: m.players.username } })}>Retar</button>
                   )}
                   {canKick && (
                     <button style={styles.kickBtn} onClick={() => setShowKick(m)}>Expulsar</button>
@@ -288,13 +288,13 @@ export default function League() {
             style={styles.btnPlay}
             onClick={() => navigate('/queue?league=' + leagueId)}
           >
-            ⚡ Buscar rival en la liga
+            Buscar rival en la liga
           </button>
           <button
             style={styles.btnAlert}
             onClick={handleNotifyPlayers}
           >
-            {notifySent ? "✅ Notificación enviada" : "🔔 Notificación: Convoca a tus rivales"}
+            {notifySent ? "Notificación enviada" : "Notificación: Convoca a tus rivales"}
           </button>
         </div>
       )}

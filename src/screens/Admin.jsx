@@ -171,7 +171,7 @@ function AdminDashboard() {
       </div>
 
       {/* SECCIÓN: JUGADORES */}
-      <p style={styles.sectionTitle}>👥 Jugadores</p>
+      <p style={styles.sectionTitle}>Jugadores</p>
       <div style={styles.grid4}>
         <KPI label="Total jugadores" value={totals.total_players} sub={`+${todayPlayers} hoy`} color="#25E0A3" big />
         <KPI label="Cuentas verificadas" value={totals.total_verified} sub={`${pctVerified}% del total`} color="#00c850" big />
@@ -205,7 +205,7 @@ function AdminDashboard() {
       </div>
 
       {/* SECCIÓN: PARTIDOS */}
-      <p style={styles.sectionTitle}>⚽ Partidos</p>
+      <p style={styles.sectionTitle}>Partidos</p>
       <div style={styles.grid4}>
         <KPI label="Total partidos jugados" value={totals.total_matches} sub={`+${todayMatches} hoy`} color="#60a5fa" big />
         <KPI label="Total goles" value={totals.total_goals} sub={`+${todayGoals} hoy`} color="#fb923c" big />
@@ -246,7 +246,7 @@ function AdminDashboard() {
       </div>
 
       {/* TOP JUGADORES */}
-      <p style={styles.sectionTitle}>🏆 Top 10 jugadores</p>
+      <p style={styles.sectionTitle}>Top 10 jugadores</p>
       <div style={styles.chartCard}>
         <table style={styles.table}>
           <thead>
@@ -269,7 +269,7 @@ function AdminDashboard() {
                 <td style={{ ...styles.td, color:'#60a5fa' }}>{p.matches_won}</td>
                 <td style={{ ...styles.td, color:'#25E0A3' }}>{p.total_points}</td>
                 <td style={{ ...styles.td, color:'#a78bfa' }}>{p.xp_rating}</td>
-                <td style={styles.td}>{p.email_verified ? '✅' : '—'}</td>
+                <td style={styles.td}>{p.email_verified ? '' : '—'}</td>
               </tr>
             ))}
           </tbody>

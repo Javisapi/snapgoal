@@ -8,16 +8,16 @@ const CSS = `
 const SKILLS = [
   {
     id: 'hand_of_god',
-    name: '🙏 Mano de Dios',
+    name: 'Mano de Dios',
     description: 'La super skill. Modifica tu centésima de parada en ±1 centésima.',
     howto: [
       'Se activa automáticamente si paras en :96, :97, :98, :99 o :01 y tienes stock.',
       'Tienes 5 segundos para decidir si usarla o no.',
-      ':99 → :00 = GOL DIRECTO 🔥',
-      ':01 → :00 = GOL DIRECTO 🔥',
-      ':98 → :99 = Penalty 🥅',
-      ':97 → :98 = Falta 🧤',
-      ':96 → :97 = Córner 🚩',
+      ':99 → :00 = GOL DIRECTO ',
+      ':01 → :00 = GOL DIRECTO ',
+      ':98 → :99 = Penalty ',
+      ':97 → :98 = Falta ',
+      ':96 → :97 = Córner ',
       'El rival ve una animación especial cuando la usas.',
       'Solo se consigue completando las 6 misiones del día en el Vestuario (incluida la secreta).',
     ]
@@ -56,7 +56,7 @@ const HOW_TO_GET = [
   'Protege tu cuenta con email y recibe 5 Iron Fists y 5 Snipers de bienvenida.',
   'Completa las misiones diarias del Vestuario para ganar Iron Fists y Snipers.',
   'La racha diaria premia con skills cada 5 días consecutivos jugados.',
-  'Completa las 6 misiones del día (incluida la secreta) para ganar 1 Mano de Dios 🙏.',
+  'Completa las 6 misiones del día (incluida la secreta) para ganar 1 Mano de Dios .',
   'No hay límite de acumulación — puedes tener tantos como quieras.',
 ]
 
