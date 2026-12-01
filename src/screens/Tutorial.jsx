@@ -75,7 +75,7 @@ function SlideCronometro() {
         </div>
         {gol && (
           <div style={{animation:'goalPop 0.5s cubic-bezier(0.175,0.885,0.32,1.275) forwards',opacity:0}}>
-            <span style={{fontSize:'3rem',fontWeight:'900',color:'#25E0A3',letterSpacing:'-1px'}}>⚽ GOL DIRECTO</span>
+            <span style={{fontSize:'3rem',fontWeight:'900',color:'#25E0A3',letterSpacing:'-1px'}}>GOL DIRECTO</span>
           </div>
         )}
       </div>
@@ -330,7 +330,7 @@ function SlideCorner() {
       </div>
       {gol
         ? <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'0.25rem',animation:'goalPop 0.5s ease forwards',opacity:0}}>
-            <span style={{fontSize:'2rem',fontWeight:'900',color:'#25E0A3'}}>⚽ ¡GOL de córner!</span>
+            <span style={{fontSize:'2rem',fontWeight:'900',color:'#25E0A3'}}>¡GOL de córner!</span>
             <p style={{fontSize:'0.8rem',color:'rgba(255,255,255,0.5)',margin:0}}>:30 es múltiplo de 10 ✓</p>
           </div>
         : <p style={{fontSize:'0.8rem',color:'rgba(255,255,255,0.3)'}}>Múltiplos de 10 entre 20-80: :20 · :30 · :40 · :50 · :60 · :70 · :80</p>
@@ -447,12 +447,12 @@ function SlideSkills() {
 function SlideVestuario() {
   const [visible, setVisible] = useState(0)
   const missions = [
-    { icon:'⚡', name:'Sniper de Élite',        reward:'2🎯+2🧤', progress:4,  target:10 },
-    { icon:'💥', name:'Beast Mode',             reward:'2🎯+2🧤', progress:12, target:20 },
-    { icon:'🎮', name:'Maratoniano',             reward:'2🎯+2🧤', progress:3,  target:10 },
-    { icon:'🏆', name:'Hat-Trick de Victorias', reward:'1🎯+1🧤', progress:2,  target:3  },
-    { icon:'🛡️', name:'Muralla Infranqueable',  reward:'1🎯+1🧤', progress:0,  target:1  },
-    { icon:'🔒', name:'Misión Secreta',          reward:'2🎯+2🧤', progress:0,  target:1, locked:true },
+    { icon:'⚡', name:'Sniper de Élite',        reward:'2+2', progress:4,  target:10 },
+    { icon:'💥', name:'Beast Mode',             reward:'2+2', progress:12, target:20 },
+    { icon:'🎮', name:'Maratoniano',             reward:'2+2', progress:3,  target:10 },
+    { icon:'🏆', name:'Hat-Trick de Victorias', reward:'1+1', progress:2,  target:3  },
+    { icon:'🛡️', name:'Muralla Infranqueable',  reward:'1+1', progress:0,  target:1  },
+    { icon:'🔒', name:'Misión Secreta',          reward:'2+2', progress:0,  target:1, locked:true },
   ]
   useEffect(() => {
     let i = 0
@@ -630,7 +630,7 @@ export default function Tutorial() {
       <div style={styles.footer}>
         <p style={styles.counter}>{idx + 1} / {SLIDE_COMPONENTS.length}</p>
         <button style={styles.btnNext} onClick={next}>
-          {isLast ? '¡Empieza a jugar! ⚽' : 'Entendido →'}
+          {isLast ? '¡Empieza a jugar! ' : 'Entendido →'}
         </button>
       </div>
     </div>

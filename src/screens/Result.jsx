@@ -397,7 +397,7 @@ export default function Result() {
     const items = Object.entries(duelReward).filter(([,v]) => v > 0)
     return (
       <div style={{ height:'100%', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'space-between', background:'#04120C', padding:'3rem 2rem 4rem', animation:'missionBannerIn 0.4s ease forwards' }}>
-        <p style={{ fontSize:'0.65rem', color:'rgba(255,255,255,0.25)', letterSpacing:'3px', textTransform:'uppercase', margin:0 }}>⚔️ RETO GANADO</p>
+        <p style={{ fontSize:'0.65rem', color:'rgba(255,255,255,0.25)', letterSpacing:'3px', textTransform:'uppercase', margin:0 }}>RETO GANADO</p>
 
         <div style={{ display:'flex', flexDirection:'column', alignItems:'center', gap:'2rem' }}>
           <span style={{ fontSize:'5rem', lineHeight:1 }}>🏆</span>
@@ -634,18 +634,18 @@ export default function Result() {
         )}
         {rematchStatus === 'rejected' && !match?.is_bot_match && (
           <div style={styles.rematchBox}>
-            <p style={styles.rematchTitle}>❌ Revancha rechazada</p>
+            <p style={styles.rematchTitle}>Revancha rechazada</p>
           </div>
         )}
         {!rematchStatus && !match?.is_bot_match && (
-          <button style={styles.btnRematch} onClick={sendRematch}>⚔️ Revancha</button>
+          <button style={styles.btnRematch} onClick={sendRematch}>Revancha</button>
         )}
         {iWon && replayGoalCents && replayResult && replayResult !== 'NORMAL' && (() => {
           const goalTypeMap = { 'GOL_DIRECTO':'Gol directo', 'FALTA':'Gol de falta', 'PENALTY':'Gol de penalty', 'CORNER':'Gol de córner', 'GOL_PROPIO':'Gol en propia' }
           const goalType = goalTypeMap[replayResult] || 'Gol'
           const secs = Math.floor(replayGoalCents / 100)
           const cents = replayGoalCents % 100
-          const text = `⚽ ${player?.username} ganó en SnapGoal — ${goalType} en ${String(secs).padStart(2,'0')}:${String(cents).padStart(2,'0')} (${myScore}-${oppScore}). ¡Juega conmigo! ${window.location.origin}/result/${matchId}`
+          const text = `${player?.username} ganó en SnapGoal — ${goalType} en ${String(secs).padStart(2,'0')}:${String(cents).padStart(2,'0')} (${myScore}-${oppScore}). ¡Juega conmigo! ${window.location.origin}/result/${matchId}`
           console.log('SHARE URL:', `${window.location.origin}/result/${matchId}`, 'matchId:', matchId)
           const url = `https://wa.me/?text=${encodeURIComponent(text)}`
           return (

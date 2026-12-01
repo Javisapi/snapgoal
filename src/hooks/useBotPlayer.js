@@ -103,7 +103,7 @@ export function useBotPlayer({ match, matchId, isBotMatch, myTurn }) {
         // Verificar que la barrera sigue sin estar puesta (el humano no la puso ya)
         const { data: check } = await supabase.from('matches').select('barrier_range').eq('id', matchId).single()
         if (check?.barrier_range) { processingRef.current = false; return }
-        const event = { emoji: '🧤', label: `🧤 Barrera: el tirador debe parar entre ${min} y ${max}` }
+        const event = { emoji: '🧤', label: `Barrera: el tirador debe parar entre ${min} y ${max}` }
         await supabase.from('matches').update({
           barrier_range: JSON.stringify({ min, max }),
           last_event: JSON.stringify(event),
@@ -120,7 +120,7 @@ export function useBotPlayer({ match, matchId, isBotMatch, myTurn }) {
       processingRef.current = true
       const choice = Math.random() < 0.5 ? 'par' : 'impar'
       setTimeout(async () => {
-        const event = { emoji: '🥅', label: `🥅 Cerverai eligió ${choice.toUpperCase()} — tira de nuevo` }
+        const event = { emoji: '🥅', label: `Cerverai eligió ${choice.toUpperCase()} — tira de nuevo` }
 
         // Verificar si el humano tiene Iron Fist disponible
         const humanId = match.player1_id === CERVERAI_ID ? match.player2_id : match.player1_id
@@ -202,13 +202,13 @@ async function botProcessPlay(total, matchId, match, processingRef) {
     const range = fresh.barrier_range ? JSON.parse(fresh.barrier_range) : null
     if (range) {
       const gol = last2 >= range.min && last2 <= range.max
-      event = { emoji: gol ? '⚽' : '🧤', label: gol ? `⚽ Gol de falta de Cerverai (${last2})` : `🧤 Falta fallada por Cerverai (${last2} fuera de ${range.min}-${range.max})` }
+      event = { emoji: gol ? '⚽' : '🧤', label: gol ? `Gol de falta de Cerverai (${last2})` : `Falta fallada por Cerverai (${last2} fuera de ${range.min}-${range.max})` }
       if (gol) { if (p1) sp1++; else sp2++ }
       botResultType = gol ? 'GOL_FALTA' : 'FALTA_FALLO'
     }
   } else if (pending === 'CORNER') {
     const gol = last2 % 10 === 0
-    event = { emoji: gol ? '⚽' : '🚩', label: gol ? `⚽ Gol de córner de Cerverai (${last2})` : `🚩 Córner fallado por Cerverai (${last2})` }
+    event = { emoji: gol ? '⚽' : '🚩', label: gol ? `Gol de córner de Cerverai (${last2})` : `Córner fallado por Cerverai (${last2})` }
     if (gol) { if (p1) sp1++; else sp2++ }
   } else if (pending === 'PENALTY') {
     const last1 = total % 10
@@ -216,15 +216,15 @@ async function botProcessPlay(total, matchId, match, processingRef) {
     const choice = fresh.penalty_choice
     const inRange = last2c >= 30 && last2c <= 70
     const gol = (choice === 'par' ? last1 % 2 === 0 : last1 % 2 !== 0) && inRange
-    event = { emoji: gol ? '⚽' : '🥅', label: gol ? `⚽ Gol de penalty de Cerverai (${choice}, ${last2c})` : `🥅 Penalty fallado por Cerverai (${choice}, ${last2c}${!inRange ? ' — fuera de 30-70' : ''})` }
+    event = { emoji: gol ? '⚽' : '🥅', label: gol ? `Gol de penalty de Cerverai (${choice}, ${last2c})` : `Penalty fallado por Cerverai (${choice}, ${last2c}${!inRange ? ' — fuera de 30-70' : ''})` }
     if (gol) { if (p1) sp1++; else sp2++ }
   } else {
     // Tirada normal
-    if (last2 === 0)  { event = { emoji: '⚽', label: '⚽ GOL de Cerverai' }; if (p1) sp1++; else sp2++ }
+    if (last2 === 0)  { event = { emoji: '⚽', label: 'GOL de Cerverai' }; if (p1) sp1++; else sp2++ }
     else if (last2 === 99) {
       // Penalty — Cerverai siempre elige impar
       const choice = 'impar'
-      const ev = { emoji: '🥅', label: `🥅 PENALTY de Cerverai — eligió ${choice.toUpperCase()}` }
+      const ev = { emoji: '🥅', label: `PENALTY de Cerverai — eligió ${choice.toUpperCase()}` }
       await supabase.from('matches').update({
         elapsed_centesimas: total,
         timer_running: false,
@@ -239,7 +239,7 @@ async function botProcessPlay(total, matchId, match, processingRef) {
     }
     else if (last2 === 98) {
       // Falta — el humano pone la barrera
-      event = { emoji: '🧤', label: '🧤 FALTA de Cerverai — tú eliges la barrera' }
+      event = { emoji: '🧤', label: 'FALTA de Cerverai — tú eliges la barrera' }
       await supabase.from('matches').update({
         elapsed_centesimas: total,
         timer_running: false,
@@ -254,7 +254,7 @@ async function botProcessPlay(total, matchId, match, processingRef) {
     }
     else if (last2 === 97) {
       // Corner
-      event = { emoji: '🚩', label: '🚩 CÓRNER de Cerverai — para en múltiplo de 10 para GOL' }
+      event = { emoji: '🚩', label: 'CÓRNER de Cerverai — para en múltiplo de 10 para GOL' }
       await supabase.from('plays').insert({
         match_id: matchId,
         player_id: CERVERAI_ID,
@@ -274,7 +274,7 @@ async function botProcessPlay(total, matchId, match, processingRef) {
       return
     }
     else if (last2 === 13) {
-      event = { emoji: '💥', label: `💥 GOL EN PROPIA de Cerverai` }
+      event = { emoji: '💥', label: `GOL EN PROPIA de Cerverai` }
       if (p1) sp2++; else sp1++
     }
     else {
