@@ -68,6 +68,7 @@ export default function Result() {
   const [showDuelBanner, setShowDuelBanner] = useState(false)
   const [currentMissionIdx, setCurrentMissionIdx] = useState(0)
   const [showReplay, setShowReplay] = useState(true)
+  const [isRematch, setIsRematch] = useState(false) // true if THIS match is already a rematch (cap: 1 rematch max)
 
   // Mostrar banner de reto en cuanto duelReward esté disponible y no haya misiones pendientes
   useEffect(() => {
@@ -123,6 +124,15 @@ export default function Result() {
     }
 
     setMatch(m)
+
+    // ¿Este partido ya es una revancha? (tope: 1 revancha = 2 partidos seguidos)
+    // El partido de revancha se guarda como new_match_id en rematch_requests.
+    const { data: rematchRow } = await supabase
+      .from('rematch_requests')
+      .select('id')
+      .eq('new_match_id', matchId)
+      .maybeSingle()
+    if (rematchRow) setIsRematch(true)
 
     // Cargar recompensa de reto si aplica — con polling por si finalize_match_stats no ha corrido aún
     const loadDuelReward = async (match, player) => {
@@ -618,27 +628,30 @@ export default function Result() {
       </div>
 
       <div style={{ ...styles.btnGroup, animation: 'slideUp 0.4s ease 0.6s both' }}>
-        {rematchStatus === 'received' && rematchRequest && !match?.is_bot_match && (
+        {rematchStatus === 'received' && rematchRequest && !match?.is_bot_match && !isRematch && (
           <div style={styles.rematchBox}>
-            <p style={styles.rematchTitle}>⚔️ {opponent.username} quiere la revancha</p>
+            <p style={styles.rematchTitle}>{opponent.username} quiere la revancha</p>
             <div style={styles.rematchBtns}>
               <button style={styles.btnRematchAccept} onClick={acceptRematch}>Aceptar</button>
               <button style={styles.btnRematchReject} onClick={rejectRematch}>Rechazar</button>
             </div>
           </div>
         )}
-        {rematchStatus === 'sent' && !match?.is_bot_match && (
+        {rematchStatus === 'sent' && !match?.is_bot_match && !isRematch && (
           <div style={styles.rematchBox}>
-            <p style={styles.rematchTitle}>⏳ Esperando respuesta...</p>
+            <p style={styles.rematchTitle}>Esperando respuesta...</p>
           </div>
         )}
-        {rematchStatus === 'rejected' && !match?.is_bot_match && (
+        {rematchStatus === 'rejected' && !match?.is_bot_match && !isRematch && (
           <div style={styles.rematchBox}>
             <p style={styles.rematchTitle}>Revancha rechazada</p>
           </div>
         )}
-        {!rematchStatus && !match?.is_bot_match && (
+        {!rematchStatus && !match?.is_bot_match && !isRematch && (
           <button style={styles.btnRematch} onClick={sendRematch}>Revancha</button>
+        )}
+        {isRematch && !match?.is_bot_match && (
+          <p style={styles.rematchCapNote}>Ya jugaste la revancha — busca un nuevo partido.</p>
         )}
         {iWon && replayGoalCents && replayResult && replayResult !== 'NORMAL' && (() => {
           const goalTypeMap = { 'GOL_DIRECTO':'Gol directo', 'FALTA':'Gol de falta', 'PENALTY':'Gol de penalty', 'CORNER':'Gol de córner', 'GOL_PROPIO':'Gol en propia' }
@@ -690,6 +703,7 @@ const styles = {
   btnShare: { display:'block', textAlign:'center', background:'rgba(37,211,102,0.1)', border:'1px solid rgba(37,211,102,0.3)', borderRadius:'12px', padding:'1rem', fontSize:'1rem', fontWeight:'800', color:'#25d366', cursor:'pointer', width:'100%', textDecoration:'none', boxSizing:'border-box' },
   rematchBox: { background:'rgba(255,255,255,0.04)', border:'1px solid rgba(255,255,255,0.08)', borderRadius:'14px', padding:'1rem', display:'flex', flexDirection:'column', gap:'0.75rem' },
   rematchTitle: { fontSize:'0.9rem', fontWeight:'700', color:'rgba(255,255,255,0.7)', textAlign:'center', margin:0 },
+  rematchCapNote: { fontSize:'0.8rem', fontWeight:'600', color:'rgba(255,255,255,0.3)', textAlign:'center', margin:0, padding:'0.4rem' },
   rematchBtns: { display:'flex', gap:'0.75rem' },
   btnRematchAccept: { flex:1, background:'#25E0A3', color:'#04120C', border:'none', borderRadius:'10px', padding:'0.85rem', fontSize:'0.95rem', fontWeight:'800', cursor:'pointer' },
   btnRematchReject: { flex:1, background:'transparent', color:'rgba(255,255,255,0.3)', border:'1px solid rgba(255,255,255,0.1)', borderRadius:'10px', padding:'0.85rem', fontSize:'0.9rem', cursor:'pointer' },
