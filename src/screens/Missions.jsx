@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import Icon, { EMOJI_TO_ICON } from '../components/Icon'
+import { useTranslation } from '../contexts/LanguageContext'
 
 async function getPlayer() {
   const { data: { session } } = await supabase.auth.getSession()
@@ -42,6 +43,7 @@ const CSS = `
 
 export default function Missions() {
   const navigate = useNavigate()
+  const { t } = useTranslation()
   const [player, setPlayer] = useState(null)
   const [streak, setStreak] = useState(null)
   const [missions, setMissions] = useState([])
@@ -111,7 +113,7 @@ export default function Missions() {
 
   if (loading) return (
     <div style={styles.container}>
-      <p style={{ color: 'rgba(255,255,255,0.3)', textAlign: 'center' }}>Cargando...</p>
+      <p style={{ color: 'rgba(255,255,255,0.3)', textAlign: 'center' }}>{t('missions_loading')}</p>
     </div>
   )
 
@@ -119,18 +121,18 @@ export default function Missions() {
     <div style={styles.container}>
       <div style={styles.header}>
         <button style={styles.backBtn} onClick={() => navigate('/')}>←</button>
-        <h1 style={styles.title}>Vestuario</h1>
+        <h1 style={styles.title}>{t('missions_title')}</h1>
         <div style={{ width: '36px' }} />
       </div>
 
       {/* Contador total */}
       {player?.missions_completed > 0 && (
         <div style={styles.totalBadge}>
-          <span style={styles.totalBadgeText}>{player.missions_completed} misiones completadas en total</span>
+          <span style={styles.totalBadgeText}>{player.missions_completed} {t('missions_total')}</span>
         </div>
       )}
       <div style={styles.skillsCard}>
-        <p style={styles.skillsTitle}>TUS SKILLS</p>
+        <p style={styles.skillsTitle}>{t('missions_your_skills')}</p>
         <div style={styles.skillsRow}>
           <div style={styles.skillItem}>
             <Icon name="target" size={30} color="#25E0A3" />
@@ -156,18 +158,18 @@ export default function Missions() {
       <div style={styles.streakCard}>
         <div style={styles.streakTop}>
           <div>
-            <p style={styles.streakLabel}>RACHA ACTUAL</p>
+            <p style={styles.streakLabel}>{t('missions_streak_current')}</p>
             <div style={styles.streakRow}>
               <span style={styles.streakNumber}>{currentStreak}</span>
               <Icon name="flame" size={30} color="#F5A623" />
             </div>
-            <p style={styles.streakSub}>Mejor racha: {streak?.longest_streak || 0} días</p>
+            <p style={styles.streakSub}>{t('missions_best_streak')} {streak?.longest_streak || 0} {t('missions_days')}</p>
           </div>
           <div style={styles.streakRight}>
-            <p style={styles.streakMilestoneLabel}>PRÓXIMO PREMIO</p>
-            <p style={styles.streakMilestoneVal}>{nextMilestone} días</p>
+            <p style={styles.streakMilestoneLabel}>{t('missions_next_prize')}</p>
+            <p style={styles.streakMilestoneVal}>{nextMilestone} {t('missions_days')}</p>
             <p style={styles.streakMilestoneReward}>{milestoneReward}</p>
-            <p style={styles.streakMilestoneDays}>Faltan {daysToMilestone} día{daysToMilestone !== 1 ? 's' : ''}</p>
+            <p style={styles.streakMilestoneDays}>{t('missions_in')} {daysToMilestone} {daysToMilestone !== 1 ? t('missions_days') : t('missions_day')}</p>
           </div>
         </div>
 
@@ -191,18 +193,18 @@ export default function Missions() {
 
         <p style={styles.streakHint}>
           {currentStreak > 0
-            ? `Juega hoy para mantener la racha`
-            : 'Juega un partido hoy para empezar tu racha'}
+            ? t('missions_keep_streak')
+            : t('missions_start_streak')}
         </p>
       </div>
 
       {/* Misiones del día */}
       <div style={styles.sectionHeader}>
-        <p style={styles.sectionTitle}>MISIONES DE HOY</p>
-        <p style={styles.sectionCompleted}>{completedToday}/{missions.length} completadas</p>
+        <p style={styles.sectionTitle}>{t('missions_today')}</p>
+        <p style={styles.sectionCompleted}>{completedToday}/{missions.length} {t('missions_completed_count')}</p>
       </div>
-      <p style={styles.sectionReset}>Todas las misiones se reinician a medianoche CE(S)T</p>
-      <p style={styles.missionsNote}>Solo cuentan partidos completados — los abandonos no suman.</p>
+      <p style={styles.sectionReset}>{t('missions_reset_note')}</p>
+      <p style={styles.missionsNote}>{t('missions_only_completed')}</p>
 
       <div style={styles.missionsList}>
         {normalMissions.map(m => {
@@ -219,8 +221,8 @@ export default function Missions() {
               <div style={styles.missionTop}>
                 <Icon name={EMOJI_TO_ICON[meta.icon] || 'star'} size={26} color="#25E0A3" />
                 <div style={styles.missionInfo}>
-                  <p style={styles.missionName}>{meta.name}</p>
-                  <p style={styles.missionDesc}>{meta.desc}</p>
+                  <p style={styles.missionName}>{t(`mission_${m.mission_type}_name`)}</p>
+                  <p style={styles.missionDesc}>{t(`mission_${m.mission_type}_desc`)}</p>
                   <p style={styles.missionReward}>{meta.reward}</p>
                 </div>
                 {m.completed
@@ -254,8 +256,8 @@ export default function Missions() {
               <div style={styles.missionTop}>
                 <Icon name={isCompleted ? 'bolt' : isRevealed ? (EMOJI_TO_ICON[SECRET_REVEALED.icon] || 'star') : 'lock'} size={26} color="#25E0A3" />
                 <div style={styles.missionInfo}>
-                  <p style={styles.missionName}>{isCompleted ? SECRET_REVEALED.name : isRevealed ? SECRET_REVEALED.name : '??? Misión Secreta'}</p>
-                  <p style={styles.missionDesc}>{isRevealed ? SECRET_REVEALED.desc : 'Completa 2 misiones para desbloquear'}</p>
+                  <p style={styles.missionName}>{(isCompleted || isRevealed) ? t(`missions_secret_${getTodaySecretType()}_name`) : t('missions_secret_locked_name')}</p>
+                  <p style={styles.missionDesc}>{isRevealed ? t(`missions_secret_${getTodaySecretType()}_desc`) : t('missions_secret_locked_desc')}</p>
                   <p style={styles.missionReward}>{MISSION_META['secret'].reward}</p>
                 </div>
                 {isCompleted
@@ -283,7 +285,7 @@ export default function Missions() {
         <Icon name="hand" size={30} color="#7dd3fc" />
         <div>
           <p style={{margin:'0 0 2px',fontSize:'0.88rem',fontWeight:'800',color:'#7dd3fc'}}>Mano de Dios</p>
-          <p style={{margin:0,fontSize:'0.75rem',color:'rgba(200,230,255,0.5)',lineHeight:1.4}}>Completa las 6 misiones del día (incluida la secreta) para conseguirla</p>
+          <p style={{margin:0,fontSize:'0.75rem',color:'rgba(200,230,255,0.5)',lineHeight:1.4}}>{t('missions_hog_desc')}</p>
         </div>
       </div>
 
@@ -292,19 +294,19 @@ export default function Missions() {
           <div style={styles.missionTop}>
             <Icon name="lock" size={26} color="#25E0A3" />
             <div style={styles.missionInfo}>
-              <p style={styles.missionName}>Catenaccio</p>
-              <p style={styles.missionDesc}>Protege tu cuenta con email y recibe 5 + 5 </p>
-              <p style={styles.missionReward}>5 + 5 — recompensa única</p>
+              <p style={styles.missionName}>{t('missions_catenaccio')}</p>
+              <p style={styles.missionDesc}>{t('missions_catenaccio_desc')}</p>
+              <p style={styles.missionReward}>{t('missions_catenaccio_reward')}</p>
             </div>
           </div>
           <button style={styles.btnCatenaccio} onClick={() => navigate('/?protect=1')}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'center' }}><Icon name="lock" size={16} />Proteger mi cuenta</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'center' }}><Icon name="lock" size={16} />{t('home_protect_account')}</span>
           </button>
         </div>
       )}
 
       <button style={styles.btnPlay} onClick={() => navigate('/queue')}>
-        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'center' }}><Icon name="ball" size={18} color="#04120C" />Buscar partido</span>
+        <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', justifyContent: 'center' }}><Icon name="ball" size={18} color="#04120C" />{t('home_buscar')}</span>
       </button>
     </div>
   )
