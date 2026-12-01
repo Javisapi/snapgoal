@@ -8,6 +8,7 @@ import ProtectAccount, { useShouldShowProtect, ProtectedBadge } from '../compone
 import { useTrackPresence, usePresenceMap } from '../hooks/usePresence'
 import { useTranslation } from '../contexts/LanguageContext'
 import { PageTransition } from '../motion/motion.jsx'
+import Icon from '../components/Icon'
 
 async function deleteAccount(playerId) {
   await supabase.from('plays').delete().eq('player_id', playerId)
@@ -332,19 +333,19 @@ export default function Home() {
             <div style={styles.heroTop}>
               <div style={styles.brand}>
                 <span style={styles.brandMark}>
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><circle cx="12" cy="12" r="9" stroke="#04120C" strokeWidth="2" /><path d="M12 7l3.2 2.3-1.2 3.8h-4L8.8 9.3z" fill="#04120C" /></svg>
+                  <Icon name="ball" size={17} color="#04120C" strokeWidth={2} />
                 </span>
                 <span style={styles.brandName}>SnapGoal</span>
               </div>
               <button style={styles.ligasPill} onClick={() => navigate('/leagues')}>
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" stroke="#CFEFE2" strokeWidth="1.6" strokeLinejoin="round" /></svg>
+                <Icon name="shield" size={15} color="#CFEFE2" strokeWidth={1.8} />
                 {t('home_my_leagues')}
               </button>
             </div>
 
             <button style={styles.buscar} onClick={handlePlay}>
               <span style={styles.buscarIcon}>
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="11" cy="11" r="7" stroke="#04120C" strokeWidth="2.2" /><path d="M20 20l-3.2-3.2" stroke="#04120C" strokeWidth="2.2" strokeLinecap="round" /></svg>
+                <Icon name="search" size={22} color="#04120C" strokeWidth={2.4} />
               </span>
               <span style={styles.buscarTexts}>
                 <span style={styles.buscarTitle}>{t('home_buscar')}</span>
@@ -417,26 +418,26 @@ export default function Home() {
 
         <nav style={styles.tabbar}>
           <button style={styles.tab} onClick={() => setFeedFilter('hoy')}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="4" y="5" width="16" height="16" rx="3" stroke="#25E0A3" strokeWidth="1.8" /><path d="M4 9h16M8 3v4M16 3v4" stroke="#25E0A3" strokeWidth="1.8" strokeLinecap="round" /></svg>
+            <Icon name="calendar" size={22} color="#25E0A3" />
             <span style={{ ...styles.tabLbl, color: '#25E0A3' }}>{t('nav_today')}</span>
           </button>
           <button style={styles.tab} onClick={() => navigate('/duels')}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M14 4h4v4L8 18H4v-4z" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" strokeLinejoin="round" /><path d="M10 4H6v4l10 10h4v-4" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" strokeLinejoin="round" /></svg>
+            <Icon name="swords" size={22} color="rgba(255,255,255,0.55)" />
             <span style={styles.tabLbl}>{t('nav_compete')}</span>
             {pendingDuels > 0 && <span style={styles.tabBadge}>{pendingDuels}</span>}
           </button>
           <button style={styles.tabPlay} onClick={handlePlay}>
             <span style={styles.tabPlayDisc}>
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none"><circle cx="12" cy="12" r="9" stroke="#04120C" strokeWidth="2" /><circle cx="12" cy="12" r="3.4" fill="#04120C" /></svg>
+              <Icon name="ball" size={26} color="#04120C" strokeWidth={2} />
             </span>
             <span style={{ ...styles.tabLbl, color: '#25E0A3' }}>{t('nav_play')}</span>
           </button>
           <button style={styles.tab} onClick={() => navigate('/ranking')}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><rect x="4" y="13" width="4" height="7" rx="1.2" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" /><rect x="10" y="8" width="4" height="12" rx="1.2" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" /><rect x="16" y="4" width="4" height="16" rx="1.2" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" /></svg>
+            <Icon name="bars" size={22} color="rgba(255,255,255,0.55)" />
             <span style={styles.tabLbl}>{t('nav_ranking')}</span>
           </button>
           <button style={styles.tab} onClick={() => setShowYou(true)}>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><circle cx="12" cy="8" r="4" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" /><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke="rgba(255,255,255,0.55)" strokeWidth="1.7" strokeLinecap="round" /></svg>
+            <Icon name="user" size={22} color="rgba(255,255,255,0.55)" />
             <span style={styles.tabLbl}>{t('nav_you')}</span>
           </button>
         </nav>

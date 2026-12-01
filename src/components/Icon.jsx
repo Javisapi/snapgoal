@@ -8,20 +8,21 @@
 import {
   Target, Hand, Trophy, Shield, Zap, Flame, Gamepad2, Lock, Swords,
   Skull, Clock, RefreshCw, Star, MessageCircle, Flag, Plug, Share2,
-  Medal, Crown,
+  Medal, Crown, Search, User, Calendar,
 } from 'lucide-react'
 
-// name -> Lucide component
+// name -> Lucide component (core, stable export names)
 const LUCIDE = {
   target: Target, hand: Hand, trophy: Trophy, shield: Shield, bolt: Zap,
   flame: Flame, gamepad: Gamepad2, lock: Lock, swords: Swords, skull: Skull,
   clock: Clock, refresh: RefreshCw, star: Star, chat: MessageCircle,
   flag: Flag, plug: Plug, share: Share2, medal: Medal, crown: Crown,
+  search: Search, user: User, calendar: Calendar, bars: Medal,
 }
 
 const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.9, strokeLinecap: 'round', strokeLinejoin: 'round' }
 
-// Bespoke football glyphs Lucide doesn't cover — same grid/stroke as Lucide.
+// Bespoke football glyphs Lucide core doesn't cover — same grid/stroke.
 const CUSTOM = {
   ball: (<>
     <circle cx="12" cy="12" r="8.5" {...P} />
@@ -32,6 +33,12 @@ const CUSTOM = {
     <path d="M4 6v12M20 6v12M4 6h16" {...P} />
     <path d="M4 10h16M4 14h16M8 6v12M12 6v12M16 6v12" style={{ ...P, strokeWidth: 1, opacity: 0.5 }} />
   </>),
+  pitch: (<>
+    <rect x="3" y="5" width="18" height="14" rx="2" {...P} />
+    <path d="M12 5v14" {...P} />
+    <circle cx="12" cy="12" r="2.6" {...P} />
+    <path d="M3 9v6M21 9v6" style={{ ...P, strokeWidth: 1.4 }} />
+  </>),
   cornerflag: (<>
     <path d="M7 3v18" {...P} />
     <path d="M7 4h10l-3 3 3 3H7z" {...P} />
@@ -40,12 +47,6 @@ const CUSTOM = {
     <path d="M6 3v18" {...P} />
     <path d="M6 4h12v8H6z" {...P} />
     <path d="M6 4h3v2h3v2h3v2h-3V8H9v2H6M9 6h3M12 8h3" style={{ ...P, strokeWidth: 1, opacity: 0.55 }} />
-  </>),
-  pitch: (<>
-    <rect x="3" y="5" width="18" height="14" rx="2" {...P} />
-    <path d="M12 5v14" {...P} />
-    <circle cx="12" cy="12" r="2.6" {...P} />
-    <path d="M3 9v6M21 9v6" style={{ ...P, strokeWidth: 1.4 }} />
   </>),
   glove: (<path d="M8 21v-5l-1.6-1.2a2 2 0 01.6-3.5L8 10.6V6a1.6 1.6 0 013.2 0v3M11.2 9V5.4a1.6 1.6 0 013.2 0V9M14.4 9V6.6a1.6 1.6 0 013.2 0V13a8 8 0 01-2.3 5.6l-.9.9v1.5" {...P} />),
 }
