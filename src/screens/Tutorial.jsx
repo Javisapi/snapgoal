@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import Icon from '../components/Icon'
 
 const CSS = `
   @keyframes slideIn { from{opacity:0;transform:translateX(40px)} to{opacity:1;transform:translateX(0)} }
@@ -22,7 +23,7 @@ function SlideWelcome() {
       <div style={{position:'relative',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:'0.5rem'}}>
         <div style={{position:'absolute',width:'120px',height:'120px',borderRadius:'50%',border:'2px solid rgba(37,224,163,0.3)',animation:'pulse 2s ease-in-out infinite'}}/>
         <div style={{position:'absolute',width:'80px',height:'80px',borderRadius:'50%',border:'2px solid rgba(37,224,163,0.2)',animation:'pulse 2s ease-in-out infinite 0.3s'}}/>
-        <span style={{fontSize:'4.5rem',lineHeight:1,position:'relative',zIndex:1}}>⚽</span>
+        <Icon name="ball" size={72} color="#25E0A3" style={{position:'relative',zIndex:1}} />
       </div>
       <h2 style={S.title}>Bienvenido a<br/><span style={{color:'#25E0A3'}}>SnapGoal</span></h2>
       <p style={S.desc}>El fútbol más rápido del mundo.<br/>30 segundos. Un cronómetro compartido.<br/><strong style={{color:'rgba(255,255,255,0.9)'}}>Gana el más preciso.</strong></p>
@@ -91,11 +92,11 @@ function SlideCronometro() {
 function SlideEventos() {
   const [visible, setVisible] = useState(0)
   const rows = [
-    { cent: ':00', event: 'Gol directo', emoji: '⚽' },
-    { cent: ':99', event: 'Penalty',     emoji: '🥅' },
-    { cent: ':98', event: 'Falta',       emoji: '🧤' },
-    { cent: ':97', event: 'Córner',      emoji: '🚩' },
-    { cent: ':13', event: 'Gol en propia', emoji: '💥' },
+    { cent: ':00', event: 'Gol directo',   icon: 'ball',       color: '#25E0A3' },
+    { cent: ':99', event: 'Penalty',       icon: 'goalpost',   color: '#FF5577' },
+    { cent: ':98', event: 'Falta',         icon: 'glove',      color: '#4EA8FF' },
+    { cent: ':97', event: 'Córner',        icon: 'cornerflag', color: '#F5A623' },
+    { cent: ':13', event: 'Gol en propia', icon: 'bolt',       color: '#FF5577' },
   ]
   useEffect(() => {
     let i = 0
@@ -121,7 +122,7 @@ function SlideEventos() {
           }}>
             <span style={{fontSize:'1.1rem',fontWeight:'900',color:'#25E0A3',fontVariantNumeric:'tabular-nums',minWidth:'36px'}}>{row.cent}</span>
             <span style={{fontSize:'0.9rem',color:'rgba(255,255,255,0.7)',fontWeight:'600'}}>{row.event}</span>
-            <span style={{fontSize:'1.3rem'}}>{row.emoji}</span>
+            <Icon name={row.icon} size={22} color={row.color} />
           </div>
         ))}
       </div>
@@ -182,7 +183,7 @@ function SlidePenalty() {
 
   return (
     <div style={S.slide}>
-      <span style={{fontSize:'2.5rem',lineHeight:1}}>🥅</span>
+      <Icon name="goalpost" size={40} color="#FF5577" />
       <h2 style={{...S.title,fontSize:'1.5rem'}}><span style={{color:'#25E0A3'}}>Penalty</span> — ¡Pruébalo!</h2>
 
       {phase === 'choose' && (
@@ -233,7 +234,7 @@ function SlidePenalty() {
       {phase === 'result' && (
         <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'0.75rem',width:'100%'}}>
           <div style={{animation:'goalPop 0.5s cubic-bezier(0.175,0.885,0.32,1.275) forwards',opacity:0,display:'flex',flexDirection:'column',alignItems:'center',gap:'0.5rem'}}>
-            <span style={{fontSize:'4rem'}}>{result ? '⚽' : '🥅'}</span>
+            <Icon name={result ? 'ball' : 'goalpost'} size={64} color={result ? '#25E0A3' : 'rgba(255,255,255,0.4)'} />
             <span style={{fontSize:'2rem',fontWeight:'900',color: result ? '#25E0A3' : 'rgba(255,255,255,0.4)'}}>
               {result ? '¡GOOOL!' : 'Fallado'}
             </span>
@@ -246,7 +247,7 @@ function SlidePenalty() {
             borderRadius:'12px',padding:'0.9rem',fontSize:'0.95rem',fontWeight:'800',
             color:'rgba(255,255,255,0.6)',cursor:'pointer',width:'100%',marginTop:'0.5rem',
           }} onClick={reset}>
-            🔄 Intentar de nuevo
+            <span style={{display:'inline-flex',alignItems:'center',gap:'0.5rem',justifyContent:'center'}}><Icon name="refresh" size={16} />Intentar de nuevo</span>
           </button>
         </div>
       )}
@@ -260,7 +261,7 @@ function SlideFalta() {
   const barriers = [[20,25],[30,35],[40,45]]
   return (
     <div style={S.slide}>
-      <span style={{fontSize:'3.5rem',lineHeight:1}}>🧤</span>
+      <Icon name="glove" size={56} color="#4EA8FF" />
       <h2 style={S.title}><span style={{color:'#25E0A3'}}>Falta</span></h2>
       <p style={S.desc}>Paraste en :98. Tu rival elige la barrera.<br/>Para dentro del rango → GOL.</p>
       <p style={{fontSize:'0.75rem',color:'rgba(255,255,255,0.3)',margin:0}}>Elige la barrera que pondrías:</p>
@@ -317,7 +318,7 @@ function SlideCorner() {
 
   return (
     <div style={S.slide}>
-      <span style={{fontSize:'3.5rem',lineHeight:1}}>🚩</span>
+      <Icon name="cornerflag" size={56} color="#F5A623" />
       <h2 style={S.title}><span style={{color:'#25E0A3'}}>Córner</span></h2>
       <p style={S.desc}>Paraste en :97. Tira de nuevo.<br/>Para en múltiplo de 10 entre 20 y 80 → GOL.</p>
       <div style={{...S.timerBox, borderColor: gol ? '#25E0A3' : running ? 'rgba(37,224,163,0.4)' : 'rgba(255,255,255,0.1)', boxShadow: gol ? '0 0 30px rgba(37,224,163,0.4)' : 'none', transition:'all 0.3s'}}>
@@ -357,7 +358,7 @@ function SlideTarjetas() {
       <div style={{width:'100%',display:'flex',flexDirection:'column',gap:'0.5rem'}}>
         {phase >= 1 && (
           <div style={{display:'flex',alignItems:'center',gap:'0.75rem',background:'rgba(255,200,0,0.08)',border:'1px solid rgba(255,200,0,0.2)',borderRadius:'12px',padding:'0.75rem 1rem',animation:'fadeUp 0.3s ease forwards',opacity:0}}>
-            <span style={{fontSize:'1.8rem',animation:'cardShake 0.4s ease 0.1s both'}}>🟨</span>
+            <Icon name="card" size={29} color="#F5C518" style={{animation:'cardShake 0.4s ease 0.1s both'}} />
             <div>
               <p style={{margin:0,fontSize:'0.85rem',fontWeight:'800',color:'#25E0A3'}}>+2s sin parar</p>
               <p style={{margin:0,fontSize:'0.75rem',color:'rgba(255,255,255,0.4)'}}>Tarjeta amarilla</p>
@@ -366,7 +367,7 @@ function SlideTarjetas() {
         )}
         {phase >= 2 && (
           <div style={{display:'flex',alignItems:'center',gap:'0.75rem',background:'rgba(255,68,68,0.08)',border:'1px solid rgba(255,68,68,0.2)',borderRadius:'12px',padding:'0.75rem 1rem',animation:'fadeUp 0.3s ease forwards',opacity:0}}>
-            <span style={{fontSize:'1.8rem',animation:'cardShake 0.4s ease 0.1s both'}}>🟥</span>
+            <Icon name="card" size={29} color="#FF4444" style={{animation:'cardShake 0.4s ease 0.1s both'}} />
             <div>
               <p style={{margin:0,fontSize:'0.85rem',fontWeight:'800',color:'#ff4444'}}>+5s sin parar</p>
               <p style={{margin:0,fontSize:'0.75rem',color:'rgba(255,255,255,0.4)'}}>Roja + gol para el rival</p>
@@ -375,7 +376,7 @@ function SlideTarjetas() {
         )}
         {phase >= 3 && (
           <div style={{display:'flex',alignItems:'center',gap:'0.75rem',background:'rgba(255,68,68,0.05)',border:'1px solid rgba(255,68,68,0.15)',borderRadius:'12px',padding:'0.75rem 1rem',animation:'fadeUp 0.3s ease forwards',opacity:0}}>
-            <span style={{fontSize:'1.8rem'}}>💀</span>
+            <Icon name="skull" size={29} color="rgba(255,255,255,0.6)" />
             <div>
               <p style={{margin:0,fontSize:'0.85rem',fontWeight:'800',color:'rgba(255,255,255,0.6)'}}>2 tarjetas rojas</p>
               <p style={{margin:0,fontSize:'0.75rem',color:'rgba(255,255,255,0.4)'}}>Derrota automática 0-5</p>
@@ -391,16 +392,16 @@ function SlideTarjetas() {
 function SlideFin() {
   return (
     <div style={S.slide}>
-      <span style={{fontSize:'3.5rem',lineHeight:1}}>🏁</span>
+      <Icon name="finishflag" size={56} color="#25E0A3" />
       <h2 style={S.title}>Fin del<br/><span style={{color:'#25E0A3'}}>partido</span></h2>
       <div style={{width:'100%',display:'flex',flexDirection:'column',gap:'0.5rem'}}>
         {[
-          { icon:'⚡', label:'5 goles de ventaja', sub:'Victoria inmediata' },
-          { icon:'⏱', label:'30 segundos',         sub:'Fin por tiempo' },
-          { icon:'🥅', label:'Empate al tiempo',    sub:'Penaltis a muerte súbita' },
+          { icon:'bolt',     color:'#F5A623', label:'5 goles de ventaja', sub:'Victoria inmediata' },
+          { icon:'clock',    color:'#4EA8FF', label:'30 segundos',         sub:'Fin por tiempo' },
+          { icon:'goalpost', color:'#25E0A3', label:'Empate al tiempo',    sub:'Penaltis a muerte súbita' },
         ].map((item,i) => (
           <div key={i} style={{display:'flex',alignItems:'center',gap:'0.75rem',background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)',borderRadius:'12px',padding:'0.75rem 1rem',animation:`fadeUp 0.3s ease ${i*0.15}s forwards`,opacity:0}}>
-            <span style={{fontSize:'1.5rem'}}>{item.icon}</span>
+            <Icon name={item.icon} size={24} color={item.color} />
             <div>
               <p style={{margin:0,fontSize:'0.88rem',fontWeight:'800',color:'#fff'}}>{item.label}</p>
               <p style={{margin:0,fontSize:'0.72rem',color:'rgba(255,255,255,0.4)'}}>{item.sub}</p>
@@ -421,9 +422,9 @@ function SlideSkills() {
       <p style={S.desc}>Tres habilidades especiales que pueden cambiar el partido.</p>
       <div style={{width:'100%',display:'flex',flexDirection:'column',gap:'0.75rem'}}>
         {[
-          { icon:'🧤', name:'Iron Fist', color:'#25E0A3', desc:'En penalty: bloquea todas las centésimas PAR o IMPAR. Si coincide con la elección del tirador, falla siempre. Tu rival no sabe qué portero elegiste.' },
-          { icon:'🎯', name:'Sniper',    color:'#25E0A3', desc:'En falta: tu ventana de gol se amplía al doble. De 5 centésimas a 10.' },
-          { icon:'🙏', name:'Mano de Dios', color:'#7dd3fc', desc:'Si paras en :99 o :01 → se convierte en :00 → GOL. Si paras en :98 → Penalty. En :97 → Falta. En :96 → Córner. Tienes 5s para decidir. Solo se consigue completando las 6 misiones diarias.' },
+          { icon:'glove',  name:'Iron Fist', color:'#25E0A3', desc:'En penalty: bloquea todas las centésimas PAR o IMPAR. Si coincide con la elección del tirador, falla siempre. Tu rival no sabe qué portero elegiste.' },
+          { icon:'target', name:'Sniper',    color:'#25E0A3', desc:'En falta: tu ventana de gol se amplía al doble. De 5 centésimas a 10.' },
+          { icon:'hand',   name:'Mano de Dios', color:'#7dd3fc', desc:'Si paras en :99 o :01 → se convierte en :00 → GOL. Si paras en :98 → Penalty. En :97 → Falta. En :96 → Córner. Tienes 5s para decidir. Solo se consigue completando las 6 misiones diarias.' },
         ].map((skill,i) => (
           <div key={i} style={{
             background: active===i ? (i===2 ? 'rgba(100,180,255,0.08)' : 'rgba(37,224,163,0.08)') : 'rgba(255,255,255,0.03)',
@@ -431,7 +432,7 @@ function SlideSkills() {
             borderRadius:'14px',padding:'1rem',cursor:'pointer',transition:'all 0.2s',
           }} onClick={() => setActive(active===i ? null : i)}>
             <div style={{display:'flex',alignItems:'center',gap:'0.75rem'}}>
-              <span style={{fontSize:'2rem'}}>{skill.icon}</span>
+              <Icon name={skill.icon} size={30} color={skill.color} />
               <p style={{margin:0,fontSize:'1rem',fontWeight:'900',color:skill.color}}>{skill.name}</p>
               <span style={{marginLeft:'auto',fontSize:'0.75rem',color:'rgba(255,255,255,0.3)'}}>{ active===i ? '▲' : '▼'}</span>
             </div>
@@ -447,12 +448,12 @@ function SlideSkills() {
 function SlideVestuario() {
   const [visible, setVisible] = useState(0)
   const missions = [
-    { icon:'⚡', name:'Sniper de Élite',        reward:'2+2', progress:4,  target:10 },
-    { icon:'💥', name:'Beast Mode',             reward:'2+2', progress:12, target:20 },
-    { icon:'🎮', name:'Maratoniano',             reward:'2+2', progress:3,  target:10 },
-    { icon:'🏆', name:'Hat-Trick de Victorias', reward:'1+1', progress:2,  target:3  },
-    { icon:'🛡️', name:'Muralla Infranqueable',  reward:'1+1', progress:0,  target:1  },
-    { icon:'🔒', name:'Misión Secreta',          reward:'2+2', progress:0,  target:1, locked:true },
+    { icon:'bolt',    name:'Sniper de Élite',        reward:'2+2', progress:4,  target:10 },
+    { icon:'flame',   name:'Beast Mode',             reward:'2+2', progress:12, target:20 },
+    { icon:'gamepad', name:'Maratoniano',            reward:'2+2', progress:3,  target:10 },
+    { icon:'trophy',  name:'Hat-Trick de Victorias', reward:'1+1', progress:2,  target:3  },
+    { icon:'shield',  name:'Muralla Infranqueable',  reward:'1+1', progress:0,  target:1  },
+    { icon:'lock',    name:'Misión Secreta',         reward:'2+2', progress:0,  target:1, locked:true },
   ]
   useEffect(() => {
     let i = 0
@@ -466,7 +467,7 @@ function SlideVestuario() {
   return (
     <div style={{...S.slide,gap:'0.6rem'}}>
       <div style={{display:'flex',alignItems:'center',gap:'0.5rem'}}>
-        <span style={{fontSize:'2rem',lineHeight:1}}>🏟️</span>
+        <Icon name="pitch" size={32} color="#25E0A3" />
         <h2 style={{...S.title,fontSize:'1.5rem',margin:0}}>El <span style={{color:'#25E0A3'}}>Vestuario</span></h2>
       </div>
       <p style={{...S.desc,fontSize:'0.82rem'}}>5 misiones diarias + 1 secreta. Complétalas para ganar skills.</p>
@@ -479,7 +480,7 @@ function SlideVestuario() {
             borderRadius:'10px',padding:'0.5rem 0.75rem',
             animation:'fadeUp 0.25s ease forwards',opacity:0,
           }}>
-            <span style={{fontSize:'1.1rem',flexShrink:0}}>{m.icon}</span>
+            <Icon name={m.icon} size={18} color={m.locked ? 'rgba(255,255,255,0.3)' : '#25E0A3'} />
             <span style={{flex:1,fontSize:'0.78rem',fontWeight:'700',color: m.locked ? 'rgba(255,255,255,0.3)' : '#fff'}}>{m.name}</span>
             {!m.locked && (
               <div style={{display:'flex',alignItems:'center',gap:'0.4rem'}}>
@@ -510,13 +511,13 @@ function SlideRetos() {
   }, [])
   return (
     <div style={S.slide}>
-      <span style={{fontSize:'3.5rem',lineHeight:1}}>⚔️</span>
+      <Icon name="swords" size={56} color="#f87171" />
       <h2 style={S.title}>Retos<br/><span style={{color:'#f87171'}}>1 vs 1</span></h2>
       <p style={S.desc}>Reta a un rival y apuesta tus skills.<br/>El ganador se queda con todo.</p>
       <div style={{width:'100%',display:'flex',flexDirection:'column',gap:'0.5rem'}}>
         {phase >= 1 && (
           <div style={{display:'flex',alignItems:'center',gap:'0.75rem',background:'rgba(248,113,113,0.07)',border:'1px solid rgba(248,113,113,0.2)',borderRadius:'12px',padding:'0.75rem 1rem',animation:'fadeUp 0.3s ease forwards',opacity:0}}>
-            <span style={{fontSize:'1.5rem'}}>🎯🧤🙏</span>
+            <span style={{display:'inline-flex',gap:'5px',flexShrink:0}}><Icon name="target" size={22} color="#f87171" /><Icon name="glove" size={22} color="#f87171" /><Icon name="hand" size={22} color="#f87171" /></span>
             <div>
               <p style={{margin:0,fontSize:'0.88rem',fontWeight:'800',color:'#f87171'}}>Apuesta skills</p>
               <p style={{margin:0,fontSize:'0.72rem',color:'rgba(255,255,255,0.4)'}}>Sniper, Iron Fist o Mano de Dios</p>
@@ -525,7 +526,7 @@ function SlideRetos() {
         )}
         {phase >= 2 && (
           <div style={{display:'flex',alignItems:'center',gap:'0.75rem',background:'rgba(255,255,255,0.03)',border:'1px solid rgba(255,255,255,0.07)',borderRadius:'12px',padding:'0.75rem 1rem',animation:'fadeUp 0.3s ease forwards',opacity:0}}>
-            <span style={{fontSize:'1.5rem'}}>⚽</span>
+            <Icon name="ball" size={24} color="#fff" />
             <div>
               <p style={{margin:0,fontSize:'0.88rem',fontWeight:'800',color:'#fff'}}>Partido normal</p>
               <p style={{margin:0,fontSize:'0.72rem',color:'rgba(255,255,255,0.4)'}}>Cuenta para XP y misiones</p>
@@ -534,7 +535,7 @@ function SlideRetos() {
         )}
         {phase >= 3 && (
           <div style={{display:'flex',alignItems:'center',gap:'0.75rem',background:'rgba(34,197,94,0.07)',border:'1px solid rgba(34,197,94,0.2)',borderRadius:'12px',padding:'0.75rem 1rem',animation:'fadeUp 0.3s ease forwards',opacity:0}}>
-            <span style={{fontSize:'1.5rem'}}>🏆</span>
+            <Icon name="trophy" size={24} color="#22c55e" />
             <div>
               <p style={{margin:0,fontSize:'0.88rem',fontWeight:'800',color:'#22c55e'}}>El ganador se lleva todo</p>
               <p style={{margin:0,fontSize:'0.72rem',color:'rgba(255,255,255,0.4)'}}>Las skills apostadas cambian de manos</p>
@@ -550,7 +551,7 @@ function SlideRetos() {
 function SlideLigas() {
   return (
     <div style={S.slide}>
-      <span style={{fontSize:'3.5rem',lineHeight:1}}>🏆</span>
+      <Icon name="trophy" size={56} color="#25E0A3" />
       <h2 style={S.title}>Ligas<br/><span style={{color:'#25E0A3'}}>privadas</span></h2>
       <p style={S.desc}>Crea o únete a una liga con tus amigos.<br/>Código de 6 caracteres. Solo entre vosotros.</p>
       <div style={{background:'rgba(37,224,163,0.06)',border:'1px solid rgba(37,224,163,0.2)',borderRadius:'16px',padding:'1rem 1.5rem',display:'flex',flexDirection:'column',alignItems:'center',gap:'0.25rem'}}>
@@ -570,13 +571,13 @@ function SlideLigas() {
 function SlideProteger() {
   return (
     <div style={S.slide}>
-      <span style={{fontSize:'3.5rem',lineHeight:1,animation:'pulse 1.5s ease-in-out infinite'}}>🔒</span>
+      <Icon name="lock" size={56} color="#25E0A3" style={{animation:'pulse 1.5s ease-in-out infinite'}} />
       <h2 style={S.title}>Protege<br/><span style={{color:'#25E0A3'}}>tu cuenta</span></h2>
       <p style={S.desc}>Vincula tu email. No pierdas nunca tu progreso, puntos y victorias.</p>
       <div style={{display:'flex',gap:'1rem',width:'100%'}}>
-        {[{e:'🎯',n:'5 Snipers'},{e:'🧤',n:'5 Iron Fists'}].map((item,i) => (
+        {[{e:'target',n:'5 Snipers'},{e:'glove',n:'5 Iron Fists'}].map((item,i) => (
           <div key={i} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',gap:'6px',background:'rgba(37,224,163,0.08)',border:'1px solid rgba(37,224,163,0.2)',borderRadius:'14px',padding:'1rem',animation:`pillIn 0.4s ease ${i*0.15}s both`}}>
-            <span style={{fontSize:'2rem'}}>{item.e}</span>
+            <Icon name={item.e} size={30} color="#25E0A3" />
             <span style={{fontSize:'0.85rem',fontWeight:'800',color:'#25E0A3'}}>{item.n}</span>
             <span style={{fontSize:'0.7rem',color:'rgba(255,255,255,0.3)'}}>gratis</span>
           </div>
