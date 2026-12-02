@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Icon from '../components/Icon'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { ADMIN_EMAILS } from '../components/AdminGuard'
@@ -51,7 +52,7 @@ export default function VerifyAdmin() {
   return (
     <div style={{ height:'100%', display:'flex', alignItems:'center', justifyContent:'center', background:'#04120C', padding:'2rem' }}>
       <div style={{ background:'#1c1c1c', border:'1px solid rgba(37,224,163,0.2)', borderRadius:'20px', padding:'2.5rem 2rem', textAlign:'center', maxWidth:'360px', width:'100%' }}>
-        {status === 'loading' && <><p style={{ fontSize:'2rem', margin:'0 0 1rem' }}>⏳</p><p style={{ color:'#fff', fontWeight:'800', margin:0 }}>Verificando acceso...</p></>}
+        {status === 'loading' && <><p style={{ margin:'0 0 1rem', display:'flex', justifyContent:'center' }}><Icon name="hourglass" size={32} color="#25E0A3" /></p><p style={{ color:'#fff', fontWeight:'800', margin:0 }}>Verificando acceso...</p></>}
         {status === 'success' && <><p style={{ fontSize:'2rem', margin:'0 0 1rem' }}></p><p style={{ color:'#fff', fontWeight:'800', margin:0 }}>Acceso concedido. Entrando...</p></>}
         {status === 'error' && <><p style={{ fontSize:'2rem', margin:'0 0 1rem' }}></p><p style={{ color:'#fff', fontWeight:'800', margin:0 }}>Acceso denegado</p></>}
       </div>

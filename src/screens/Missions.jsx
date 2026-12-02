@@ -226,7 +226,7 @@ export default function Missions() {
                   <p style={styles.missionReward}>{meta.reward}</p>
                 </div>
                 {m.completed
-                  ? <span style={styles.missionDone}>✓</span>
+                  ? <span style={styles.missionDone}><Icon name="check" size={18} color="#25E0A3" /></span>
                   : <span style={styles.missionProgress}>{m.progress}/{m.target}</span>
                 }
               </div>
@@ -261,7 +261,7 @@ export default function Missions() {
                   <p style={styles.missionReward}>{MISSION_META['secret'].reward}</p>
                 </div>
                 {isCompleted
-                  ? <span style={styles.missionDone}>✓</span>
+                  ? <span style={styles.missionDone}><Icon name="check" size={18} color="#25E0A3" /></span>
                   : isRevealed
                     ? <span style={styles.missionProgress}>{secretMission?.progress || 0}/1</span>
                     : <span style={{ fontSize:'0.75rem', color:'rgba(255,255,255,0.2)', fontWeight:'700' }}>{completedToday}/2</span>
