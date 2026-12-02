@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
+import Icon from '../components/Icon'
 import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
@@ -206,7 +207,7 @@ export default function TrainingGame() {
         </div>
         <div style={styles.sessionStats}>
           <span style={styles.statChip}>{sessionStats.goals}/{sessionStats.shots}</span>
-          {sessionStats.streak > 1 && <span style={{...styles.statChip, color:'#25E0A3', borderColor:'rgba(37,224,163,0.3)'}}>🔥{sessionStats.streak}</span>}
+          {sessionStats.streak > 1 && <span style={{...styles.statChip, color:'#25E0A3', borderColor:'rgba(37,224,163,0.3)'}}><Icon name="flame" size={13} color="#25E0A3" style={{display:'inline-block',verticalAlign:'middle',marginRight:2}} />{sessionStats.streak}</span>}
         </div>
       </div>
 

@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react'
+import Icon from '../components/Icon'
 import { useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import LatencyIndicator from '../components/LatencyIndicator'
@@ -488,7 +489,7 @@ export default function Shootout() {
     <div style={{...styles.container, justifyContent:'center', alignItems:'center', gap:'2rem'}}>
       <p style={{fontSize:'0.7rem',color:'rgba(255,255,255,0.3)',letterSpacing:'3px',margin:0}}>EMPATE — TIEMPO AGOTADO</p>
       <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'0.5rem'}}>
-        <span style={{fontSize:'4rem',lineHeight:1,animation:'tensionPulse 1s ease-in-out infinite'}}>🥅</span>
+        <Icon name="goalpost" size={64} color="#25E0A3" style={{animation:'tensionPulse 1s ease-in-out infinite'}} />
         <h1 style={{fontSize:'2.5rem',fontWeight:'900',color:'#25E0A3',margin:0,letterSpacing:'-1px',textAlign:'center'}}>TANDA DE<br/>PENALTIS</h1>
         <p style={{fontSize:'0.9rem',color:'rgba(255,255,255,0.4)',margin:0,textAlign:'center'}}>Muerte súbita — turno por turno</p>
       </div>
@@ -552,7 +553,7 @@ export default function Shootout() {
           <span style={styles.scoreNum}>{oppScore}</span>
           {(isP1 ? shootoutState.b_choice : shootoutState.a_choice) && (
             <span style={{...styles.choiceBadge, color:'rgba(255,255,255,0.5)'}}>
-              {(isP1 ? shootoutState.b_choice : shootoutState.a_choice).toUpperCase()} ✓
+              {(isP1 ? shootoutState.b_choice : shootoutState.a_choice).toUpperCase()} <Icon name="check" size={14} color="#25E0A3" style={{display:'inline-block',verticalAlign:'middle'}} />
             </span>
           )}
         </div>
@@ -608,7 +609,7 @@ export default function Shootout() {
           </div>
         ) : (
           <div style={styles.btnWaiting}>
-            <span style={{ fontSize: '2rem' }}>⏳</span>
+            <Icon name="hourglass" size={30} color="rgba(255,255,255,0.5)" />
           </div>
         )}
       </div>

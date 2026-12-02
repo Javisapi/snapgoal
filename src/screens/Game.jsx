@@ -17,6 +17,8 @@ const GAME_CSS = `
   @keyframes hogRays { 0%{transform:rotate(0deg)} 100%{transform:rotate(360deg)} }
   @keyframes hogFlash { 0%{opacity:0;transform:scale(0.5)} 30%{opacity:1;transform:scale(1.1)} 70%{opacity:1;transform:scale(1)} 100%{opacity:0} }
   @keyframes paloShake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-12px)} 40%{transform:translateX(12px)} 60%{transform:translateX(-8px)} 80%{transform:translateX(8px)} }
+  @keyframes goalRingB { 0%{transform:scale(0.7);opacity:0.6} 100%{transform:scale(3.4);opacity:0} }
+  @keyframes goalPop { 0%{opacity:0;transform:scale(0.4)} 22%{opacity:1;transform:scale(1.28)} 42%{transform:scale(0.92)} 60%{transform:scale(1.08)} 80%{transform:scale(1)} 100%{opacity:0;transform:scale(1)} }
 `
 
 async function getPlayer() {
@@ -1303,15 +1305,14 @@ export default function Game() {
             background: flashEvent.type === 'goal' || flashEvent.type === 'owngoal' ? 'rgba(37,224,163,0.12)' : flashEvent.type === 'red' ? 'rgba(255,68,68,0.15)' : flashEvent.type === 'hog' ? 'rgba(100,180,255,0.15)' : 'rgba(255,200,0,0.1)',
             animation: 'flashOverlayGold 0.5s ease forwards',
           }}/>
-          {/* Anillo expansivo para gol */}
-          {(flashEvent.type === 'goal') && (
-            <div style={{
-              position:'absolute',
-              width:'120px', height:'120px',
-              borderRadius:'50%',
-              border: '3px solid #25E0A3',
-              animation: 'goalRing 0.8s ease-out forwards',
-            }}/>
+          {/* Anillos expansivos para gol */}
+          {(flashEvent.type === 'goal') && (<>
+            <div style={{ position:'absolute', width:'120px', height:'120px', borderRadius:'50%', border:'3px solid #25E0A3', animation:'goalRing 0.8s ease-out forwards' }}/>
+            <div style={{ position:'absolute', width:'120px', height:'120px', borderRadius:'50%', border:'2px solid rgba(37,224,163,0.55)', animation:'goalRingB 0.9s ease-out 0.12s forwards' }}/>
+          </>)}
+          {/* Anillo de impacto para "al palo" */}
+          {(flashEvent.type === 'palo') && (
+            <div style={{ position:'absolute', width:'90px', height:'90px', borderRadius:'50%', border:'3px solid rgba(255,255,255,0.85)', animation:'goalRing 0.5s ease-out forwards' }}/>
           )}
           {/* Texto del evento */}
           <div style={{
@@ -1319,7 +1320,7 @@ export default function Game() {
             fontWeight:'900',
             letterSpacing:'-1px',
             color: flashEvent.type === 'goal' ? '#25E0A3' : flashEvent.type === 'owngoal' ? '#12A074' : flashEvent.type === 'red' ? '#ff4444' : flashEvent.type === 'palo' ? '#ffffff' : flashEvent.type === 'hog' ? '#7dd3fc' : '#25E0A3',
-            animation: flashEvent.type === 'red' || flashEvent.type === 'yellow' ? 'cardShake 0.4s ease, eventFlash 0.5s ease forwards' : flashEvent.type === 'palo' ? 'paloShake 0.4s ease, eventFlash 0.6s ease forwards' : 'eventFlash 0.5s ease forwards',
+            animation: flashEvent.type === 'red' || flashEvent.type === 'yellow' ? 'cardShake 0.4s ease, eventFlash 0.5s ease forwards' : flashEvent.type === 'palo' ? 'paloShake 0.4s ease, eventFlash 0.6s ease forwards' : flashEvent.type === 'goal' ? 'goalPop 0.6s ease forwards' : 'eventFlash 0.5s ease forwards',
             textShadow: flashEvent.type === 'goal' ? '0 0 40px rgba(37,224,163,0.5)' : flashEvent.type === 'hog' ? '0 0 40px rgba(100,180,255,0.7)' : 'none',
             textAlign:'center',
             lineHeight:1,
@@ -1627,7 +1628,7 @@ export default function Game() {
           </div>
         ) : (
           <div style={styles.btnWaiting}>
-            <span style={{ fontSize: '2rem' }}>⏳</span>
+            <Icon name="hourglass" size={30} color="rgba(255,255,255,0.5)" />
           </div>
         )}
       </div>

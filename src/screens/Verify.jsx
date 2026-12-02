@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Icon from '../components/Icon'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 
@@ -83,7 +84,7 @@ export default function Verify() {
       <div style={styles.card}>
         {status === 'loading' && (
           <>
-            <p style={styles.icon}>⏳</p>
+            <p style={styles.icon}><Icon name="hourglass" size={44} color="#25E0A3" /></p>
             <p style={styles.title}>Verificando tu cuenta...</p>
             <p style={styles.sub}>Un momento</p>
           </>
