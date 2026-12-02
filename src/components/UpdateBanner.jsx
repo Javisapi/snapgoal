@@ -46,22 +46,38 @@ export default function UpdateBanner() {
     }
   }
 
+  // Flush stale caches and shed the legacy caching worker (keep the push
+  // worker), then reload — so "Aceptar" always lands on the latest deploy.
+  async function flushAndReload() {
+    try {
+      if ('caches' in window) {
+        const keys = await caches.keys()
+        await Promise.all(keys.map(k => caches.delete(k)))
+      }
+    } catch { /* ignore */ }
+    try {
+      if ('serviceWorker' in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations()
+        await Promise.all(regs.map(r => {
+          const url = r.active?.scriptURL || r.waiting?.scriptURL || r.installing?.scriptURL || ''
+          return url.includes('sw-push') ? Promise.resolve() : r.unregister()
+        }))
+      }
+    } catch { /* ignore */ }
+    window.location.reload()
+  }
+
   function handleAccept() {
     if (forceReload) {
       fetch('/version.json', { cache: 'no-store' })
         .then(res => res.json())
-        .then(data => {
-          localStorage.setItem('app_version', data.version)
-          window.location.reload()
-        })
-        .catch(() => window.location.reload())
+        .then(data => { localStorage.setItem('app_version', data.version) })
+        .catch(() => {})
+        .finally(flushAndReload)
       return
     }
-    if (!waitingWorker) {
-      window.location.reload()
-      return
-    }
-    waitingWorker.postMessage('skipWaiting')
+    if (waitingWorker) waitingWorker.postMessage('skipWaiting')
+    flushAndReload()
   }
 
   if (!show) return null
