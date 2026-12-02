@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.107.0",
+    "@lucide/lab": ">=0.1.2",
+    "@tabler/icons-react": ">=3.0.0",
     "framer-motion": "^11.11.17",
     "lucide-react": ">=0.462.0",
     "react": "^19.2.6",
